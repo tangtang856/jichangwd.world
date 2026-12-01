@@ -1008,19 +1008,44 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
     {
       slug: "contact",
       title: "联系方式与勘误反馈 - 机场维度",
-      desc: "向机场维度提交套餐价格变动通知、机场域名变更勘误、教程修正建议或技术问题反馈。",
+      desc: "通过 Gmail（xintangtang888@gmail.com）或 Telegram（@xintangtang）向机场维度提交套餐价格变动通知、域名变更勘误与商务合作洽谈。",
       h1: "联系方式与数据勘误",
       body: (fp) => `
-<p>机场服务商的套餐定价、流量额度与官网入口可能随时发生调整。如果你发现本站收录的任何套餐信息过时、链接失效或教程步骤需要更新，欢迎通过以下渠道提交勘误。</p>
-<h2>勘误与反馈渠道</h2>
+<p>机场服务商的套餐定价、流量额度与官网入口可能随时发生调整。无论是品牌收录与商务合作洽谈，还是提交套餐过时勘误、失效链接反馈，均可通过以下官方渠道直接联系我们。</p>
+<div class="grid-2" style="margin:1.25rem 0;">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.55rem;">
+      <span class="badge badge-blue">Gmail 官方邮箱</span>
+      <span style="font-size:0.78rem;color:var(--text-muted);">商务洽谈 · 资料勘误</span>
+    </div>
+    <p style="font-family:var(--font-mono);font-weight:700;font-size:1rem;color:var(--ink-dark);margin-bottom:0.55rem;">${SITE_CONFIG.contactEmail}</p>
+    <p style="font-size:0.88rem;margin-bottom:0.85rem;">适合发送品牌官方参数核验表、价格变动截图证据及商务合作函件。</p>
+    <div class="hero-actions" style="margin:0;">
+      <a class="btn btn-sm btn-gmail" href="mailto:${SITE_CONFIG.contactEmail}">发送 Gmail 邮件</a>
+      <button type="button" class="btn btn-sm btn-secondary copy-contact-btn" data-copy="${SITE_CONFIG.contactEmail}">复制邮箱</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.55rem;">
+      <span class="badge badge-green">Telegram (TLG)</span>
+      <span style="font-size:0.78rem;color:var(--text-muted);">即时通讯 · 快速响应</span>
+    </div>
+    <p style="font-family:var(--font-mono);font-weight:700;font-size:1rem;color:var(--ink-dark);margin-bottom:0.55rem;">${SITE_CONFIG.contactTelegram}</p>
+    <p style="font-size:0.88rem;margin-bottom:0.85rem;">适合紧急域名切换通知、最新优惠码更新核对与快速沟通反馈。</p>
+    <div class="hero-actions" style="margin:0;">
+      <a class="btn btn-sm btn-tlg" href="${SITE_CONFIG.contactTelegramUrl}" target="_blank" rel="noopener noreferrer">打开 Telegram 对话</a>
+      <button type="button" class="btn btn-sm btn-secondary copy-contact-btn" data-copy="${SITE_CONFIG.contactTelegram}">复制账号</button>
+    </div>
+  </div>
+</div>
+<h2>其他开源公开渠道</h2>
 <ul>
-  <li><strong>GitHub 仓库 Issues：</strong><a href="https://github.com/tangtang856/jichangwd.world/issues" rel="noopener noreferrer" target="_blank">github.com/tangtang856/jichangwd.world/issues</a>（推荐，公开可追溯）</li>
-  <li><strong>联系邮箱：</strong><code>contact@jichangwd.world</code></li>
+  <li><strong>GitHub 仓库 Issues：</strong><a href="https://github.com/tangtang856/jichangwd.world/issues" rel="noopener noreferrer" target="_blank">github.com/tangtang856/jichangwd.world/issues</a>（公开透明可追溯）</li>
 </ul>
-<h2>提交勘误时请附带</h2>
+<h2>提交勘误或合作时建议附带</h2>
 <ul>
-  <li>涉及的品牌名称或页面 URL</li>
-  <li>具体变动字段（如价格调整、倍率变化、协议停用等）及可查证截图或说明</li>
+  <li>涉及的品牌名称或具体页面 URL</li>
+  <li>具体变动字段（如价格调整、倍率变化、协议停用、新优惠码等）及可查证截图或官方公告说明</li>
 </ul>
 <p>我们核实后会同步更新统一数据库与页面最后核验日期。相关准则详见 <a href="${rel(fp, "editorial-policy/index.html")}">编辑政策</a>。</p>`,
     },

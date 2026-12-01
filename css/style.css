@@ -1670,3 +1670,183 @@ details.faq-item p {
   background: var(--brand-primary);
   color: #ffffff;
 }
+
+/* Header Contact Button & Professional Contact Modal */
+.btn-contact {
+  border-color: var(--brand-soft);
+  background: var(--bg-tint);
+  color: var(--brand-primary);
+}
+
+.btn-contact:hover {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.contact-panel {
+  max-width: 680px;
+}
+
+.contact-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem 1.05rem;
+  background: linear-gradient(135deg, #1a1412 0%, #2c211c 100%);
+  color: #faf7f2;
+  border-bottom: 2px solid #c28448;
+}
+
+.contact-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  margin-bottom: 0.25rem;
+}
+
+.contact-modal-header h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.contact-modal-header p {
+  color: #d6ccc2;
+  font-size: 0.86rem;
+  margin-bottom: 0;
+  line-height: 1.55;
+}
+
+.contact-modal-header #contact-close-btn {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.contact-modal-header #contact-close-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.contact-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-page);
+}
+
+@media (max-width: 620px) {
+  .contact-channels-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .header-actions .btn-icon {
+    padding: 0.38rem 0.62rem;
+    font-size: 0.8rem;
+  }
+}
+
+.contact-channel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.05rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-channel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.contact-tag {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.contact-handle {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  background: var(--bg-subtle);
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  margin-bottom: 0.6rem;
+  word-break: break-all;
+}
+
+.contact-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+  line-height: 1.55;
+}
+
+.contact-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-gmail {
+  background: #6b4423;
+  color: #ffffff;
+  border-color: #6b4423;
+}
+
+.btn-gmail:hover {
+  background: #533319;
+  border-color: #533319;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.btn-tlg {
+  background: #0f6292;
+  color: #ffffff;
+  border-color: #0f6292;
+}
+
+.btn-tlg:hover {
+  background: #0b4c73;
+  border-color: #0b4c73;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.contact-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.85rem 1.35rem;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-light);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.contact-modal-footer a {
+  font-weight: 600;
+  white-space: nowrap;
+}

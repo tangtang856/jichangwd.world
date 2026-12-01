@@ -40,7 +40,14 @@
       <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" class="active">博客文章</a>
     </nav>
     <div class="header-actions">
-      <button type="button" id="search-open-btn" class="btn-icon" aria-label="站内搜索">搜索</button>
+      <button type="button" id="contact-open-btn" class="btn-icon btn-contact" aria-label="联络我们" aria-haspopup="dialog" aria-controls="contact-modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span>联络我们</span>
+      </button>
+      <button type="button" id="search-open-btn" class="btn-icon" aria-label="站内搜索">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span>搜索</span>
+      </button>
       <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="展开菜单">菜单</button>
     </div>
   </div>
@@ -175,6 +182,54 @@ gsettings get org.gnome.system.proxy.http host</pre>
       <button type="button" id="search-close-btn" class="btn-icon">关闭</button>
     </div>
     <div id="site-search-results" class="search-results"></div>
+  </div>
+</div>
+<div id="contact-modal" class="search-modal contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+  <div class="search-panel contact-panel">
+    <div class="contact-modal-header">
+      <div>
+        <span class="contact-kicker">OFFICIAL DESK · 编辑部直连通道</span>
+        <h3 id="contact-modal-title">联络机场维度（jichangwd.world）</h3>
+        <p>品牌资料收录、套餐价格与折扣码更新、链接失效勘误及商务合作洽谈，欢迎通过以下官方渠道直接联系我们。</p>
+      </div>
+      <button type="button" id="contact-close-btn" class="btn-icon" aria-label="关闭联络弹窗">关闭</button>
+    </div>
+    <div class="contact-channels-grid">
+      <div class="contact-channel-card">
+        <div class="contact-channel-head">
+          <span class="badge badge-blue">Gmail 电子邮箱</span>
+          <span class="contact-tag">正式函件 / 勘误与商务</span>
+        </div>
+        <div class="contact-handle">xintangtang888@gmail.com</div>
+        <p class="contact-desc">适用于品牌参数核验资料提交、长文勘误附件发送及广告/联盟合作正式沟通。</p>
+        <div class="contact-card-actions">
+          <a class="btn btn-sm btn-gmail" href="mailto:xintangtang888@gmail.com?subject=%E3%80%90%E6%9C%BA%E5%9C%BA%E7%BB%B4%E5%BA%A6%E3%80%91%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%2F%E8%B5%84%E6%96%99%E5%8B%98%E8%AF%AF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span>Gmail 发信</span>
+          </a>
+          <button type="button" class="btn btn-sm btn-secondary copy-contact-btn" data-copy="xintangtang888@gmail.com">复制邮箱</button>
+        </div>
+      </div>
+      <div class="contact-channel-card">
+        <div class="contact-channel-head">
+          <span class="badge badge-green">Telegram (TLG)</span>
+          <span class="contact-tag">即时对话 / 快速响应</span>
+        </div>
+        <div class="contact-handle">@xintangtang</div>
+        <p class="contact-desc">适用于官网域名紧急切换通知、优惠码时效核对及日常即时交流沟通。</p>
+        <div class="contact-card-actions">
+          <a class="btn btn-sm btn-tlg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+            <span>Telegram 联系</span>
+          </a>
+          <button type="button" class="btn btn-sm btn-secondary copy-contact-btn" data-copy="@xintangtang">复制账号</button>
+        </div>
+      </div>
+    </div>
+    <div class="contact-modal-footer">
+      <span>提交信息变更时请附带品牌名称、涉及页面与可核验依据；我们核实后会同步更新数据库与页面核验日期。</span>
+      <a href="../../contact/index.html">完整联系说明 →</a>
+    </div>
   </div>
 </div>
 </body>

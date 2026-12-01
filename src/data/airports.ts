@@ -74,6 +74,9 @@ export const SITE_CONFIG = {
   baseUrl: "https://jichangwd.world",
   lastUpdated: "2026-12-01",
   indexNowKey: "6f8c2a9d4e1b7053c8a4f9d2e6b1307a",
+  contactEmail: "xintangtang888@gmail.com",
+  contactTelegram: "@xintangtang",
+  contactTelegramUrl: "https://t.me/xintangtang",
 };
 
 const SOURCE_NOTE = "公开收录资料整理自 jiediantuijian.shop（2026-12-01）与品牌推广页参数";

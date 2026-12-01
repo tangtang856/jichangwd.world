@@ -2737,7 +2737,7 @@ window.JICHANG_SEARCH_INDEX = [
   },
   {
     "title": "联系方式与勘误反馈",
-    "desc": "向机场维度提交套餐价格变动通知、机场域名变更勘误、教程修正建议或技术问题反馈。",
+    "desc": "通过 Gmail（xintangtang888@gmail.com）或 Telegram（@xintangtang）向机场维度提交套餐价格变动通知、域名变更勘误与商务合作洽谈。",
     "path": "contact/index.html",
     "keywords": "联系方式与数据勘误 contact",
     "featured": false

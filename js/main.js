@@ -23,7 +23,26 @@
   var searchInput = document.getElementById("site-search-input");
   var searchResults = document.getElementById("site-search-results");
 
+  // Contact Modal & Copy Helpers
+  var contactBtn = document.getElementById("contact-open-btn");
+  var contactModal = document.getElementById("contact-modal");
+  var contactClose = document.getElementById("contact-close-btn");
+
+  function openContact() {
+    closeSearch();
+    if (!contactModal) return;
+    contactModal.classList.add("open");
+    contactModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeContact() {
+    if (!contactModal) return;
+    contactModal.classList.remove("open");
+    contactModal.setAttribute("aria-hidden", "true");
+  }
+
   function openSearch() {
+    closeContact();
     if (!searchModal) return;
     searchModal.classList.add("open");
     searchModal.setAttribute("aria-hidden", "false");
@@ -34,6 +53,58 @@
         searchInput.focus();
       }, 30);
     }
+  }
+
+  if (contactBtn) {
+    contactBtn.addEventListener("click", openContact);
+  }
+  if (contactClose) {
+    contactClose.addEventListener("click", closeContact);
+  }
+  if (contactModal) {
+    contactModal.addEventListener("click", function (e) {
+      if (e.target === contactModal) closeContact();
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var copyBtn = e.target.closest ? e.target.closest(".copy-contact-btn") : null;
+    if (!copyBtn) return;
+    var val = copyBtn.getAttribute("data-copy");
+    if (!val) return;
+    var origText = copyBtn.getAttribute("data-orig-text") || copyBtn.textContent;
+    copyBtn.setAttribute("data-orig-text", origText);
+
+    function showCopied() {
+      copyBtn.textContent = "已复制 ✓";
+      clearTimeout(copyBtn._copyTimer);
+      copyBtn._copyTimer = setTimeout(function () {
+        copyBtn.textContent = origText;
+      }, 2000);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(showCopied, function () {
+        fallbackCopy(val);
+        showCopied();
+      });
+    } else {
+      fallbackCopy(val);
+      showCopied();
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {}
+    document.body.removeChild(ta);
   }
 
   function closeSearch() {
@@ -105,7 +176,10 @@
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeSearch();
+    if (e.key === "Escape") {
+      closeSearch();
+      closeContact();
+    }
   });
 
   // Hub Category Filter (guides & blog)
