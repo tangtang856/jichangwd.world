@@ -1,0 +1,348 @@
+import { AIRPORTS, SITE_CONFIG, type Airport } from "../data/airports.js";
+
+export interface BreadcrumbItem {
+  label: string;
+  /** 相对于网站根目录的路径，例如 "index.html" 或 "recommend/index.html" */
+  path?: string;
+}
+
+export interface PageMeta {
+  /** 相对于网站根目录的文件路径，例如 "index.html" 或 "recommend/budget/index.html" */
+  filePath: string;
+  /** 规范 URL 路径（不含域名），例如 "/" 或 "/recommend/budget/" */
+  canonicalPath: string;
+  title: string;
+  description: string;
+  h1: string;
+  activeNav: "home" | "recommend" | "ranking" | "review" | "compare" | "guides" | "blog" | "none";
+  robots?: string;
+  extraScripts?: string[];
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: Record<string, unknown>[];
+}
+
+export function getDepthPrefix(filePath: string): string {
+  const parts = filePath.split("/");
+  const depth = parts.length - 1;
+  if (depth === 0) return ".";
+  return Array(depth).fill("..").join("/");
+}
+
+export function rel(filePath: string, targetFromRoot: string): string {
+  const prefix = getDepthPrefix(filePath);
+  if (prefix === ".") return targetFromRoot;
+  return `${prefix}/${targetFromRoot}`;
+}
+
+export function escapeHtml(str: string): string {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function getMonthlyStarterPlan(ap: Airport) {
+  const monthly = ap.plans.filter((p) => p.billingCycle === "monthly" && p.price > 0);
+  if (monthly.length === 0) return null;
+  return [...monthly].sort((a, b) => a.price - b.price)[0];
+}
+
+export function getLowestVerifiedPerGbPlan(ap: Airport) {
+  const verified = ap.plans.filter(
+    (p) =>
+      p.verifiedForValueRanking &&
+      p.monthlyEquivalentPrice !== null &&
+      p.monthlyEquivalentTrafficGb !== null &&
+      p.monthlyEquivalentTrafficGb > 0
+  );
+  if (verified.length === 0) return null;
+  return [...verified].sort(
+    (a, b) =>
+      a.monthlyEquivalentPrice! / a.monthlyEquivalentTrafficGb! -
+      b.monthlyEquivalentPrice! / b.monthlyEquivalentTrafficGb!
+  )[0];
+}
+
+export function getTransparencyScore(ap: Airport): number {
+  const m = ap.transparencyMetrics;
+  return m.architectureScore + m.valueClarityScore + m.compatibilityScore;
+}
+
+export function buildOrganizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.baseUrl}/`,
+    logo: `${SITE_CONFIG.baseUrl}/assets/favicon.svg`,
+    description: "专注机场推荐、VPN 节点参数核验、性价比排行与客户端使用教程的中文技术资讯站点。",
+  };
+}
+
+export function buildWebsiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.baseUrl}/`,
+    inLanguage: "zh-CN",
+  };
+}
+
+export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => {
+      const cleanPath =
+        item.path === "index.html"
+          ? "/"
+          : item.path
+          ? "/" + item.path.replace(/index\.html$/, "")
+          : "/";
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.label,
+        item: `${SITE_CONFIG.baseUrl}${cleanPath}`,
+      };
+    }),
+  };
+}
+
+export function renderBreadcrumbsHtml(filePath: string, items?: BreadcrumbItem[]): string {
+  if (!items || items.length === 0) return "";
+  const parts = items.map((item, idx) => {
+    const isLast = idx === items.length - 1;
+    if (isLast || !item.path) {
+      return `<span aria-current="page">${escapeHtml(item.label)}</span>`;
+    }
+    return `<a href="${rel(filePath, item.path)}">${escapeHtml(item.label)}</a>`;
+  });
+  return `<nav class="breadcrumb container" aria-label="面包屑导航">${parts.join(" <span>/</span> ")}</nav>`;
+}
+
+export function renderHeader(filePath: string, activeNav: PageMeta["activeNav"]): string {
+  const navItems: { key: PageMeta["activeNav"]; label: string; target: string }[] = [
+    { key: "home", label: "首页", target: "index.html" },
+    { key: "recommend", label: "机场推荐", target: "recommend/index.html" },
+    { key: "ranking", label: "机场排行", target: "ranking/index.html" },
+    { key: "review", label: "机场评测", target: "review/index.html" },
+    { key: "compare", label: "机场对比", target: "compare/index.html" },
+    { key: "guides", label: "使用教程", target: "guides/index.html" },
+    { key: "blog", label: "博客文章", target: "blog/index.html" },
+  ];
+
+  const navLinks = navItems
+    .map(
+      (item) =>
+        `<a href="${rel(filePath, item.target)}"${
+          activeNav === item.key ? ' class="active"' : ""
+        }>${item.label}</a>`
+    )
+    .join("");
+
+  return `<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="${rel(filePath, "index.html")}">
+      <span class="logo-mark" aria-hidden="true">度</span>
+      <span>${SITE_CONFIG.name}</span>
+    </a>
+    <nav id="main-nav" class="main-nav" aria-label="主导航">
+      ${navLinks}
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="search-open-btn" class="btn-icon" aria-label="站内搜索">搜索</button>
+      <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="展开菜单">菜单</button>
+    </div>
+  </div>
+</header>`;
+}
+
+export function renderFooter(filePath: string): string {
+  return `<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>${SITE_CONFIG.name} · ${SITE_CONFIG.domain}</h3>
+        <p>面向中文用户的机场推荐、VPN 节点资料核验、性价比排行与客户端教程知识库。所有榜单均公开评分依据，严格区分官方公开资料与尚未核实项。</p>
+      </div>
+      <div>
+        <h4>核心栏目</h4>
+        <ul class="footer-links">
+          <li><a href="${rel(filePath, "recommend/index.html")}">机场推荐专题</a></li>
+          <li><a href="${rel(filePath, "ranking/overall/index.html")}">机场综合排行榜</a></li>
+          <li><a href="${rel(filePath, "ranking/value/index.html")}">性价比排行榜</a></li>
+          <li><a href="${rel(filePath, "compare/index.html")}">机场横向对比工具</a></li>
+          <li><a href="${rel(filePath, "review/index.html")}">独立机场评测</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>教程与百科</h4>
+        <ul class="footer-links">
+          <li><a href="${rel(filePath, "guides/windows/index.html")}">Windows 使用教程</a></li>
+          <li><a href="${rel(filePath, "guides/ios/index.html")}">iOS 小火箭教程</a></li>
+          <li><a href="${rel(filePath, "guides/android/index.html")}">Android 客户端教程</a></li>
+          <li><a href="${rel(filePath, "guides/macos/index.html")}">macOS 配置教程</a></li>
+          <li><a href="${rel(filePath, "glossary/index.html")}">机场知识百科</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>信任与规范</h4>
+        <ul class="footer-links">
+          <li><a href="${rel(filePath, "editorial-policy/index.html")}">编辑政策与评分标准</a></li>
+          <li><a href="${rel(filePath, "about/index.html")}">关于我们</a></li>
+          <li><a href="${rel(filePath, "contact/index.html")}">联系方式与勘误</a></li>
+          <li><a href="${rel(filePath, "privacy-policy/index.html")}">隐私政策</a></li>
+          <li><a href="${rel(filePath, "disclaimer/index.html")}">免责声明</a></li>
+          <li><a href="${rel(filePath, "sitemap-index.xml")}">站点地图 (Sitemap)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ${SITE_CONFIG.name} (${SITE_CONFIG.domain}). 资料最后核验日期：${SITE_CONFIG.lastUpdated}</span>
+      <span>提示：本站不提供任何代理服务器或跨境接入服务，所有价格与可用性请以服务商实时页面为准。</span>
+    </div>
+  </div>
+</footer>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+  <div class="search-panel">
+    <div class="search-input-wrap">
+      <input type="search" id="site-search-input" placeholder="搜索机场名称、教程（Windows/iOS）、协议或术语..." autocomplete="off">
+      <button type="button" id="search-close-btn" class="btn-icon">关闭</button>
+    </div>
+    <div id="site-search-results" class="search-results"></div>
+  </div>
+</div>`;
+}
+
+export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
+  const depthPrefix = getDepthPrefix(meta.filePath);
+  const canonicalUrl = `${SITE_CONFIG.baseUrl}${meta.canonicalPath}`;
+  const robots = meta.robots || "index, follow";
+  const allSchemas = [
+    buildOrganizationSchema(),
+    buildWebsiteSchema(),
+    ...(meta.breadcrumbs ? [buildBreadcrumbSchema(meta.breadcrumbs)] : []),
+    ...(meta.schemas || []),
+  ];
+  const schemaTags = allSchemas
+    .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
+    .join("\n  ");
+
+  const extraScriptTags = (meta.extraScripts || [])
+    .map((s) => `<script src="${rel(meta.filePath, s)}" defer></script>`)
+    .join("\n  ");
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(meta.title)}</title>
+  <meta name="description" content="${escapeHtml(meta.description)}">
+  <meta name="robots" content="${robots}">
+  <link rel="canonical" href="${canonicalUrl}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${SITE_CONFIG.name}">
+  <meta property="og:title" content="${escapeHtml(meta.title)}">
+  <meta property="og:description" content="${escapeHtml(meta.description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="${escapeHtml(meta.title)}">
+  <meta name="twitter:description" content="${escapeHtml(meta.description)}">
+  <link rel="icon" type="image/svg+xml" href="${rel(meta.filePath, "assets/favicon.svg")}">
+  <link rel="stylesheet" href="${rel(meta.filePath, "css/style.css")}">
+  ${schemaTags}
+  <script src="${rel(meta.filePath, "js/airports-data.js")}" defer></script>
+  <script src="${rel(meta.filePath, "js/main.js")}" defer></script>
+  ${extraScriptTags}
+</head>
+<body data-root="${depthPrefix}">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  ${renderHeader(meta.filePath, meta.activeNav)}
+  ${renderBreadcrumbsHtml(meta.filePath, meta.breadcrumbs)}
+  <main id="main-content">
+    ${bodyHtml}
+  </main>
+  ${renderFooter(meta.filePath)}
+</body>
+</html>
+`;
+}
+
+export function renderAirportCard(filePath: string, ap: Airport): string {
+  const starter = getMonthlyStarterPlan(ap);
+  const priceLabel = starter ? `¥${starter.price}/月起` : "尚未核实";
+  const trafficLabel = starter ? `${starter.trafficGb} GB/月` : "尚未核实";
+  return `<article class="card">
+  <div class="airport-card-top">
+    <div>
+      <h3 class="card-title"><a href="${rel(filePath, `airport/${ap.slug}/index.html`)}">${escapeHtml(ap.name)}</a></h3>
+      <span class="badge badge-warn">${escapeHtml(ap.testStatusLabel)}</span>
+    </div>
+    <div class="airport-price">${escapeHtml(priceLabel)}</div>
+  </div>
+  <p style="font-size:0.92rem;">${escapeHtml(ap.tagline)}</p>
+  <ul class="spec-list">
+    <li><span class="spec-label">适合人群</span><span class="spec-val">${escapeHtml(ap.suitableFor.slice(0, 2).join(" / "))}</span></li>
+    <li><span class="spec-label">入门流量</span><span class="spec-val">${escapeHtml(trafficLabel)}</span></li>
+    <li><span class="spec-label">线路类型</span><span class="spec-val">${escapeHtml(ap.lineType)}</span></li>
+    <li><span class="spec-label">支持协议</span><span class="spec-val">${escapeHtml(ap.protocols[0])}</span></li>
+  </ul>
+  <div class="pros-cons-mini">
+    <p><strong>优点：</strong>${escapeHtml(ap.advantages[0])}</p>
+    <p><strong>注意：</strong>${escapeHtml(ap.disadvantages[0])}</p>
+  </div>
+  <div class="card-footer-actions">
+    <a class="btn btn-sm btn-primary" href="${rel(filePath, `review/${ap.slug}/index.html`)}">查看深度评测</a>
+    <a class="btn btn-sm btn-secondary" href="${rel(filePath, `airport/${ap.slug}/index.html`)}">套餐资料</a>
+  </div>
+</article>`;
+}
+
+export function renderSidebar(
+  filePath: string,
+  toc: { id: string; label: string }[],
+  relatedLinks: { label: string; path: string }[]
+): string {
+  const tocHtml =
+    toc.length > 0
+      ? `<div class="sidebar-box">
+    <h3>本页目录</h3>
+    <ul class="sidebar-links">
+      ${toc.map((t) => `<li><a href="#${t.id}">${escapeHtml(t.label)}</a></li>`).join("")}
+    </ul>
+  </div>`
+      : "";
+
+  const relatedHtml = `<div class="sidebar-box">
+    <h3>相关专题与工具</h3>
+    <ul class="sidebar-links">
+      ${relatedLinks
+        .map((l) => `<li><a href="${rel(filePath, l.path)}">${escapeHtml(l.label)}</a></li>`)
+        .join("")}
+    </ul>
+  </div>`;
+
+  const latestHtml = `<div class="sidebar-box">
+    <h3>核验与最新更新</h3>
+    <p style="font-size:0.86rem;margin-bottom:0.6rem;">最近资料核验：${SITE_CONFIG.lastUpdated}</p>
+    <ul class="sidebar-links">
+      <li><a href="${rel(filePath, "ranking/value/index.html")}">每 GB 性价比排行榜</a></li>
+      <li><a href="${rel(filePath, "compare/index.html")}">机场参数横向比较</a></li>
+      <li><a href="${rel(filePath, "editorial-policy/index.html")}">查看编辑政策与评分标准</a></li>
+    </ul>
+  </div>`;
+
+  return `<aside class="article-sidebar">
+  ${tocHtml}
+  ${relatedHtml}
+  ${latestHtml}
+</aside>`;
+}
+
+export function getAllAirports() {
+  return AIRPORTS;
+}

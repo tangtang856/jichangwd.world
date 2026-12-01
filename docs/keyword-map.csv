@@ -1,0 +1,49 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐;机场节点;性价比机场;梯子推荐;vpn;vpn机场;vpn节点;vpn推荐,Transactional / Commercial Investigation (Core Hub),https://jichangwd.world/,Homepage (Pillar),P0,机场推荐与 VPN 节点选购指南（2026）：性价比梯子排行、评测与对比 - 机场维度,2026 机场推荐与 VPN 节点选购指南：结构化核验、排行与对比
+机场推荐专题,Commercial Investigation (Topic Hub),https://jichangwd.world/recommend/,Topic Hub,P0,机场推荐专题分类：按预算、专线稳定性、AI 与流媒体需求筛选 - 机场维度,按使用场景选择机场推荐方案
+性价比机场;便宜机场推荐;低预算梯子,Commercial Investigation (Budget),https://jichangwd.world/recommend/budget/,Topic Cluster,P0,低预算性价比机场推荐：月付入门方案与每 GB 成本核算 - 机场维度,低预算与高性价比机场推荐
+高端专线机场;IPLC机场推荐;IEPL专线梯子,Commercial Investigation (Premium),https://jichangwd.world/recommend/premium/,Topic Cluster,P1,高端 IPLC/IEPL 专线机场推荐：低延迟与高可靠性方案整理 - 机场维度,高端专线机场推荐：IPLC 与 IEPL 方案解析
+新手梯子推荐;小白机场推荐,Informational / Commercial (Beginner),https://jichangwd.world/recommend/beginner/,Topic Cluster,P0,新手入门梯子与机场推荐：客户端简单、支持月付试用的方案 - 机场维度,新手入门机场与梯子推荐指南
+稳定机场推荐;晚高峰不掉线vpn机场,Commercial Investigation (Stability),https://jichangwd.world/recommend/stable/,Topic Cluster,P1,稳定性优先 VPN 机场推荐：专线架构与公开运营记录分析 - 机场维度,稳定性优先机场推荐：架构与风险控制
+ChatGPT机场推荐;Claude机场节点;AI专用梯子,Commercial Investigation (AI Use Case),https://jichangwd.world/recommend/ai/,Topic Cluster,P1,AI 服务专用机场节点推荐：ChatGPT、Claude 与 Gemini 适配说明 - 机场维度,AI 服务专用机场与节点选择指南
+流媒体解锁机场;Netflix节点推荐;TikTok机场,Commercial Investigation (Streaming),https://jichangwd.world/recommend/streaming/,Topic Cluster,P1,流媒体解锁机场推荐：Netflix、Disney+ 与 TikTok 节点说明 - 机场维度,流媒体解锁机场与原生 IP 节点指南
+机场排行榜总览,Commercial Investigation (Ranking Hub),https://jichangwd.world/ranking/,Ranking Hub,P0,机场排行榜中心：综合榜、性价比榜、低预算榜与稳定性榜 - 机场维度,机场多维度排行榜（公开评分规则）
+机场综合排行榜;2026梯子排名,Commercial Investigation (Overall Ranking),https://jichangwd.world/ranking/overall/,Ranking Page,P0,2026 机场综合排行榜：基于公开可核验维度的客观排序 - 机场维度,2026 机场综合排行榜
+机场性价比排行榜;每GB最便宜机场,Commercial Investigation (Value Ranking),https://jichangwd.world/ranking/value/,Ranking Page,P0,机场性价比排行榜：每 GB 单价自动核算（区分月付、年付与倍率） - 机场维度,机场性价比排行榜（每 GB 成本核算）
+低预算机场排行榜;15元以下机场,Commercial Investigation (Budget Ranking),https://jichangwd.world/ranking/budget/,Ranking Page,P1,低预算机场排行榜：入门月付套餐与基础流量对比 - 机场维度,低预算机场排行榜
+机场稳定性排行榜;专线机场排名,Commercial Investigation (Stable Ranking),https://jichangwd.world/ranking/stable/,Ranking Page,P1,机场稳定性参考榜：基于 IPLC/IEPL 专线架构与运营周期整理 - 机场维度,机场稳定性架构参考排行榜
+机场横向对比;vpn机场对比工具,Comparison / Interactive Tool,https://jichangwd.world/compare/,Comparison Tool,P0,机场横向对比工具：价格、流量、每 GB 成本与协议参数并排比较 - 机场维度,机场参数横向比较工具
+TNTCloud 资料,Brand Navigational / Informational,https://jichangwd.world/airport/tntcloud/,Airport Profile,P1,TNTCloud 机场资料页：套餐价格、Trojan 协议与 IPLC 节点整理 - 机场维度,TNTCloud 机场基础资料与公开套餐
+青云梯 资料,Brand Navigational / Informational,https://jichangwd.world/airport/qingyunti/,Airport Profile,P1,青云梯（QingYunTi）机场资料页：IPLC 专线套餐与节点信息 - 机场维度,青云梯（QingYunTi）机场基础资料
+二猫云 资料,Brand Navigational / Informational,https://jichangwd.world/airport/ermaocloud/,Airport Profile,P1,二猫云（ErmaoCloud）机场资料页：套餐定价、原生 IP 与客户端信息 - 机场维度,二猫云（ErmaoCloud）机场基础资料
+优信云 资料,Brand Navigational / Informational,https://jichangwd.world/airport/youxinyun/,Airport Profile,P1,优信云（YouXinYun）机场资料页：入门价格、BGP 专线与协议支持 - 机场维度,优信云（YouXinYun）机场基础资料
+WgetCloud 资料,Brand Navigational / Informational,https://jichangwd.world/airport/wgetcloud/,Airport Profile,P1,WgetCloud（原 GaCloud）机场资料页：专线套餐与公开参数整理 - 机场维度,WgetCloud 机场基础资料与公开参数
+机场评测中心,Review Hub,https://jichangwd.world/review/,Review Hub,P1,独立机场评测中心：区分官方公开资料与实测状态 - 机场维度,独立机场评测与资料核验汇总
+TNTCloud 评测怎么样,Brand Review,https://jichangwd.world/review/tntcloud/,Airport Review,P1,TNTCloud 深度评测与核验报告：套餐成本、IPLC 线路与注意事项 - 机场维度,TNTCloud 独立评测与资料核验
+青云梯 评测怎么样,Brand Review,https://jichangwd.world/review/qingyunti/,Airport Review,P1,青云梯深度评测与核验报告：老牌 IPLC 专线优缺点与风险提示 - 机场维度,青云梯（QingYunTi）独立评测与资料核验
+二猫云 评测怎么样,Brand Review,https://jichangwd.world/review/ermaocloud/,Airport Review,P1,二猫云深度评测与核验报告：套餐结构、客户端限制与适用人群 - 机场维度,二猫云（ErmaoCloud）独立评测与资料核验
+优信云 评测怎么样,Brand Review,https://jichangwd.world/review/youxinyun/,Airport Review,P1,优信云深度评测与核验报告：低门槛套餐与多协议兼容性分析 - 机场维度,优信云（YouXinYun）独立评测与资料核验
+WgetCloud 评测怎么样,Brand Review,https://jichangwd.world/review/wgetcloud/,Airport Review,P1,WgetCloud 深度评测与核验报告：高端专线定位、高门槛与替代对比 - 机场维度,WgetCloud 独立评测与资料核验
+机场客户端使用教程,Tutorial Hub,https://jichangwd.world/guides/,Guide Hub,P0,机场客户端使用教程中心：Windows、Android、iOS 与 macOS 配置指南 - 机场维度,机场与 VPN 客户端使用教程中心
+Windows 机场教程;Clash Verge Rev 教程;v2rayN 教程,Tutorial (Windows),https://jichangwd.world/guides/windows/,Guide Page,P0,Windows 机场使用教程：Clash Verge Rev 与 v2rayN 下载及订阅配置 - 机场维度,Windows 机场客户端使用教程（Clash Verge Rev / v2rayN）
+Android 机场教程;安卓梯子怎么用,Tutorial (Android),https://jichangwd.world/guides/android/,Guide Page,P0,Android 安卓机场教程：Clash Meta 与 v2rayNG 导入节点步骤 - 机场维度,Android 安卓机场客户端使用教程
+iOS 小火箭教程;Shadowrocket 教程;苹果手机怎么用机场,Tutorial (iOS),https://jichangwd.world/guides/ios/,Guide Page,P0,iOS 苹果机场教程：Shadowrocket（小火箭）下载与订阅配置说明 - 机场维度,iOS 小火箭（Shadowrocket）配置与使用教程
+macOS 机场教程;Mac 梯子客户端设置,Tutorial (macOS),https://jichangwd.world/guides/macos/,Guide Page,P1,macOS 机场使用教程：Clash Verge Rev 系统代理与 TUN 模式配置 - 机场维度,macOS 机场客户端配置与优化教程
+机场订阅链接怎么导入;机场分流规则怎么设置,Tutorial (General),https://jichangwd.world/guides/subscription-setup/,Guide Page,P1,机场订阅链接导入教程：分流规则、节点更新与常见报错排查 - 机场维度,机场订阅导入、分流模式与常见故障排查教程
+机场选购攻略;怎么选机场,Informational / Guide Hub,https://jichangwd.world/blog/,Blog Hub,P1,机场选购指南与深度文章：避坑清单、协议对比与实战经验 - 机场维度,机场选购指南与技术解析文章
+2026怎么选机场;购买机场要注意什么,Question / Guide (Long-tail),https://jichangwd.world/blog/how-to-choose-airport/,Blog Article,P0,如何挑选靠谱的机场？2026 购买前必查的 6 个核心维度 - 机场维度,如何挑选靠谱机场：购买前必查的 6 个核心维度
+VPN 和机场有什么区别;vpn机场和传统vpn哪个好,Question / Comparison,https://jichangwd.world/blog/vpn-vs-airport/,Blog Article,P0,传统 VPN 与机场有什么区别？普通用户应该如何选择 - 机场维度,传统 VPN 与机场（代理订阅服务）核心区别解析
+如何判断机场套餐是否划算;机场每GB多少钱合理,Question / Value Analysis,https://jichangwd.world/blog/how-to-calculate-value/,Blog Article,P1,如何判断机场套餐是否划算？每 GB 单价、倍率与折算公式详解 - 机场维度,如何判断机场套餐是否划算：单价与倍率核算方法
+ChatGPT 用什么机场节点;AI 封号和节点有关系吗,Question / AI Guide,https://jichangwd.world/blog/ai-node-selection-guide/,Blog Article,P1,使用 ChatGPT 和 Claude 如何选择机场节点？原生 IP 与分流要点 - 机场维度,使用 ChatGPT、Claude 与 Gemini 的机场节点选择指南
+机场买月付还是年付好;如何防止机场跑路,Question / Risk Control,https://jichangwd.world/blog/monthly-vs-annual-plan/,Blog Article,P1,机场选月付还是年付？降低失联与跑路风险的实用策略 - 机场维度,机场套餐选月付还是年付？风险控制与多备用策略
+机场术语百科;代理基础知识,Knowledge Base Hub,https://jichangwd.world/glossary/,Glossary Hub,P1,机场与 VPN 节点知识百科：专线、协议、倍率与原生 IP 术语解析 - 机场维度,机场与 VPN 节点术语知识百科
+什么是 IPLC 和 IEPL 专线,Informational (Glossary),https://jichangwd.world/glossary/iplc-iepl/,Glossary Entry,P1,什么是 IPLC 与 IEPL 专线？和普通直连、BGP 中继有什么区别 - 机场维度,什么是 IPLC 与 IEPL 专线？
+Shadowsocks Trojan VLESS Reality Hysteria2 区别,Informational (Glossary),https://jichangwd.world/glossary/protocols-ss-trojan-vless/,Glossary Entry,P1,Shadowsocks、Trojan、VLESS Reality 与 Hysteria 2 协议有什么区别 - 机场维度,主流机场传输协议解析（SS / Trojan / VLESS / Hysteria 2）
+什么是节点倍率;机场流量倍率怎么算,Informational (Glossary),https://jichangwd.world/glossary/traffic-multiplier/,Glossary Entry,P1,什么是机场节点倍率？1x、2x 与 0.5x 倍率如何影响可用流量 - 机场维度,什么是机场节点倍率及流量折算规则
+什么是机场订阅链接;订阅链接泄露怎么办,Informational (Glossary),https://jichangwd.world/glossary/subscription-link/,Glossary Entry,P2,什么是机场订阅链接？安全保管、重置与防泄漏指南 - 机场维度,什么是机场订阅链接及安全使用注意事项
+什么是原生 IP;流媒体解锁原理,Informational (Glossary),https://jichangwd.world/glossary/native-ip-streaming/,Glossary Entry,P2,什么是原生 IP 与 DNS 解锁？流媒体和 AI 服务识别机制解析 - 机场维度,什么是原生 IP 与流媒体解锁机制
+关于机场维度,Trust / Brand,https://jichangwd.world/about/,Trust Page,P2,关于我们 - 机场维度（jichangwd.world）,关于我们
+联系机场维度,Trust / Contact,https://jichangwd.world/contact/,Trust Page,P2,联系方式与勘误反馈 - 机场维度,联系方式与数据勘误
+编辑政策与评分标准,Trust / Policy,https://jichangwd.world/editorial-policy/,Trust Page,P1,编辑政策、资料核验标准与排行榜评分说明 - 机场维度,编辑政策与数据核验标准
+隐私政策,Trust / Legal,https://jichangwd.world/privacy-policy/,Trust Page,P2,隐私政策 - 机场维度,隐私政策
+免责声明,Trust / Legal,https://jichangwd.world/disclaimer/,Trust Page,P2,免责声明与风险提示 - 机场维度,免责声明

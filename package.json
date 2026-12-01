@@ -1,0 +1,19 @@
+{
+  "name": "jichangwd-world",
+  "version": "1.0.0",
+  "description": "中文机场资讯与独立评测门户 (jichangwd.world) - 纯静态 HTML/CSS 极速 SEO 架构",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "audit:seo": "tsx scripts/audit-seo.ts",
+    "audit:links": "tsx scripts/check-links.ts",
+    "audit:content": "tsx scripts/validate-content.ts",
+    "qa": "npm run audit:seo && npm run audit:links && npm run audit:content"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
