@@ -140,7 +140,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <div class="card-footer-actions">
     <a class="btn btn-sm btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达官网</a>
     <a class="btn btn-sm btn-secondary" href="${rel(filePath, `review/${ap.slug}/index.html`)}">独立评测</a>
-    ${ap.couponCode ? `<span class="badge badge-green">券: ${escapeHtml(ap.couponCode)}</span>` : ""}
+    ${ap.couponCode ? `<button type="button" class="coupon-pill copy-contact-btn" data-copy="${escapeHtml(ap.couponCode)}" title="点击复制优惠码 ${escapeHtml(ap.couponCode)}">券: ${escapeHtml(ap.couponCode)}</button>` : ""}
   </div>
 </article>`;
       })
