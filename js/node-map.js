@@ -109,7 +109,7 @@
       "<p>" +
       escapeHtml(info.desc) +
       "</p>" +
-      '<div style="font-size:0.76rem;color:#99f6e4;">适用：' +
+      '<div style="font-size:0.76rem;color:#fde68a;">适用：' +
       escapeHtml(info.tags) +
       " · 收录覆盖：<strong>" +
       matched.length +

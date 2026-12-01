@@ -1,43 +1,43 @@
 /* ==========================================================================
    机场维度 (jichangwd.world) - 现代科技杂志门户视觉框架
-   配色：护眼浅灰绿底色 (#f4f7f6) + 深墨青/翡翠主强调 (#0f766e / #10b981) + 深青暗夜节点拓扑看板 (#0b1c20)
+   配色：护眼浅灰褐底色 (#f6f4f1) + 深墨褐主强调 (#6b4423 / #b4692e) + 暗夜节点拓扑看板 (#1a1412)
    技术：纯原生 CSS，零外部框架，支持 file:// 相对路径与秒开渲染
    ========================================================================== */
 
 :root {
-  --bg-page: #f4f7f6;
+  --bg-page: #f6f4f1;
   --bg-surface: #ffffff;
-  --bg-subtle: #edf2f0;
-  --bg-tint: #f0fdfa;
-  --bg-emerald-soft: #ecfdf5;
+  --bg-subtle: #ede9e3;
+  --bg-tint: #f5efe8;
+  --bg-emerald-soft: #f5ede0;
   --bg-warn: #fffbeb;
 
-  --ink-dark: #0b1c20;
-  --ink-panel: #11282e;
-  --ink-panel-light: #17353d;
+  --ink-dark: #1a1412;
+  --ink-panel: #241c18;
+  --ink-panel-light: #332722;
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-primary: #1c1917;
+  --text-secondary: #44403c;
+  --text-muted: #78716c;
 
-  --brand-primary: #0f766e;
-  --brand-hover: #115e59;
-  --brand-emerald: #10b981;
-  --brand-cyan: #06b6d4;
-  --brand-soft: #99f6e4;
+  --brand-primary: #6b4423;
+  --brand-hover: #533319;
+  --brand-emerald: #d97706;
+  --brand-cyan: #c28448;
+  --brand-soft: #decab5;
 
-  --border-light: #dbe4e1;
-  --border-medium: #bfd0cb;
+  --border-light: #e3ddd5;
+  --border-medium: #cbc0b3;
   --border-warn: #fde68a;
   --warn-text: #92400e;
-  --success-text: #065f46;
+  --success-text: #6b4423;
 
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  --shadow-sm: 0 1px 3px rgba(11, 28, 32, 0.05);
-  --shadow-md: 0 8px 24px rgba(11, 28, 32, 0.08);
+  --shadow-sm: 0 1px 3px rgba(26, 20, 18, 0.06);
+  --shadow-md: 0 8px 24px rgba(26, 20, 18, 0.09);
 
   --container-max: 1220px;
   --article-max: 800px;
@@ -261,7 +261,7 @@ pre {
   color: #fff;
   font-size: 0.95rem;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 2px 8px rgba(107, 68, 35, 0.28);
 }
 
 .logo-sub {
@@ -362,10 +362,10 @@ pre {
    Hero Split Showcase + Dynamic Global Node Topology Map
    ========================================================================== */
 .hero-magazine {
-  background: linear-gradient(135deg, #0b1c20 0%, #102a30 60%, #0d3634 100%);
-  color: #f8fafc;
+  background: linear-gradient(135deg, #16110f 0%, #261d19 58%, #36261d 100%);
+  color: #faf7f2;
   padding: 2.5rem 0 2.75rem;
-  border-bottom: 3px solid var(--brand-emerald);
+  border-bottom: 3px solid #c28448;
 }
 
 .hero-split {
@@ -388,13 +388,13 @@ pre {
 }
 
 .hero-magazine .hero-lead {
-  color: #cbd5e1;
+  color: #d6cfc7;
   font-size: 1rem;
   margin-bottom: 1.35rem;
 }
 
 .hero-magazine .hero-lead strong {
-  color: #6ee7b7;
+  color: #fcd34d;
 }
 
 .hero-badge {
@@ -403,9 +403,9 @@ pre {
   gap: 0.45rem;
   padding: 0.28rem 0.78rem;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.14);
-  color: #6ee7b7;
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(217, 119, 6, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(217, 119, 6, 0.4);
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 1rem;
@@ -415,15 +415,15 @@ pre {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  background: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
   animation: liveDot 2s infinite;
 }
 
 @keyframes liveDot {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
 }
 
 .hero-actions {
@@ -435,20 +435,20 @@ pre {
 
 .hero-note {
   font-size: 0.83rem;
-  color: #94a3b8;
-  background: rgba(15, 23, 42, 0.55);
-  border-left: 3px solid var(--brand-emerald);
+  color: #c7beb5;
+  background: rgba(20, 15, 13, 0.65);
+  border-left: 3px solid #d97706;
   padding: 0.55rem 0.85rem;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 /* Interactive Dynamic Node Map + Multi-Country Sidebar */
 .node-hub-panel {
-  background: rgba(9, 24, 28, 0.88);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  background: rgba(20, 15, 13, 0.92);
+  border: 1px solid rgba(217, 119, 6, 0.32);
   border-radius: var(--radius-lg);
   padding: 1rem;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
 }
 
 .node-hub-head {
@@ -459,12 +459,12 @@ pre {
   gap: 0.5rem;
   padding-bottom: 0.65rem;
   margin-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  border-bottom: 1px solid rgba(214, 207, 199, 0.16);
   font-size: 0.84rem;
 }
 
 .node-hub-title {
-  color: #ecfdf5;
+  color: #fef3c7;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -486,8 +486,8 @@ pre {
 
 .map-stage {
   position: relative;
-  background: radial-gradient(circle at 55% 45%, #12343b 0%, #09181c 100%);
-  border: 1px solid rgba(45, 212, 191, 0.16);
+  background: radial-gradient(circle at 55% 45%, #2d221c 0%, #140f0d 100%);
+  border: 1px solid rgba(224, 159, 90, 0.22);
   border-radius: var(--radius-md);
   padding: 0.5rem;
   display: flex;
@@ -503,14 +503,14 @@ pre {
 }
 
 .map-land {
-  fill: #173840;
-  stroke: #26535d;
+  fill: #352822;
+  stroke: #544036;
   stroke-width: 0.9;
 }
 
 .map-arc {
   fill: none;
-  stroke: rgba(45, 212, 191, 0.26);
+  stroke: rgba(245, 158, 11, 0.28);
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
   animation: routeFlow 2.6s linear infinite;
@@ -518,7 +518,7 @@ pre {
 }
 
 .map-arc.active {
-  stroke: #10b981;
+  stroke: #f59e0b;
   stroke-width: 2.4;
 }
 
@@ -530,7 +530,7 @@ pre {
 
 .map-node-pulse {
   fill: none;
-  stroke: #2dd4bf;
+  stroke: #e09f5a;
   stroke-width: 1.4;
   transform-box: fill-box;
   transform-origin: center;
@@ -538,7 +538,7 @@ pre {
 }
 
 .map-node-group.active .map-node-pulse {
-  stroke: #10b981;
+  stroke: #fbbf24;
   stroke-width: 2;
 }
 
@@ -548,17 +548,17 @@ pre {
 }
 
 .map-node-dot {
-  fill: #2dd4bf;
+  fill: #e09f5a;
   cursor: pointer;
   transition: r 0.2s ease, fill 0.2s ease;
 }
 
 .map-node-group.active .map-node-dot {
-  fill: #34d399;
+  fill: #fbbf24;
 }
 
 .map-node-label {
-  fill: #cbd5e1;
+  fill: #d6cfc7;
   font-size: 10px;
   font-weight: 600;
   cursor: pointer;
@@ -570,7 +570,7 @@ pre {
 }
 
 .map-origin-dot {
-  fill: #fbbf24;
+  fill: #38bdf8;
 }
 
 .country-sidebar {
@@ -591,9 +591,9 @@ pre {
   justify-content: space-between;
   padding: 0.38rem 0.55rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(23, 53, 61, 0.65);
-  color: #e2e8f0;
+  border: 1px solid rgba(214, 207, 199, 0.22);
+  background: rgba(51, 39, 34, 0.72);
+  color: #e7e2dc;
   font-size: 0.78rem;
   font-weight: 600;
   font-family: inherit;
@@ -602,34 +602,34 @@ pre {
 }
 
 .country-btn:hover {
-  border-color: #10b981;
+  border-color: #f59e0b;
   color: #ffffff;
 }
 
 .country-btn.active {
-  background: #0f766e;
-  border-color: #34d399;
+  background: #6b4423;
+  border-color: #fbbf24;
   color: #ffffff;
 }
 
 .country-detail-card {
-  background: rgba(17, 40, 46, 0.92);
-  border: 1px solid rgba(45, 212, 191, 0.22);
+  background: rgba(34, 26, 22, 0.94);
+  border: 1px solid rgba(224, 159, 90, 0.25);
   border-radius: var(--radius-md);
   padding: 0.72rem 0.8rem;
   font-size: 0.81rem;
-  color: #cbd5e1;
+  color: #d6cfc7;
   flex: 1;
 }
 
 .country-detail-card h3 {
-  color: #6ee7b7;
+  color: #fde68a;
   font-size: 0.92rem;
   margin-bottom: 0.35rem;
 }
 
 .country-detail-card p {
-  color: #cbd5e1;
+  color: #d6cfc7;
   font-size: 0.79rem;
   margin-bottom: 0.45rem;
   line-height: 1.5;
@@ -646,17 +646,17 @@ pre {
   display: inline-block;
   padding: 0.16rem 0.48rem;
   border-radius: 4px;
-  background: rgba(16, 185, 129, 0.18);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #a7f3d0;
+  background: rgba(217, 119, 6, 0.22);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fde68a;
   font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .country-brand-link:hover {
-  background: #10b981;
-  color: #0b1c20;
+  background: #f59e0b;
+  color: #1a1412;
   text-decoration: none;
 }
 
@@ -694,14 +694,14 @@ pre {
 }
 
 .btn-emerald {
-  background: var(--brand-emerald);
-  color: #062820;
+  background: #f59e0b;
+  color: #1a1412;
   font-weight: 700;
 }
 
 .btn-emerald:hover {
-  background: #34d399;
-  color: #062820;
+  background: #fbbf24;
+  color: #1a1412;
 }
 
 .btn-ghost-dark {
@@ -761,7 +761,7 @@ pre {
 .badge-green {
   background: var(--bg-emerald-soft);
   color: var(--success-text);
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--brand-soft);
 }
 
 /* ==========================================================================
@@ -815,7 +815,7 @@ pre {
 
 .spotlight-lead {
   border: 2px solid var(--brand-primary);
-  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 35%);
+  background: linear-gradient(180deg, #f5efe8 0%, #ffffff 35%);
 }
 
 /* Grids & Cards (for inner topic pages & hubs) */
@@ -984,7 +984,7 @@ thead th {
 }
 
 tbody tr:nth-child(even) {
-  background: #fafcfb;
+  background: #fbfaf8;
 }
 
 tbody tr:hover {
@@ -1274,18 +1274,18 @@ details.faq-item p {
 }
 
 .sidebar-box.sidebar-accent {
-  background: linear-gradient(180deg, #0b1c20 0%, #11282e 100%);
-  color: #f8fafc;
-  border-color: rgba(16, 185, 129, 0.35);
+  background: linear-gradient(180deg, #1a1412 0%, #2a201b 100%);
+  color: #faf7f2;
+  border-color: rgba(217, 119, 6, 0.4);
 }
 
 .sidebar-box.sidebar-accent h3 {
-  color: #6ee7b7;
-  border-bottom-color: rgba(148, 163, 184, 0.2);
+  color: #fde68a;
+  border-bottom-color: rgba(214, 207, 199, 0.2);
 }
 
 .sidebar-box.sidebar-accent p {
-  color: #cbd5e1;
+  color: #d6cfc7;
 }
 
 .sidebar-box h3 {
@@ -1368,7 +1368,7 @@ details.faq-item p {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: rgba(11, 28, 32, 0.65);
+  background: rgba(26, 20, 18, 0.68);
   padding: 4rem 1rem 1rem;
   align-items: flex-start;
   justify-content: center;
@@ -1490,7 +1490,7 @@ details.faq-item p {
 }
 
 .footer-links a:hover {
-  color: #6ee7b7;
+  color: #fde68a;
 }
 
 .footer-bottom {
