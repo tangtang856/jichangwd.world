@@ -1,4 +1,6 @@
 import { AIRPORTS, SITE_CONFIG, type Airport } from "../data/airports.js";
+import { BRAND_PROFILES_PART_1, type BrandDeepContent } from "../data/brand-profiles-1.js";
+import { BRAND_PROFILES_PART_2 } from "../data/brand-profiles-2.js";
 import {
   escapeHtml,
   getMonthlyStarterPlan,
@@ -10,6 +12,47 @@ import {
   type PageMeta,
 } from "../templates/layout.js";
 import type { GeneratedPage } from "./home-and-topics.js";
+
+const BRAND_PROFILES: Record<string, BrandDeepContent> = {
+  ...BRAND_PROFILES_PART_1,
+  ...BRAND_PROFILES_PART_2,
+};
+
+function renderParagraphs(paragraphs: string[]): string {
+  return paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n      ");
+}
+
+function renderClientsMatrix(
+  filePath: string,
+  clients: BrandDeepContent["recommendedClients"]
+): string {
+  return `
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${clients
+            .map(
+              (c) => `
+          <tr>
+            <td><strong>${escapeHtml(c.platform)}</strong></td>
+            <td>${escapeHtml(c.client)}</td>
+            <td>${escapeHtml(c.note)}</td>
+            <td><a href="${rel(filePath, c.guidePath)}">配置教程</a></td>
+          </tr>`
+            )
+            .join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
 
 function renderPlansTable(ap: Airport): string {
   const rows = ap.plans
@@ -147,12 +190,14 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         ],
       };
 
+      const deepProfile = BRAND_PROFILES[ap.slug];
       const sidebar = renderSidebar(
         filePath,
         [
-          { id: "overview", label: "基础资料概览" },
-          { id: "plans", label: "公开参考套餐" },
-          { id: "specs", label: "协议与地区参数" },
+          { id: "overview", label: "基础资料与定位" },
+          { id: "plans", label: "公开套餐深度拆解" },
+          { id: "specs", label: "协议、客户端与地区" },
+          { id: "pairing", label: "选区与双线备份策略" },
           { id: "unverified", label: "尚未核实清单" },
         ],
         [
@@ -173,8 +218,9 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         <span>公开维度参考分：${getTransparencyScore(ap)} / 100</span>
       </div>
 
-      <h2 id="overview">基础资料概览</h2>
+      <h2 id="overview">基础资料概览与品牌定位</h2>
       <p>${escapeHtml(ap.description)}</p>
+      ${deepProfile ? renderParagraphs(deepProfile.editorialOverview) : ""}
       <div class="callout callout-info">
         <strong>官方入口与优惠说明：</strong>${escapeHtml(ap.officialUrlNote)}。${ap.couponCode ? `参考优惠码：<code>${escapeHtml(ap.couponCode)}</code>（实际折扣以官网结算页为准）。` : ""}购买前请核对真实页面条款与退款规则。
       </div>
@@ -183,10 +229,11 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         <a class="btn btn-secondary" href="${rel(filePath, `review/${ap.slug}/index.html`)}">阅读 17 项深度独立评测</a>
       </div>
 
-      <h2 id="plans">公开参考套餐与单价</h2>
+      <h2 id="plans">公开参考套餐与单价拆解</h2>
       ${renderPlansTable(ap)}
+      ${deepProfile ? renderParagraphs(deepProfile.planDeepDive) : ""}
 
-      <h2 id="specs">线路、协议与场景支持</h2>
+      <h2 id="specs">线路架构、协议栈与客户端推荐</h2>
       <ul class="spec-list" style="margin-bottom:1.25rem;">
         <li><span class="spec-label">线路架构</span><span class="spec-val">${escapeHtml(ap.lineType)}</span></li>
         <li><span class="spec-label">支持协议</span><span class="spec-val">${escapeHtml(ap.protocols.join(" / "))}</span></li>
@@ -196,6 +243,11 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         <li><span class="spec-label">流媒体（参考提及）</span><span class="spec-val">${escapeHtml((ap.streamingSupport || ["尚未核实"]).join("、"))}</span></li>
         <li><span class="spec-label">适合人群</span><span class="spec-val">${escapeHtml(ap.suitableFor.join("、"))}</span></li>
       </ul>
+      ${deepProfile ? renderClientsMatrix(filePath, deepProfile.recommendedClients) : ""}
+
+      <h2 id="pairing">节点选区与双机场互补策略</h2>
+      ${deepProfile ? renderParagraphs(deepProfile.regionStrategy) : ""}
+      ${deepProfile ? renderParagraphs(deepProfile.backupAndPairing) : ""}
 
       <h2 id="unverified">尚未核实与数据来源</h2>
       <div class="callout callout-warn">
@@ -210,11 +262,12 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         <a class="btn btn-secondary" href="${rel(filePath, "compare/index.html")}">前往横向对比工具</a>
       </div>
       <section class="related-reading-box" aria-label="所属专题与教程">
-        <h2>所属推荐专题与配套教程</h2>
+        <h2>所属推荐专题、深度对比与配套教程</h2>
         <ul class="related-reading-grid">
           ${topicLinks
             .map((t) => `<li><a href="${rel(filePath, t.path)}">${escapeHtml(t.label)}</a></li>`)
             .join("\n          ")}
+          ${deepProfile ? deepProfile.relatedArticles.map((a) => `<li><a href="${rel(filePath, a.path)}">${escapeHtml(a.label)}</a></li>`).join("\n          ") : ""}
           <li><a href="${rel(filePath, "guides/windows/index.html")}">Windows Clash Verge Rev 使用教程</a></li>
           <li><a href="${rel(filePath, "guides/ios/index.html")}">iOS 小火箭（Shadowrocket）配置教程</a></li>
           <li><a href="${rel(filePath, "blog/how-to-choose-airport/index.html")}">购买机场前必查的 6 个维度</a></li>
@@ -335,28 +388,33 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         <p style="margin-bottom:0;"><strong>${escapeHtml(ap.name)}</strong>：${escapeHtml(ap.tagline)}。月付参考起步为 ${starter ? `¥${starter.price}/月（${starter.trafficGb}GB）` : "尚未核实"}；在未完成本地宽带实测前，建议仅从月付/季付入门档开始验证，不要直接重仓年付。</p>
       </div>
 
-      <h2 id="intro">机场基本介绍</h2>
+      <h2 id="intro">机场基本介绍与深度定位</h2>
       <p>${escapeHtml(ap.description)}</p>
+      ${BRAND_PROFILES[ap.slug] ? renderParagraphs(BRAND_PROFILES[ap.slug].editorialOverview) : ""}
       <p><strong>官网入口状态：</strong>${escapeHtml(ap.officialUrlNote)}。${ap.couponCode ? `（参考优惠码：<code>${escapeHtml(ap.couponCode)}</code>）` : ""}</p>
       <div class="hero-actions" style="margin-bottom:1.25rem;">
         <a class="btn btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">前往 ${escapeHtml(ap.name)} 官网（推广直达）</a>
         <a class="btn btn-secondary" href="${rel(filePath, `airport/${ap.slug}/index.html`)}">查看基础资料档案</a>
       </div>
 
-      <h2 id="pricing">套餐价格表</h2>
+      <h2 id="pricing">套餐价格表与成本精算</h2>
       <p>以下数据整理自统一数据库，折算每 GB 成本仅用于横向参考，购买前请以商家面板实时标价为准：</p>
       ${renderPlansTable(ap)}
+      ${BRAND_PROFILES[ap.slug] ? renderParagraphs(BRAND_PROFILES[ap.slug].planDeepDive) : ""}
 
-      <h2 id="network">节点与线路资料</h2>
+      <h2 id="network">节点与线路技术剖析</h2>
       <ul>
         <li><strong>公开线路架构：</strong>${escapeHtml(ap.lineType)}</li>
         <li><strong>主要覆盖地区：</strong>${escapeHtml(ap.regions.join("、"))}</li>
         <li><strong>在线设备并发限制：</strong>${escapeHtml(ap.deviceLimit || "尚未核实")}</li>
         <li><strong>实际晚高峰速率与丢包：</strong>尚未核实（本站未宣称任何未测得的速度数值）。</li>
       </ul>
+      ${BRAND_PROFILES[ap.slug] ? renderParagraphs(BRAND_PROFILES[ap.slug].networkAndProtocolAnalysis) : ""}
+      ${BRAND_PROFILES[ap.slug] ? renderParagraphs(BRAND_PROFILES[ap.slug].regionStrategy) : ""}
 
-      <h2 id="clients">客户端支持</h2>
+      <h2 id="clients">客户端支持与终端适配表</h2>
       <p><strong>公开支持协议：</strong>${escapeHtml(ap.protocols.join(" / "))}。</p>
+      ${BRAND_PROFILES[ap.slug] ? renderClientsMatrix(filePath, BRAND_PROFILES[ap.slug].recommendedClients) : ""}
       <p>若采用通用标准协议（如 Trojan、Shadowsocks 或 V2Ray），通常可直接在 <a href="${rel(filePath, "guides/windows/index.html")}">Windows Clash Verge Rev / v2rayN</a>、<a href="${rel(filePath, "guides/ios/index.html")}">iOS Shadowrocket</a>、<a href="${rel(filePath, "guides/android/index.html")}">Android Clash Meta / v2rayNG</a> 与 <a href="${rel(filePath, "guides/macos/index.html")}">macOS 客户端</a> 中导入订阅使用；如涉及定制客户端，建议确认是否同时开放标准订阅链接。</p>
 
       <h2 id="ai-stream">AI 与流媒体支持</h2>
@@ -382,8 +440,9 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         </div>
       </div>
 
-      <h2 id="audience">适合人群与购买前注意事项</h2>
+      <h2 id="audience">适合人群、双线搭配与购买前注意事项</h2>
       <p><strong>适合人群：</strong>${escapeHtml(ap.suitableFor.join("、"))}。</p>
+      ${BRAND_PROFILES[ap.slug] ? renderParagraphs(BRAND_PROFILES[ap.slug].backupAndPairing) : ""}
       <h3>购买前注意事项</h3>
       <ul>
         ${ap.precautions.map((p) => `<li>${escapeHtml(p)}</li>`).join("\n")}
@@ -391,6 +450,18 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
 
       <h2 id="faq">常见问题（FAQ）</h2>
       <div class="faq-list" style="margin-bottom:1.5rem;">
+        ${
+          BRAND_PROFILES[ap.slug]
+            ? BRAND_PROFILES[ap.slug].brandFaq
+                .map(
+                  (item) => `<div class="faq-item">
+          <h3>${escapeHtml(item.q)}</h3>
+          <p>${escapeHtml(item.a)}</p>
+        </div>`
+                )
+                .join("\n        ")
+            : ""
+        }
         <div class="faq-item">
           <h3>${escapeHtml(ap.name)} 值得直接购买年付套餐吗？</h3>
           <p>不建议初次体验直接购买年付。无论历史口碑如何，机场行业均存在线路波动和域名变更可能，先通过月付验证本地运营商适配性更为安全。</p>
@@ -414,11 +485,18 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
       <p><strong>数据来源：</strong>${escapeHtml(ap.sources.join("；"))}</p>
       <p style="margin-bottom:0;"><strong>最后核验日期：</strong>${escapeHtml(ap.lastVerified || SITE_CONFIG.lastUpdated)}</p>
       <section class="related-reading-box" aria-label="延伸专题与阅读">
-        <h2>相关推荐专题与选型指南</h2>
+        <h2>相关推荐专题、品牌对比与选型指南</h2>
         <ul class="related-reading-grid">
           ${topicLinks
             .map((t) => `<li><a href="${rel(filePath, t.path)}">${escapeHtml(t.label)}</a></li>`)
             .join("\n          ")}
+          ${
+            BRAND_PROFILES[ap.slug]
+              ? BRAND_PROFILES[ap.slug].relatedArticles
+                  .map((a) => `<li><a href="${rel(filePath, a.path)}">${escapeHtml(a.label)}</a></li>`)
+                  .join("\n          ")
+              : ""
+          }
           <li><a href="${rel(filePath, "ranking/value/index.html")}">每 GB 性价比排行榜</a></li>
           <li><a href="${rel(filePath, "blog/how-to-read-airport-reviews/index.html")}">如何客观阅读机场评测文章</a></li>
           <li><a href="${rel(filePath, "guides/index.html")}">客户端安装与订阅导入教程（30 篇）</a></li>

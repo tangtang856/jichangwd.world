@@ -57,8 +57,11 @@
         <span>公开维度参考分：87 / 100</span>
       </div>
 
-      <h2 id="overview">基础资料概览</h2>
+      <h2 id="overview">基础资料概览与品牌定位</h2>
       <p>跨界（跨界云）突出全专线网络架构设计，不使用廉价公网直连，基础版 ¥20/月提供 120GB 流量，旗舰版 ¥42/月提供 320GB 流量，采用轻量 Shadowsocks 协议以降低移动设备功耗。</p>
+      <p>跨界（Kuajie）在公开资料中定位非常清晰：全专线架构、入门即 ¥20/月起（120GB/月），并以单协议 Shadowsocks 路线专注于极简客户端兼容与低功耗稳定连接。</p>
+      <p>与堆砌大量复杂协议、主打花哨功能的品牌不同，跨界采用纯 Shadowsocks 协议搭配全专线节点，在路由器 OpenClash/PassWall、老旧安卓手机以及讲究续航的移动设备上拥有天然的硬件开销优势。</p>
+      <p>对于追求“每月二十元预算、全专线体验、路由器部署省心”且同时兼顾 ChatGPT 与 Netflix/Disney+ 日常访问的实用主义用户而言，跨界提供了十分稳健的中间档选择。</p>
       <div class="callout callout-info">
         <strong>官方入口与优惠说明：</strong>可通过下方推广直达链接访问最新官方注册入口。购买前请核对真实页面条款与退款规则。
       </div>
@@ -67,7 +70,7 @@
         <a class="btn btn-secondary" href="../../review/kuajiecloud/index.html">阅读 17 项深度独立评测</a>
       </div>
 
-      <h2 id="plans">公开参考套餐与单价</h2>
+      <h2 id="plans">公开参考套餐与单价拆解</h2>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
     <thead>
@@ -98,8 +101,11 @@
 </tr></tbody>
   </table>
 </div>
+      <p>入门月付档位参考价 ¥20/月，包含 120GB/月流量、4 台同时在线设备与 500Mbps 参考速率上限，折合每 GB 单价约 ¥0.17/GB。对于以网页检索、代码文档、AI 对话与轻度 1080P 视频为主的用户，120GB 足以覆盖整个计费周期。</p>
+      <p>旗舰档位参考价 ¥42/月，提供 320GB/月大流量、6 台设备并发以及 1000Mbps 速率上限参考，单位流量成本进一步压低至约 ¥0.13/GB，适合家里同时挂载软路由、电脑、平板与多台手机的用户。</p>
+      <p>采购策略建议：初次试用建议先以 ¥20 入门档测试所在宽带运营商（电信/联通/移动）晚高峰到港台日新加坡节点的实际延迟与抖动，确认稳定后再决定是否升级至 ¥42 旗舰档或切换更高周期。</p>
 
-      <h2 id="specs">线路、协议与场景支持</h2>
+      <h2 id="specs">线路架构、协议栈与客户端推荐</h2>
       <ul class="spec-list" style="margin-bottom:1.25rem;">
         <li><span class="spec-label">线路架构</span><span class="spec-val">全专线架构</span></li>
         <li><span class="spec-label">支持协议</span><span class="spec-val">Shadowsocks</span></li>
@@ -109,6 +115,53 @@
         <li><span class="spec-label">流媒体（参考提及）</span><span class="spec-val">Netflix、Disney+、YouTube 4K</span></li>
         <li><span class="spec-label">适合人群</span><span class="spec-val">全专线性价比偏好、路由器/移动端轻功耗用户、流媒体观影</span></li>
       </ul>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev / Karing</td>
+            <td>完美解析 Shadowsocks 专线节点并配合 Rule/TUN 模式全局分流</td>
+            <td><a href="../../guides/windows/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket（小火箭）</td>
+            <td>小火箭对纯 SS 订阅支持最轻快，后台挂起耗电几乎可忽略</td>
+            <td><a href="../../guides/ios/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Android</strong></td>
+            <td>Clash Meta / Nekobox</td>
+            <td>开启绕过局域网与大陆地址即可实现低功耗长驻运行</td>
+            <td><a href="../../guides/android-nekobox/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>路由器</strong></td>
+            <td>OpenWrt OpenClash</td>
+            <td>SS 协议加解密负担极轻，适合低算力硬路由/软路由长期稳定转发</td>
+            <td><a href="../../guides/openwrt-openclash/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <h2 id="pairing">节点选区与双机场互补策略</h2>
+      <p>香港与新加坡节点：承担日常极低延迟网页浏览、即时通讯以及移动办公任务，华南电信与三网用户通常优先绑定香港或新加坡。</p>
+      <p>美国与德国节点：作为 ChatGPT、Claude 与欧美开发者工具的首选落地节点，跨界提供德国节点意味着欧洲合规区业务或部分欧服游戏更新也能直接覆盖。</p>
+      <p>台湾与日本节点：重点满足巴哈姆特动画疯、日本流媒体及华东地区低延迟访问需求；日常使用建议在客户端启用基于流量的自动测速分组（URL-Test）避免单节点偶发波动。</p>
+      <p>跨界的 Shadowsocks 架构非常适合作为路由器端常驻的“省电主力专线”，尤其适合 OpenWrt 家庭网关环境长期挂载使用。</p>
+      <p>若用户所在校园网或企业内网存在针对特征较明显的 TCP 限速策略，建议额外搭配一家支持 VLESS Reality 或 Hysteria2 的平价备用机场（如微风网络或飞猫云基础档），形成双协议冗余。</p>
 
       <h2 id="unverified">尚未核实与数据来源</h2>
       <div class="callout callout-warn">
@@ -124,11 +177,14 @@
         <a class="btn btn-secondary" href="../../compare/index.html">前往横向对比工具</a>
       </div>
       <section class="related-reading-box" aria-label="所属专题与教程">
-        <h2>所属推荐专题与配套教程</h2>
+        <h2>所属推荐专题、深度对比与配套教程</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/stable/index.html">稳定性优先机场专题</a></li>
           <li><a href="../../recommend/premium/index.html">高端专线机场专题</a></li>
           <li><a href="../../recommend/streaming/index.html">流媒体解锁机场专题</a></li>
+          <li><a href="../../blog/kuajie-vs-lingdongcloud/index.html">跨界 vs 灵动云：20 元同价位全专线与中转谁更值？</a></li>
+          <li><a href="../../blog/20-yuan-tier-airports-comparison/index.html">20 元档热门机场横评与对比指南</a></li>
+          <li><a href="../../blog/ss2022-vs-legacy-ss/index.html">SS-2022 与传统 Shadowsocks 协议原理差异解析</a></li>
           <li><a href="../../guides/windows/index.html">Windows Clash Verge Rev 使用教程</a></li>
           <li><a href="../../guides/ios/index.html">iOS 小火箭（Shadowrocket）配置教程</a></li>
           <li><a href="../../blog/how-to-choose-airport/index.html">购买机场前必查的 6 个维度</a></li>
@@ -154,7 +210,7 @@
   <div class="sidebar-box">
     <h3>本页目录</h3>
     <ul class="sidebar-links">
-      <li><a href="#overview">基础资料概览</a></li><li><a href="#plans">公开参考套餐</a></li><li><a href="#specs">协议与地区参数</a></li><li><a href="#unverified">尚未核实清单</a></li>
+      <li><a href="#overview">基础资料与定位</a></li><li><a href="#plans">公开套餐深度拆解</a></li><li><a href="#specs">协议、客户端与地区</a></li><li><a href="#pairing">选区与双线备份策略</a></li><li><a href="#unverified">尚未核实清单</a></li>
     </ul>
   </div>
   <div class="sidebar-box">

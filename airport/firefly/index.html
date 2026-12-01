@@ -57,8 +57,11 @@
         <span>公开维度参考分：86 / 100</span>
       </div>
 
-      <h2 id="overview">基础资料概览</h2>
+      <h2 id="overview">基础资料概览与品牌定位</h2>
       <p>萤火虫（Firefly）采用优质优化线路与 VLESS 协议，年付折算约 ¥8/月（参考年付 ¥96/年，每月 60GB），标准月付 ¥16/月享 160GB 流量，适合轻中度网页查阅与 AI 工具使用。</p>
+      <p>萤火虫（Firefly）定位为亲民轻量型加速机场，主打“优质优化线路 + VLESS/Shadowsocks 协议”。阅读其套餐信息时最需要看清计费周期：参考宣传中的“¥8/月（60GB）”为&lt;strong&gt;特惠年付折算价格&lt;/strong&gt;（参考年付约 ¥96/年，限 3 台设备）；而纯按月付款的门槛是&lt;strong&gt;标准月付版 ¥16/月（160GB 流量 · 5 台设备并发）&lt;/strong&gt;。</p>
+      <p>从单月实用角度来看，萤火虫的 ¥16 标准月付版（约 ¥0.100/GB，5 台设备并发、600 Mbps 参考带宽）反而比年付小包更有吸引力：不仅流量多了整整 100GB，设备并发也放宽至 5 台，且单月试错仅需 16 元，无需提前绑定一年。</p>
+      <p>它比较适合对昂贵纯专线没有刚需、日常主要用于 Google Scholar 文献检索、ChatGPT/Gemini 辅助办公、常规高清视频浏览的学生党与轻中度用户。同时支持专属优惠码 &lt;code&gt;firefly&lt;/code&gt;。</p>
       <div class="callout callout-info">
         <strong>官方入口与优惠说明：</strong>可通过下方推广直达链接访问最新官方注册入口。参考优惠码：<code>firefly</code>（实际折扣以官网结算页为准）。购买前请核对真实页面条款与退款规则。
       </div>
@@ -67,7 +70,7 @@
         <a class="btn btn-secondary" href="../../review/firefly/index.html">阅读 17 项深度独立评测</a>
       </div>
 
-      <h2 id="plans">公开参考套餐与单价</h2>
+      <h2 id="plans">公开参考套餐与单价拆解</h2>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
     <thead>
@@ -98,8 +101,11 @@
 </tr></tbody>
   </table>
 </div>
+      <p>&lt;strong&gt;标准月付版（¥16/月 · 160GB · 5 台并发 · 600 Mbps 参考）：&lt;/strong&gt;推荐首次尝试首选。5 台设备并发在 ¥16 价位段相当慷慨，160GB 也足够日常办公与适度追剧。</p>
+      <p>&lt;strong&gt;特惠年付折算档（约 ¥8/月 · 60GB/月 · 3 台并发 · 300 Mbps 参考）：&lt;/strong&gt;仅适合已经通过月付验证满意、且每月流量极少（&lt;50GB）的轻度科研/文字用户作长期备份，新手切忌未经试用直接拍年付。</p>
+      <p>&lt;strong&gt;对比参考：&lt;/strong&gt;相比同在 ¥16 月付档的飞猫云（350GB），萤火虫流量少一些但支持现代 VLESS 协议；相比飞V（¥4.9/100GB），萤火虫设备并发更高且带宽参考更宽裕。</p>
 
-      <h2 id="specs">线路、协议与场景支持</h2>
+      <h2 id="specs">线路架构、协议栈与客户端推荐</h2>
       <ul class="spec-list" style="margin-bottom:1.25rem;">
         <li><span class="spec-label">线路架构</span><span class="spec-val">优质优化线路</span></li>
         <li><span class="spec-label">支持协议</span><span class="spec-val">VLESS / Shadowsocks</span></li>
@@ -109,6 +115,50 @@
         <li><span class="spec-label">流媒体（参考提及）</span><span class="spec-val">Netflix、YouTube</span></li>
         <li><span class="spec-label">适合人群</span><span class="spec-val">低预算轻中度用户、学生党科研查资料、备用节点</span></li>
       </ul>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev / v2rayN</td>
+            <td>完整支持 VLESS 节点解析</td>
+            <td><a href="../../guides/windows/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Android</strong></td>
+            <td>v2rayNG / NekoBox</td>
+            <td>VLESS 轻量高兼容</td>
+            <td><a href="../../guides/android-nekobox/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket（小火箭）</td>
+            <td>选规则分流模式省电省流量</td>
+            <td><a href="../../guides/ios/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>全平台</strong></td>
+            <td>Hiddify / Karing</td>
+            <td>新手极简向导即可上手</td>
+            <td><a href="../../guides/windows-hiddify/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <h2 id="pairing">节点选区与双机场互补策略</h2>
+      <p>&lt;strong&gt;五大常用地区覆盖：&lt;/strong&gt;包含香港、台湾、日本、新加坡与美国。文献检索与 GitHub 可选港/台/日；使用 ChatGPT 与 Gemini 时请固定选择日本、新加坡或美国。</p>
+      <p>预算有限的学生党可以用萤火虫标准月付版作日常学习主力，若对重要考试/论文答辩期间防断连有更高要求，可加备一份飞V ¥29 不限时包保底。</p>
 
       <h2 id="unverified">尚未核实与数据来源</h2>
       <div class="callout callout-warn">
@@ -124,10 +174,13 @@
         <a class="btn btn-secondary" href="../../compare/index.html">前往横向对比工具</a>
       </div>
       <section class="related-reading-box" aria-label="所属专题与教程">
-        <h2>所属推荐专题与配套教程</h2>
+        <h2>所属推荐专题、深度对比与配套教程</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/budget/index.html">低预算性价比机场专题</a></li>
           <li><a href="../../recommend/beginner/index.html">新手入门机场专题</a></li>
+          <li><a href="../../blog/firefly-vs-feiv/index.html">萤火虫 vs 飞V 轻度用户对比</a></li>
+          <li><a href="../../blog/annual-discount-vs-monthly-trial/index.html">年付折算 ¥7–¥8/月注意事项</a></li>
+          <li><a href="../../blog/academic-research-scholar-proxy/index.html">高校科研与论文检索机场指南</a></li>
           <li><a href="../../guides/windows/index.html">Windows Clash Verge Rev 使用教程</a></li>
           <li><a href="../../guides/ios/index.html">iOS 小火箭（Shadowrocket）配置教程</a></li>
           <li><a href="../../blog/how-to-choose-airport/index.html">购买机场前必查的 6 个维度</a></li>
@@ -153,7 +206,7 @@
   <div class="sidebar-box">
     <h3>本页目录</h3>
     <ul class="sidebar-links">
-      <li><a href="#overview">基础资料概览</a></li><li><a href="#plans">公开参考套餐</a></li><li><a href="#specs">协议与地区参数</a></li><li><a href="#unverified">尚未核实清单</a></li>
+      <li><a href="#overview">基础资料与定位</a></li><li><a href="#plans">公开套餐深度拆解</a></li><li><a href="#specs">协议、客户端与地区</a></li><li><a href="#pairing">选区与双线备份策略</a></li><li><a href="#unverified">尚未核实清单</a></li>
     </ul>
   </div>
   <div class="sidebar-box">

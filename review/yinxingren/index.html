@@ -73,15 +73,18 @@
         <p style="margin-bottom:0;"><strong>隐形人</strong>：IEPL 纯专线架构 · ¥24/月起 144GB 流量与多协议双 ISP 落地。月付参考起步为 ¥24/月（144GB）；在未完成本地宽带实测前，建议仅从月付/季付入门档开始验证，不要直接重仓年付。</p>
       </div>
 
-      <h2 id="intro">机场基本介绍</h2>
+      <h2 id="intro">机场基本介绍与深度定位</h2>
       <p>隐形人采用 IEPL 纯专线架构，入门版 ¥24/月提供 144GB 流量（5 台设备并发），主力版 ¥48/月提供 350GB 流量（8 台设备并发），支持 Shadowsocks、Trojan 与 Hysteria 2 三协议。</p>
+      <p>隐形人（Invisible）是主打高端 IEPL 纯专线架构的多协议机场品牌，核心定位非常明确：用稳定、低抖动与全场景解锁能力服务高频远程办公、重度 AI 开发者以及多设备全平台用户。</p>
+      <p>在公开资料矩阵中，隐形人是少数同时支持 Shadowsocks、Trojan 与 Hysteria2 三大主流协议，并完整覆盖香港、台湾、日本、新加坡、美国、英国及韩国七大核心地区的全能型 IEPL 专线品牌。</p>
+      <p>虽然其入门门槛为 ¥24/月（144GB/月），并非面向极低预算的入门廉价产品，但主力档高达 8 台在线设备上限以及全套 AI 与 4K 流媒体支持，使其在高端稳定阵营里极具竞争力（可关注公开优惠码 yxr888）。</p>
       <p><strong>官网入口状态：</strong>可通过下方推广直达链接访问最新官方注册入口。（参考优惠码：<code>yxr888</code>）</p>
       <div class="hero-actions" style="margin-bottom:1.25rem;">
         <a class="btn btn-primary" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="sponsored noopener noreferrer">前往 隐形人 官网（推广直达）</a>
         <a class="btn btn-secondary" href="../../airport/yinxingren/index.html">查看基础资料档案</a>
       </div>
 
-      <h2 id="pricing">套餐价格表</h2>
+      <h2 id="pricing">套餐价格表与成本精算</h2>
       <p>以下数据整理自统一数据库，折算每 GB 成本仅用于横向参考，购买前请以商家面板实时标价为准：</p>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
@@ -113,17 +116,65 @@
 </tr></tbody>
   </table>
 </div>
+      <p>入门级方案为 ¥24/月（144GB/月，折合约 ¥0.17/GB），支持 5 台设备同时在线与 500Mbps 参考峰值；这一流量与设备配比已完全足够个人日常主力手机、主力笔记本与平板三端协作，并留有余量。</p>
+      <p>主力方案定价 ¥48/月，包含 350GB/月充裕流量、高达 8 台同时在线设备上限与 1000Mbps 速率参考（折合约 ¥0.14/GB）。对于家庭成员共用、多台测试机并行或工作室轻团队协同来说，8 设备额度能省去频繁踢线与额外开号的麻烦。</p>
+      <p>优惠提示：公开资料收录有参考优惠码 yxr888，购买前请在官网结账页面核对是否仍在活动期内以及适用的具体周期（部分优惠码仅限首次或特定月付/季付套餐）。</p>
 
-      <h2 id="network">节点与线路资料</h2>
+      <h2 id="network">节点与线路技术剖析</h2>
       <ul>
         <li><strong>公开线路架构：</strong>IEPL 纯专线</li>
         <li><strong>主要覆盖地区：</strong>香港、台湾、日本、新加坡、美国、英国、韩国</li>
         <li><strong>在线设备并发限制：</strong>5–8 台设备</li>
         <li><strong>实际晚高峰速率与丢包：</strong>尚未核实（本站未宣称任何未测得的速度数值）。</li>
       </ul>
+      <p>IEPL 纯专线属性：IEPL（国际以太网专线）提供端到端的二层透传带宽保障，绕开公网拥塞路由与晚高峰 QoS 限速波动，显著提升 SSH 长连接、实时语音会议及 API 调用的连续性。</p>
+      <p>三协议冗余设计：同时部署 Shadowsocks、Trojan 与 Hysteria2。日常在路由器或电脑端可用 SS/Trojan 保持稳定传输；遇到酒店 Wi-Fi 丢包、移动蜂窝弱网或高延迟抖动场景时，可无缝切换至基于 QUIC 的 Hysteria2 抗丢包引擎。</p>
+      <p>顶级 AI 与流媒体覆盖：资料标注全面兼容 ChatGPT、Claude 3.5、Midjourney、Gemini 与 Copilot，流媒体方面完整涵盖 Netflix 4K、Disney+、YouTube Premium 与 HBO Max，几乎无需用户手动挑拣冷门节点。</p>
+      <p>美/英/韩高价值扩展区：隐形人除常备的港台日新节点外，额外配备美国、英国与韩国节点。英国与美国节点是 Claude 3.5 与 Copilot 企业/开发接口的重要合规接入区；韩国首尔节点则为东北/华北用户与韩游/韩区流媒体提供了超低物理延迟。</p>
+      <p>高敏 AI 开发分流：建议在 Clash/Mihomo 规则集中将 OpenAI、Anthropic、Google Gemini 及 GitHub Copilot 域名的代理组固定指向隐形人的“美国/英国/新加坡原生或低风控分组”，减少频繁跳区引发的账号安全校验。</p>
 
-      <h2 id="clients">客户端支持</h2>
+      <h2 id="clients">客户端支持与终端适配表</h2>
       <p><strong>公开支持协议：</strong>Shadowsocks / Trojan / Hysteria2。</p>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev（Mihomo 内核）</td>
+            <td>完整支持 Shadowsocks、Trojan 及 Hysteria2 全部三套协议，建议搭配 TUN 模式代理 CLI/Git 工具</td>
+            <td><a href="../../guides/clash-tun-mode/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket / Stash</td>
+            <td>同时兼容 Hysteria2 与自动测速脚本，外出高铁/蜂窝移动场景优势明显</td>
+            <td><a href="../../guides/ios/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>macOS</strong></td>
+            <td>Clash Verge Rev / Surge</td>
+            <td>适合设计师与程序员稳定衔接 Midjourney、Claude 3.5 与终端命令行</td>
+            <td><a href="../../guides/macos/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Android</strong></td>
+            <td>Nekobox / v2rayNG</td>
+            <td>支持按 App 分流（仅代理 AI 与海外社交，国内应用直连省流量）</td>
+            <td><a href="../../guides/android-v2rayng/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
       <p>若采用通用标准协议（如 Trojan、Shadowsocks 或 V2Ray），通常可直接在 <a href="../../guides/windows/index.html">Windows Clash Verge Rev / v2rayN</a>、<a href="../../guides/ios/index.html">iOS Shadowrocket</a>、<a href="../../guides/android/index.html">Android Clash Meta / v2rayNG</a> 与 <a href="../../guides/macos/index.html">macOS 客户端</a> 中导入订阅使用；如涉及定制客户端，建议确认是否同时开放标准订阅链接。</p>
 
       <h2 id="ai-stream">AI 与流媒体支持</h2>
@@ -152,8 +203,10 @@
         </div>
       </div>
 
-      <h2 id="audience">适合人群与购买前注意事项</h2>
+      <h2 id="audience">适合人群、双线搭配与购买前注意事项</h2>
       <p><strong>适合人群：</strong>高端纯专线需求、AI 重度开发者、多设备家庭/工作室。</p>
+      <p>作为高可用 IEPL 纯专线主力，隐形人完全可胜任远程开发、跨国会议与主力 AI 生产力核心通道；唯需留意 ¥24/144GB 起步的单位成本，重度系统镜像拉取或大文件下载不建议全走专线流量。</p>
+      <p>最佳组合思路是“隐形人主控核心生产力与 AI + 飞猫云或飞V不限时套餐承担日常高耗流 4K 下载与兜底备用”，让每一 GB IEPL 专线流量都花在延迟和稳定性要求最高的场景上。</p>
       <h3>购买前注意事项</h3>
       <ul>
         <li>Hysteria 2 协议在部分地区宽带可能受到 UDP QoS 限制，如遇限速请切换 Trojan 或 SS 节点。</li>
@@ -161,6 +214,22 @@
 
       <h2 id="faq">常见问题（FAQ）</h2>
       <div class="faq-list" style="margin-bottom:1.5rem;">
+        <div class="faq-item">
+          <h3>隐形人支持的 Hysteria2 协议有什么实际用处？</h3>
+          <p>Hysteria2 基于 UDP QUIC 传输，在跨境弱网、校园网限速或高丢包 Wi-Fi 环境下抗丢包能力极强；当遇到标准 TCP 协议偶发卡顿时，一键切换 Hysteria2 节点往往能立刻恢复流畅。</p>
+        </div>
+        <div class="faq-item">
+          <h3>8 台设备上限是按 IP 算还是按同时在线终端数算？</h3>
+          <p>常规机场面板均以同一时间内建立并发连接的独立客户端/公网出口设备数为判定参考，若全家人通过一台 OpenWrt 软路由统一代理，通常仅记作极少数连接来源（具体仍以服务商实时审计规则为准）。</p>
+        </div>
+        <div class="faq-item">
+          <h3>使用优惠码 yxr888 能直接打折吗？</h3>
+          <p>yxr888 为公开参考渠道收集的折扣代码，因优惠活动存在时效或首单限制，请在隐形人官网下单结算界面输入测试实时减免金额。</p>
+        </div>
+        <div class="faq-item">
+          <h3>为什么同样是 ¥24 起步，会拿隐形人与闪跃 FlashLeap 对比？</h3>
+          <p>两者起步价同为 ¥24/月（144GB vs 150GB），但隐形人在地区上多了英国与韩国，协议上多了 Hysteria2 且主力档给到 8 台设备；闪跃则拥有更长的官方运营宣传口碑与 shanyue 优惠信息，可根据侧重点选择。</p>
+        </div>
         <div class="faq-item">
           <h3>隐形人 值得直接购买年付套餐吗？</h3>
           <p>不建议初次体验直接购买年付。无论历史口碑如何，机场行业均存在线路波动和域名变更可能，先通过月付验证本地运营商适配性更为安全。</p>
@@ -181,11 +250,14 @@
       <p><strong>数据来源：</strong>公开收录资料整理自 jiediantuijian.shop（2026-12-01）与品牌推广页参数</p>
       <p style="margin-bottom:0;"><strong>最后核验日期：</strong>2026-12-01</p>
       <section class="related-reading-box" aria-label="延伸专题与阅读">
-        <h2>相关推荐专题与选型指南</h2>
+        <h2>相关推荐专题、品牌对比与选型指南</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/premium/index.html">高端专线机场专题</a></li>
           <li><a href="../../recommend/stable/index.html">稳定性优先机场专题</a></li>
           <li><a href="../../recommend/ai/index.html">AI 服务专用机场专题</a></li>
+          <li><a href="../../blog/yinxingren-vs-flashleap/index.html">隐形人 vs 闪跃 FlashLeap：24 元 IEPL 纯专线深度对比</a></li>
+          <li><a href="../../blog/multi-device-8-connections-guide/index.html">8 台多设备并发如何选：家庭与开发者组网指南</a></li>
+          <li><a href="../../blog/hysteria2-udp-qos-explained/index.html">Hysteria2 协议抗丢包机制与适用场景科普</a></li>
           <li><a href="../../ranking/value/index.html">每 GB 性价比排行榜</a></li>
           <li><a href="../../blog/how-to-read-airport-reviews/index.html">如何客观阅读机场评测文章</a></li>
           <li><a href="../../guides/index.html">客户端安装与订阅导入教程（30 篇）</a></li>

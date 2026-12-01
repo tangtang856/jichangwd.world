@@ -57,8 +57,11 @@
         <span>公开维度参考分：90 / 100</span>
       </div>
 
-      <h2 id="overview">基础资料概览</h2>
+      <h2 id="overview">基础资料概览与品牌定位</h2>
       <p>飞猫云采用 IEPL/IPLC 专线与优质双线中转混合调度，年付折算约 ¥7/月（¥84/年估算参考）享 150GB/月流量，纯月付 ¥16/月享 350GB 流量，支持 Shadowsocks 与 Trojan 协议。</p>
+      <p>飞猫云主打“IEPL/IPLC 专线与优质双线中转混合调度”，在性价比和流量充裕度上表现非常突出。需要特别客观指出的是：参考宣传资料中常出现的“¥7/月起（150GB）”实际上属于&lt;strong&gt;特惠年付折算口径&lt;/strong&gt;（估算年付约 ¥84/年），而其真正的纯月付门槛是&lt;strong&gt;畅享月付版 ¥16/月（350GB 流量、6 台设备）&lt;/strong&gt;。</p>
+      <p>站在买家的真实风险控制角度，我们更推荐重点看它的 ¥16 畅享月付版：花 16 元就能在单月内享受到 350GB 超大流量配额（折算仅约 ¥0.046/GB）以及双线冗余入口调度，不需要在未测试本地宽带前一次性承担整年预付风险。</p>
+      <p>协议方面，飞猫云采用极经典的 Shadowsocks 与 Trojan 组合，全平台开源客户端与路由器插件几乎 100% 开箱即用；地区覆盖香港、台湾、日本、新加坡与美国五大核心区域，满足绝大部分国内用户的日常查资料、AI 辅助与 4K 观影需求，仅冷门小众国家节点较少。</p>
       <div class="callout callout-info">
         <strong>官方入口与优惠说明：</strong>可通过下方推广直达链接访问最新官方注册入口。参考优惠码：<code>flycat888</code>（实际折扣以官网结算页为准）。购买前请核对真实页面条款与退款规则。
       </div>
@@ -67,7 +70,7 @@
         <a class="btn btn-secondary" href="../../review/feimaoyun/index.html">阅读 17 项深度独立评测</a>
       </div>
 
-      <h2 id="plans">公开参考套餐与单价</h2>
+      <h2 id="plans">公开参考套餐与单价拆解</h2>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
     <thead>
@@ -98,8 +101,11 @@
 </tr></tbody>
   </table>
 </div>
+      <p>&lt;strong&gt;畅享月付版（¥16/月 · 350GB · 6 台并发 · 800 Mbps 参考）：&lt;/strong&gt;本站最推荐普通用户优先验证的档位。¥16 买 350GB 属于市面上单 GB 成本极低的纯月付选择，6 台设备并发也足以应付个人及轻量家庭共用，非常适合重度 YouTube/Netflix 追剧或大文件下载。</p>
+      <p>&lt;strong&gt;特惠年付折算档（约 ¥7/月 · 150GB/月 · 4 台并发）：&lt;/strong&gt;虽然折合每 GB 仅约 ¥0.047，但因需要一次性年付，务必在购买 ¥16 月付版连续试用 1–2 个月且确认完全契合当地电信/联通/移动宽带后，再作为低成本长期备用考虑。</p>
+      <p>&lt;strong&gt;对比注意：&lt;/strong&gt;与微风网络（¥8/200GB）相比，飞猫云纯月付贵 8 元但流量多出 150GB、并发设备多出 2 台；如果你本来每月就要用 250–350GB 流量，飞猫云畅享月付版非常合算。</p>
 
-      <h2 id="specs">线路、协议与场景支持</h2>
+      <h2 id="specs">线路架构、协议栈与客户端推荐</h2>
       <ul class="spec-list" style="margin-bottom:1.25rem;">
         <li><span class="spec-label">线路架构</span><span class="spec-val">IEPL/IPLC / 优质中转线路</span></li>
         <li><span class="spec-label">支持协议</span><span class="spec-val">Shadowsocks / Trojan</span></li>
@@ -109,6 +115,51 @@
         <li><span class="spec-label">流媒体（参考提及）</span><span class="spec-val">Netflix、Disney+、YouTube 4K</span></li>
         <li><span class="spec-label">适合人群</span><span class="spec-val">高性价比大流量、新手月付试错、日常流媒体观影</span></li>
       </ul>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev / v2rayN</td>
+            <td>SS 与 Trojan 全兼容，导入即用</td>
+            <td><a href="../../guides/windows/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket（小火箭）</td>
+            <td>开启自动后台更新订阅</td>
+            <td><a href="../../guides/ios/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Android</strong></td>
+            <td>v2rayNG / Clash Meta</td>
+            <td>务必勾选绕过中国大陆地址</td>
+            <td><a href="../../guides/android-v2rayng/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>路由器</strong></td>
+            <td>OpenWrt PassWall / OpenClash</td>
+            <td>标准协议对低内存硬路由也友好</td>
+            <td><a href="../../guides/openwrt-passwall/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <h2 id="pairing">节点选区与双机场互补策略</h2>
+      <p>&lt;strong&gt;五大核心区精准覆盖：&lt;/strong&gt;香港与台湾负责低延迟网页与港台限定流媒体；日本、新加坡与美国负责 ChatGPT/Gemini、YouTube 4K 及美区服务。</p>
+      <p>&lt;strong&gt;大流量使用提示：&lt;/strong&gt;350GB 配额下可以放心观看 1080P/4K 流媒体，但仍建议客户端开启 Rule 分流规则让国内网盘和视频直连，避免无谓消耗。</p>
+      <p>飞猫云畅享月付（¥16/350GB）极适合承担日常大流量观影和下载任务；如果从事需要极低抖动 SSH/Cursor 编程或需要欧韩节点的工作，可以搭配隐形人或闪跃的入门专线档互补。</p>
 
       <h2 id="unverified">尚未核实与数据来源</h2>
       <div class="callout callout-warn">
@@ -124,11 +175,14 @@
         <a class="btn btn-secondary" href="../../compare/index.html">前往横向对比工具</a>
       </div>
       <section class="related-reading-box" aria-label="所属专题与教程">
-        <h2>所属推荐专题与配套教程</h2>
+        <h2>所属推荐专题、深度对比与配套教程</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/beginner/index.html">新手入门机场专题</a></li>
           <li><a href="../../recommend/budget/index.html">低预算性价比机场专题</a></li>
           <li><a href="../../recommend/streaming/index.html">流媒体解锁机场专题</a></li>
+          <li><a href="../../blog/breezenet-vs-feimaoyun/index.html">飞猫云 vs 微风网络对比</a></li>
+          <li><a href="../../blog/annual-discount-vs-monthly-trial/index.html">年付折算 ¥7–¥8/月值不值得直接买</a></li>
+          <li><a href="../../blog/high-traffic-300gb-plans/index.html">300GB+ 大流量套餐横评</a></li>
           <li><a href="../../guides/windows/index.html">Windows Clash Verge Rev 使用教程</a></li>
           <li><a href="../../guides/ios/index.html">iOS 小火箭（Shadowrocket）配置教程</a></li>
           <li><a href="../../blog/how-to-choose-airport/index.html">购买机场前必查的 6 个维度</a></li>
@@ -154,7 +208,7 @@
   <div class="sidebar-box">
     <h3>本页目录</h3>
     <ul class="sidebar-links">
-      <li><a href="#overview">基础资料概览</a></li><li><a href="#plans">公开参考套餐</a></li><li><a href="#specs">协议与地区参数</a></li><li><a href="#unverified">尚未核实清单</a></li>
+      <li><a href="#overview">基础资料与定位</a></li><li><a href="#plans">公开套餐深度拆解</a></li><li><a href="#specs">协议、客户端与地区</a></li><li><a href="#pairing">选区与双线备份策略</a></li><li><a href="#unverified">尚未核实清单</a></li>
     </ul>
   </div>
   <div class="sidebar-box">

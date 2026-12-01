@@ -57,8 +57,11 @@
         <span>公开维度参考分：85 / 100</span>
       </div>
 
-      <h2 id="overview">基础资料概览</h2>
+      <h2 id="overview">基础资料概览与品牌定位</h2>
       <p>梯子云 LadderCloud 结合优化中转与专线路由，基础档 ¥25/月提供 125GB，海量专线版 ¥48/月提供 350GB（最高可扩展至 500GB 方案），支持 Trojan 与 Shadowsocks 协议。</p>
+      <p>梯子云（LadderCloud）走的是典型“稳健中高端均衡”路线：起售价 ¥25/月提供 125GB 流量（4 设备），最高支持至 500GB 级大流量扩容，主攻对大流量传输、4K 流媒体与长周期稳定运行有严格要求的用户。</p>
+      <p>在技术架构上，梯子云采取“优化中转与专线结合”的混合调度策略，将核心高并发节点置于专线通道保障低延迟与抗干扰，同时用优质优化中转承担大带宽流量吞吐，实现了成本、带宽上限（高达 1000Mbps 参考）与解锁完整度的平衡。</p>
+      <p>协议方面精选 Trojan 与 Shadowsocks 组合，地区覆盖港/台/日/新/美/德六大高价值节点群，AI 端支持 ChatGPT、Claude 与 Gemini，流媒体完整解锁 Netflix 4K、Disney+ 与 YouTube 4K。</p>
       <div class="callout callout-info">
         <strong>官方入口与优惠说明：</strong>可通过下方推广直达链接访问最新官方注册入口。购买前请核对真实页面条款与退款规则。
       </div>
@@ -67,7 +70,7 @@
         <a class="btn btn-secondary" href="../../review/laddercloud/index.html">阅读 17 项深度独立评测</a>
       </div>
 
-      <h2 id="plans">公开参考套餐与单价</h2>
+      <h2 id="plans">公开参考套餐与单价拆解</h2>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
     <thead>
@@ -98,8 +101,11 @@
 </tr></tbody>
   </table>
 </div>
+      <p>基础月付档位为 ¥25/月（125GB/月，4 设备同时在线，500Mbps 参考速率，单价约 ¥0.20/GB），定位于精致个人主力使用；125GB 的配额能为经常观看 1080P/4K 流媒体外加云端文档协作的职场用户提供宽裕空间。</p>
+      <p>海量专线档位售价 ¥48/月，包含 350GB/月大流量、6 设备并发以及 1000Mbps 速率参考（折合约 ¥0.14/GB），最高档甚至可扩展至 500GB 月度规格，精准击中高清追剧家庭用户与大型开发资源拉取需求。</p>
+      <p>决策参考：¥25–¥48 区间内，梯子云属于典型的“买带宽与流媒体体验型”品牌，建议先从基础月付档切入实测自家晚高峰电视端/电脑端 4K 缓冲表现在决定是否上冲大流量版本。</p>
 
-      <h2 id="specs">线路、协议与场景支持</h2>
+      <h2 id="specs">线路架构、协议栈与客户端推荐</h2>
       <ul class="spec-list" style="margin-bottom:1.25rem;">
         <li><span class="spec-label">线路架构</span><span class="spec-val">优化中转 / 专线结合</span></li>
         <li><span class="spec-label">支持协议</span><span class="spec-val">Trojan / Shadowsocks</span></li>
@@ -109,6 +115,52 @@
         <li><span class="spec-label">流媒体（参考提及）</span><span class="spec-val">Netflix 4K、Disney+、YouTube 4K</span></li>
         <li><span class="spec-label">适合人群</span><span class="spec-val">大流量下载需求、多设备共用、流媒体与日常稳定使用</span></li>
       </ul>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev / Karing</td>
+            <td>推荐启用 TUN 模式或规则分流保障 4K 流媒体与开发环境全通</td>
+            <td><a href="../../guides/windows-karing/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>TV / 大屏</strong></td>
+            <td>Apple TV（Shadowrocket / Surge）</td>
+            <td>大带宽 4K 解锁优势在客厅电视大屏端体验最为明显</td>
+            <td><a href="../../guides/apple-tv-proxy/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket / Quantumult X</td>
+            <td>配合分流策略轻松实现 Netflix/Disney+ 自动匹配对应解码地区</td>
+            <td><a href="../../guides/ios/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>路由器</strong></td>
+            <td>OpenWrt PassWall / OpenClash</td>
+            <td>SS 与 Trojan 双协议极适合网关层集中分流全家设备</td>
+            <td><a href="../../guides/openwrt-passwall/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <h2 id="pairing">节点选区与双机场互补策略</h2>
+      <p>家庭观影优先级：电视盒子/Apple TV 或投影仪连接软路由时，首选香港、新加坡或台湾专线组，借助低延迟减少 4K 高码率视频拖动进度条时的转圈等待时间。</p>
+      <p>AI 与欧美跨区：推荐将 Claude 与 ChatGPT 分流规则定向到美国或德国节点组，不仅 IP 风控门槛相对稳妥，晚间欧美非高峰时段连接尤为迅速。</p>
+      <p>梯子云适合担任多设备影音客厅或个人主力的中坚节点，但因起售价在 ¥25/月，若平时极少使用 4K 视频且预算敏感，同门阶梯中的微风网络、飞猫云或灵动云可能单 GB 价格更低。</p>
+      <p>高可靠推荐方案：客厅 OpenWrt/Apple TV 主跑梯子云海量专线，手机端额外备份飞V不限时套餐或高性价比月付套餐用于出差差旅应急。</p>
 
       <h2 id="unverified">尚未核实与数据来源</h2>
       <div class="callout callout-warn">
@@ -124,10 +176,13 @@
         <a class="btn btn-secondary" href="../../compare/index.html">前往横向对比工具</a>
       </div>
       <section class="related-reading-box" aria-label="所属专题与教程">
-        <h2>所属推荐专题与配套教程</h2>
+        <h2>所属推荐专题、深度对比与配套教程</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/streaming/index.html">流媒体解锁机场专题</a></li>
           <li><a href="../../recommend/stable/index.html">稳定性优先机场专题</a></li>
+          <li><a href="../../blog/wavenet-vs-laddercloud/index.html">浪网 WaveNet vs 梯子云：高端体验与大流量专线如何抉择？</a></li>
+          <li><a href="../../blog/high-traffic-300gb-plans/index.html">300GB+ 超大流量机场套餐精选与 4K 观影指南</a></li>
+          <li><a href="../../guides/apple-tv-proxy/index.html">Apple TV 与家庭客厅 4K 流媒体代理部署全攻略</a></li>
           <li><a href="../../guides/windows/index.html">Windows Clash Verge Rev 使用教程</a></li>
           <li><a href="../../guides/ios/index.html">iOS 小火箭（Shadowrocket）配置教程</a></li>
           <li><a href="../../blog/how-to-choose-airport/index.html">购买机场前必查的 6 个维度</a></li>
@@ -153,7 +208,7 @@
   <div class="sidebar-box">
     <h3>本页目录</h3>
     <ul class="sidebar-links">
-      <li><a href="#overview">基础资料概览</a></li><li><a href="#plans">公开参考套餐</a></li><li><a href="#specs">协议与地区参数</a></li><li><a href="#unverified">尚未核实清单</a></li>
+      <li><a href="#overview">基础资料与定位</a></li><li><a href="#plans">公开套餐深度拆解</a></li><li><a href="#specs">协议、客户端与地区</a></li><li><a href="#pairing">选区与双线备份策略</a></li><li><a href="#unverified">尚未核实清单</a></li>
     </ul>
   </div>
   <div class="sidebar-box">

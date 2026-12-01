@@ -57,8 +57,11 @@
         <span>公开维度参考分：90 / 100</span>
       </div>
 
-      <h2 id="overview">基础资料概览</h2>
+      <h2 id="overview">基础资料概览与品牌定位</h2>
       <p>灵猫采用 IPLC 物理专线架构，基础档 ¥25/月提供 150GB 流量，旗舰档 ¥48/月提供 350GB 流量，覆盖亚太及欧洲主要枢纽，主打低延迟与原生流媒体及 AI 工具解锁。</p>
+      <p>灵猫是一家定位于中高端稳定体验的 IPLC 专线机场。不同于靠超低价吸流量的入门梯子，灵猫从基础档位（¥25/月 · 150GB · 4 台设备）开始就坚持物理 IPLC 专线架构，旗舰档（¥48/月 · 350GB · 6 台设备）参考端口则给到了千兆规格。</p>
+      <p>在协议与地区生态上，灵猫主推 Trojan 与 Shadowsocks 经典双协议，不仅涵盖港、台、日、新、美五大主流地区，还额外包含英国伦敦节点，且公开资料重点标注了对原生流媒体（Netflix 4K、Disney+、YouTube 4K）及主流 AI 工具（ChatGPT、Claude、Midjourney）的全面解锁支持。</p>
+      <p>客观而言，¥25/月的起步门槛在 14 家收录品牌中属于中端专线常规区间，低于浪网 WaveNet（¥30）而略高于无忧（¥19）和暮光（¥20）。对于不希望频繁折腾节点、每月流量消耗在 120–150GB 左右、同时注重英美亚太流媒体与 AI 解锁的用户，灵猫提供了结构很均衡的月付体验。</p>
       <div class="callout callout-info">
         <strong>官方入口与优惠说明：</strong>可通过下方推广直达链接访问最新官方注册入口。购买前请核对真实页面条款与退款规则。
       </div>
@@ -67,7 +70,7 @@
         <a class="btn btn-secondary" href="../../review/lingmao/index.html">阅读 17 项深度独立评测</a>
       </div>
 
-      <h2 id="plans">公开参考套餐与单价</h2>
+      <h2 id="plans">公开参考套餐与单价拆解</h2>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
     <thead>
@@ -98,8 +101,11 @@
 </tr></tbody>
   </table>
 </div>
+      <p>&lt;strong&gt;IPLC 专线版（¥25/月 · 150GB · 4 台并发 · 500 Mbps 参考）：&lt;/strong&gt;折算每 GB 单价约 ¥0.167/GB。对比同价位梯子云（¥25/125GB）流量多出 25GB，属于较扎实的中度主力档位。</p>
+      <p>&lt;strong&gt;旗舰大流量版（¥48/月 · 350GB · 6 台并发 · 1000 Mbps 参考）：&lt;/strong&gt;折算单 GB 成本进一步下降至 ¥0.137/GB，并发提升至 6 台且端口参考提升至千兆，面向多终端重度观影与跨境工作需求。</p>
+      <p>&lt;strong&gt;预算对照：&lt;/strong&gt;当前灵猫暂无公开常驻折扣码，若想在 ¥24 档对比其他专线选手，可同步查看闪跃 FlashLeap（¥24/150GB）与隐形人（¥24/144GB）。</p>
 
-      <h2 id="specs">线路、协议与场景支持</h2>
+      <h2 id="specs">线路架构、协议栈与客户端推荐</h2>
       <ul class="spec-list" style="margin-bottom:1.25rem;">
         <li><span class="spec-label">线路架构</span><span class="spec-val">IPLC 专线</span></li>
         <li><span class="spec-label">支持协议</span><span class="spec-val">Trojan / Shadowsocks</span></li>
@@ -109,6 +115,50 @@
         <li><span class="spec-label">流媒体（参考提及）</span><span class="spec-val">Netflix 4K、Disney+、YouTube 4K</span></li>
         <li><span class="spec-label">适合人群</span><span class="spec-val">稳定性优先专线用户、AI 与流媒体兼顾、中度流量月付</span></li>
       </ul>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev</td>
+            <td>Trojan/SS 分组清晰，配合 TUN 使用佳</td>
+            <td><a href="../../guides/windows/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket / Stash</td>
+            <td>支持流媒体策略组一键切换</td>
+            <td><a href="../../guides/ios-stash/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Android</strong></td>
+            <td>Clash Meta / FlClash</td>
+            <td>推荐 Rule 规则模式省电稳定</td>
+            <td><a href="../../guides/android/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Apple TV</strong></td>
+            <td>Shadowrocket / Stash (tvOS)</td>
+            <td>适合大屏看 4K 流媒体</td>
+            <td><a href="../../guides/apple-tv-proxy/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <h2 id="pairing">节点选区与双机场互补策略</h2>
+      <p>&lt;strong&gt;港/台/日/新/美/英 6 区协同：&lt;/strong&gt;日常工作用香港，AI 绘画与对话（Midjourney/Claude/ChatGPT）锁定日本/新加坡/美国，欧区资源或英区剧集切换英国节点。</p>
+      <p>灵猫 ¥25 月付档作为核心主力时，可以搭配一个轻量不限时按量包（如飞V ¥29/200GB）作为应急备份，确保任何突发维护下不断联。</p>
 
       <h2 id="unverified">尚未核实与数据来源</h2>
       <div class="callout callout-warn">
@@ -124,11 +174,14 @@
         <a class="btn btn-secondary" href="../../compare/index.html">前往横向对比工具</a>
       </div>
       <section class="related-reading-box" aria-label="所属专题与教程">
-        <h2>所属推荐专题与配套教程</h2>
+        <h2>所属推荐专题、深度对比与配套教程</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/stable/index.html">稳定性优先机场专题</a></li>
           <li><a href="../../recommend/premium/index.html">高端专线机场专题</a></li>
           <li><a href="../../recommend/streaming/index.html">流媒体解锁机场专题</a></li>
+          <li><a href="../../blog/wuyou-vs-lingmao/index.html">灵猫 vs 无忧入门 IPLC 对比</a></li>
+          <li><a href="../../blog/24-25-yuan-iplc-tier-comparison/index.html">¥24–¥25 纯专线四家横评</a></li>
+          <li><a href="../../blog/midjourney-discord-proxy/index.html">Discord 与 Midjourney 生图代理优化</a></li>
           <li><a href="../../guides/windows/index.html">Windows Clash Verge Rev 使用教程</a></li>
           <li><a href="../../guides/ios/index.html">iOS 小火箭（Shadowrocket）配置教程</a></li>
           <li><a href="../../blog/how-to-choose-airport/index.html">购买机场前必查的 6 个维度</a></li>
@@ -154,7 +207,7 @@
   <div class="sidebar-box">
     <h3>本页目录</h3>
     <ul class="sidebar-links">
-      <li><a href="#overview">基础资料概览</a></li><li><a href="#plans">公开参考套餐</a></li><li><a href="#specs">协议与地区参数</a></li><li><a href="#unverified">尚未核实清单</a></li>
+      <li><a href="#overview">基础资料与定位</a></li><li><a href="#plans">公开套餐深度拆解</a></li><li><a href="#specs">协议、客户端与地区</a></li><li><a href="#pairing">选区与双线备份策略</a></li><li><a href="#unverified">尚未核实清单</a></li>
     </ul>
   </div>
   <div class="sidebar-box">

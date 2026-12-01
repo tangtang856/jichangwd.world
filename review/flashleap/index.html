@@ -73,15 +73,18 @@
         <p style="margin-bottom:0;"><strong>闪跃 FlashLeap</strong>：IPLC 纯专线骨干 · ¥24/月起 150GB 大流量与低延迟导向。月付参考起步为 ¥24/月（150GB）；在未完成本地宽带实测前，建议仅从月付/季付入门档开始验证，不要直接重仓年付。</p>
       </div>
 
-      <h2 id="intro">机场基本介绍</h2>
+      <h2 id="intro">机场基本介绍与深度定位</h2>
       <p>闪跃 FlashLeap 定位纯 IPLC 专线骨干机场，拒绝混杂廉价公网线路，¥24/月起提供 150GB 流量，进阶版 ¥46/月提供 360GB 流量，支持 Trojan 与 Shadowsocks 协议。</p>
+      <p>闪跃 FlashLeap 同样主打“纯 IPLC 专线骨干”路线，拒绝混杂普通公网直连节点。在定价策略上与隐形人一样卡位 ¥24/月起，但起步月度流量给到了 150GB（折算每 GB 约 ¥0.160），进阶版 ¥46/月提供 360GB 流量（折算约 ¥0.128/GB），并支持专属优惠码 &lt;code&gt;shanyue&lt;/code&gt;。</p>
+      <p>地区覆盖上，闪跃 FlashLeap 除了常规香港、台湾、日本、新加坡、美国外，还专门配备了&lt;strong&gt;韩国首尔&lt;/strong&gt;节点。这使其对于韩服外服游戏玩家、韩区影音爱好者以及华北/东北就近低延迟接入用户具备独特的吸引力。</p>
+      <p>协议方面采用成熟的 Trojan 与 Shadowsocks 组合，重点面向低延迟稳定需求。客观不足在于本站尚未对其宣称的游戏联机实际 Ping 值做实测，且在促销季热门节点偶有抢购紧张情况，建议玩家先以 ¥24 入门版月付在晚高峰实际进游戏或流媒体测一测路由表现。</p>
       <p><strong>官网入口状态：</strong>可通过下方推广直达链接访问最新官方注册入口。（参考优惠码：<code>shanyue</code>）</p>
       <div class="hero-actions" style="margin-bottom:1.25rem;">
         <a class="btn btn-primary" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="sponsored noopener noreferrer">前往 闪跃 FlashLeap 官网（推广直达）</a>
         <a class="btn btn-secondary" href="../../airport/flashleap/index.html">查看基础资料档案</a>
       </div>
 
-      <h2 id="pricing">套餐价格表</h2>
+      <h2 id="pricing">套餐价格表与成本精算</h2>
       <p>以下数据整理自统一数据库，折算每 GB 成本仅用于横向参考，购买前请以商家面板实时标价为准：</p>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
@@ -113,17 +116,63 @@
 </tr></tbody>
   </table>
 </div>
+      <p>&lt;strong&gt;纯专线入门版（¥24/月 · 150GB · 4 台并发 · 500 Mbps 参考）：&lt;/strong&gt;150GB/月在同价位（¥24–¥25）纯专线阵营中容量充足，结合优惠码 &lt;code&gt;shanyue&lt;/code&gt; 性价比不错。</p>
+      <p>&lt;strong&gt;纯专线进阶版（¥46/月 · 360GB · 6 台并发 · 1000 Mbps 参考）：&lt;/strong&gt;相比同价位其他旗舰档（多为 ¥48/350GB），闪跃进阶版价格低 2 元且多出 10GB 流量，支持 6 台并发和千兆端口参考。</p>
+      <p>&lt;strong&gt;对比注意：&lt;/strong&gt;如果你的设备数多于 4 台或需要英国节点及 Hysteria 2 协议，请同时对比 ¥24 起步的隐形人；如果就是看重日韩美低延迟纯 IPLC，闪跃更聚焦。</p>
 
-      <h2 id="network">节点与线路资料</h2>
+      <h2 id="network">节点与线路技术剖析</h2>
       <ul>
         <li><strong>公开线路架构：</strong>IPLC 纯专线</li>
         <li><strong>主要覆盖地区：</strong>香港、台湾、日本、新加坡、美国、韩国</li>
         <li><strong>在线设备并发限制：</strong>4–6 台设备</li>
         <li><strong>实际晚高峰速率与丢包：</strong>尚未核实（本站未宣称任何未测得的速度数值）。</li>
       </ul>
+      <p>闪跃 FlashLeap 选择 &lt;strong&gt;Trojan + Shadowsocks&lt;/strong&gt;，在面对 IPLC 专线透传时延迟开销最小，同时也完美适配 OpenWrt 软路由、Steam 商店分流与主流桌面客户端。</p>
+      <p>对于注重游戏联机或实时语音的读者，电脑端请务必配合 Clash Verge Rev 的 TUN 虚拟网卡模式，避免传统 HTTP 系统代理漏掉游戏客户端 UDP 数据包。</p>
+      <p>&lt;strong&gt;东亚电竞与影音三角（港/日/韩/台）：&lt;/strong&gt;香港、日本与韩国构成低延迟核心圈，分别对应港服/日服/韩服联机与地区限免资源；新加坡与美国节点负责全量 AI 服务与美区流媒体。</p>
 
-      <h2 id="clients">客户端支持</h2>
+      <h2 id="clients">客户端支持与终端适配表</h2>
       <p><strong>公开支持协议：</strong>Trojan / Shadowsocks。</p>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev (开启 TUN)</td>
+            <td>联机与桌面客户端需开启虚拟网卡模式</td>
+            <td><a href="../../guides/clash-tun-mode/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket（小火箭）</td>
+            <td>移动端流畅切区</td>
+            <td><a href="../../guides/ios/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Steam/PC</strong></td>
+            <td>Clash TUN + 分流规则</td>
+            <td>解决商店 105 错误并分流下载 CDN</td>
+            <td><a href="../../guides/steam-gaming-proxy/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>OpenWrt</strong></td>
+            <td>OpenClash / PassWall</td>
+            <td>配合旁路由可服务主机游戏机</td>
+            <td><a href="../../guides/openwrt-openclash/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
       <p>若采用通用标准协议（如 Trojan、Shadowsocks 或 V2Ray），通常可直接在 <a href="../../guides/windows/index.html">Windows Clash Verge Rev / v2rayN</a>、<a href="../../guides/ios/index.html">iOS Shadowrocket</a>、<a href="../../guides/android/index.html">Android Clash Meta / v2rayNG</a> 与 <a href="../../guides/macos/index.html">macOS 客户端</a> 中导入订阅使用；如涉及定制客户端，建议确认是否同时开放标准订阅链接。</p>
 
       <h2 id="ai-stream">AI 与流媒体支持</h2>
@@ -152,8 +201,9 @@
         </div>
       </div>
 
-      <h2 id="audience">适合人群与购买前注意事项</h2>
+      <h2 id="audience">适合人群、双线搭配与购买前注意事项</h2>
       <p><strong>适合人群：</strong>低延迟专线需求、流媒体与 AI 用户、日韩美节点偏好者。</p>
+      <p>纯 IPLC 专线品牌非常适合做日常高要求主力；若经常有大文件下载需求，可搭配一个平价大流量或飞V 不限时包分担流量消耗。</p>
       <h3>购买前注意事项</h3>
       <ul>
         <li>如需外服低延迟联机，请在购买 ¥24 入门版后实测本地到香港/日本/韩国入口的抖动。</li>
@@ -161,6 +211,22 @@
 
       <h2 id="faq">常见问题（FAQ）</h2>
       <div class="faq-list" style="margin-bottom:1.5rem;">
+        <div class="faq-item">
+          <h3>闪跃 FlashLeap 的优惠码 shanyue 怎么使用？</h3>
+          <p>在官方选购套餐结算页面输入 shanyue 并应用校验，具体折扣以实时界面为准。</p>
+        </div>
+        <div class="faq-item">
+          <h3>闪跃支持韩国节点吗？适合玩外服游戏吗？</h3>
+          <p>公开资料列出闪跃覆盖香港、台湾、日本、新加坡、美国与韩国 6 区并主打纯 IPLC 低延迟。由于各地宽带到国内入口延迟不同，本站未做联机实测，建议月付自测。</p>
+        </div>
+        <div class="faq-item">
+          <h3>4 台设备够用吗？超过怎么办？</h3>
+          <p>入门版支持 4 台设备并发；如果家里移动设备与电脑同时在不同网络在线超过 4 台，建议升级至支持 6 台并发的 ¥46 纯专线进阶版。</p>
+        </div>
+        <div class="faq-item">
+          <h3>支持 Netflix 4K 和 ChatGPT 吗？</h3>
+          <p>参考资料提及支持 Netflix 4K、Disney+、ChatGPT、Claude 与 Gemini，使用时请注意把 AI 流量固定在日/新/美节点。</p>
+        </div>
         <div class="faq-item">
           <h3>闪跃 FlashLeap 值得直接购买年付套餐吗？</h3>
           <p>不建议初次体验直接购买年付。无论历史口碑如何，机场行业均存在线路波动和域名变更可能，先通过月付验证本地运营商适配性更为安全。</p>
@@ -181,11 +247,14 @@
       <p><strong>数据来源：</strong>公开收录资料整理自 jiediantuijian.shop（2026-12-01）与品牌推广页参数</p>
       <p style="margin-bottom:0;"><strong>最后核验日期：</strong>2026-12-01</p>
       <section class="related-reading-box" aria-label="延伸专题与阅读">
-        <h2>相关推荐专题与选型指南</h2>
+        <h2>相关推荐专题、品牌对比与选型指南</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/stable/index.html">稳定性优先机场专题</a></li>
           <li><a href="../../recommend/premium/index.html">高端专线机场专题</a></li>
           <li><a href="../../recommend/streaming/index.html">流媒体解锁机场专题</a></li>
+          <li><a href="../../blog/yinxingren-vs-flashleap/index.html">闪跃 FlashLeap vs 隐形人对比</a></li>
+          <li><a href="../../blog/korea-nodes-guide/index.html">韩国节点适用人群与用途</a></li>
+          <li><a href="../../guides/steam-gaming-proxy/index.html">Steam 商店代理分流教程</a></li>
           <li><a href="../../ranking/value/index.html">每 GB 性价比排行榜</a></li>
           <li><a href="../../blog/how-to-read-airport-reviews/index.html">如何客观阅读机场评测文章</a></li>
           <li><a href="../../guides/index.html">客户端安装与订阅导入教程（30 篇）</a></li>

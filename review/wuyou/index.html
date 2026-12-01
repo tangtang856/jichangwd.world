@@ -73,15 +73,18 @@
         <p style="margin-bottom:0;"><strong>无忧</strong>：真实 IPLC 专线链路 · ¥19/月起 100GB 均衡配额。月付参考起步为 ¥19/月（100GB）；在未完成本地宽带实测前，建议仅从月付/季付入门档开始验证，不要直接重仓年付。</p>
       </div>
 
-      <h2 id="intro">机场基本介绍</h2>
+      <h2 id="intro">机场基本介绍与深度定位</h2>
       <p>无忧（无忧链接）主打纯正 IPLC 内网专线传输，基础版 ¥19/月提供 100GB 流量，进阶版 ¥36/月提供 260GB 流量，支持 Shadowsocks 与 V2Ray 协议，兼顾专线稳定性与亲民月付门槛。</p>
+      <p>无忧（无忧链接）的定位非常明确：把纯正 IPLC 内网专线的纯月付门槛拉到 ¥20 元以内（¥19/月起）。在许多老牌 IPLC 专线动辄 ¥25–¥50 起步的背景下，无忧提供了一种低成本验证 IPLC 架构体验的入口。</p>
+      <p>公开资料显示其基础版 ¥19/月含 100GB（4 台设备），进阶版 ¥36/月含 260GB（6 台设备），支持 Shadowsocks 与 V2Ray 协议，并且提供专属优惠码 &lt;code&gt;wuyou666&lt;/code&gt;。对于日常以网页检索、AI 辅助、文档邮件办公为主，每月实际流量并不超过 100GB 的用户来说，用不到 20 元尝试专线架构是相当务实的选择。</p>
+      <p>同时我们也如实指出其局限：基础版参考端口带宽标注为 400 Mbps，且地区集中于港、台、日、新、美五大核心区域；如果你是追求 4K 超高码率多路下载的极限带宽党，可能需要升至 ¥36 进阶版或横向对比更高带宽定位的专线选手。</p>
       <p><strong>官网入口状态：</strong>可通过下方推广直达链接访问最新官方注册入口。（参考优惠码：<code>wuyou666</code>）</p>
       <div class="hero-actions" style="margin-bottom:1.25rem;">
         <a class="btn btn-primary" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="sponsored noopener noreferrer">前往 无忧 官网（推广直达）</a>
         <a class="btn btn-secondary" href="../../airport/wuyou/index.html">查看基础资料档案</a>
       </div>
 
-      <h2 id="pricing">套餐价格表</h2>
+      <h2 id="pricing">套餐价格表与成本精算</h2>
       <p>以下数据整理自统一数据库，折算每 GB 成本仅用于横向参考，购买前请以商家面板实时标价为准：</p>
       <div class="table-wrap" style="margin-bottom:1.25rem;">
   <table>
@@ -113,17 +116,63 @@
 </tr></tbody>
   </table>
 </div>
+      <p>&lt;strong&gt;无忧基础版（¥19/月 · 100GB · 4 台并发 · 400 Mbps 参考）：&lt;/strong&gt;折算约 ¥0.190/GB。定位于低门槛专线办公与常规高清视频使用，叠加优惠码 &lt;code&gt;wuyou666&lt;/code&gt; 后试错门槛更友好。</p>
+      <p>&lt;strong&gt;无忧进阶版（¥36/月 · 260GB · 6 台并发 · 800 Mbps 参考）：&lt;/strong&gt;折算单 GB 成本降至约 ¥0.138/GB，带宽上限翻倍且并发增至 6 台，适合对多设备与流量都有更高需求的中度用户。</p>
+      <p>&lt;strong&gt;横向位置：&lt;/strong&gt;相比灵猫（¥25/150GB），无忧起步便宜 6 元但少了 50GB 与英国节点；相比飞V（¥4.9/100GB 优化线路），无忧则贵在主打 IPLC 专线路由。</p>
 
-      <h2 id="network">节点与线路资料</h2>
+      <h2 id="network">节点与线路技术剖析</h2>
       <ul>
         <li><strong>公开线路架构：</strong>IPLC 专线</li>
         <li><strong>主要覆盖地区：</strong>香港、台湾、日本、新加坡、美国</li>
         <li><strong>在线设备并发限制：</strong>4–6 台设备</li>
         <li><strong>实际晚高峰速率与丢包：</strong>尚未核实（本站未宣称任何未测得的速度数值）。</li>
       </ul>
+      <p>无忧采用 &lt;strong&gt;Shadowsocks&lt;/strong&gt; 与 &lt;strong&gt;V2Ray&lt;/strong&gt; 协议组合，依托 IPLC 内网过境专线架构降低公网出口拥堵干扰。这两类协议在各类桌面端、移动端以及软路由 PassWall/OpenClash 中拥有最广泛的长期兼容基础。</p>
+      <p>由于其未主打冷门小众地区或 Hysteria 2 等激进 UDP 协议，在部分对 UDP 限速严重的省市宽带上反而更不易踩坑。</p>
+      <p>&lt;strong&gt;主力五大区覆盖：&lt;/strong&gt;香港与台湾满足常规极速检索与繁中资源；日本、新加坡与美国负责 ChatGPT/Claude 与主流国际流媒体解锁。</p>
 
-      <h2 id="clients">客户端支持</h2>
+      <h2 id="clients">客户端支持与终端适配表</h2>
       <p><strong>公开支持协议：</strong>Shadowsocks / V2Ray。</p>
+      
+    <div class="table-wrap" style="margin-bottom:1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>推荐客户端</th>
+            <th>适配建议与协议要点</th>
+            <th>配套教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td>Clash Verge Rev / v2rayN</td>
+            <td>SS 与 V2Ray 双协议通吃</td>
+            <td><a href="../../guides/windows/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>iOS</strong></td>
+            <td>Shadowrocket（小火箭）</td>
+            <td>导入标准订阅后选配置路由模式</td>
+            <td><a href="../../guides/ios/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>Android</strong></td>
+            <td>v2rayNG / Clash Meta</td>
+            <td>开启绕过局域网及中国大陆地址</td>
+            <td><a href="../../guides/android-v2rayng/index.html">配置教程</a></td>
+          </tr>
+          <tr>
+            <td><strong>macOS</strong></td>
+            <td>Clash Verge Rev</td>
+            <td>适合办公终端稳定挂载</td>
+            <td><a href="../../guides/macos/index.html">配置教程</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
       <p>若采用通用标准协议（如 Trojan、Shadowsocks 或 V2Ray），通常可直接在 <a href="../../guides/windows/index.html">Windows Clash Verge Rev / v2rayN</a>、<a href="../../guides/ios/index.html">iOS Shadowrocket</a>、<a href="../../guides/android/index.html">Android Clash Meta / v2rayNG</a> 与 <a href="../../guides/macos/index.html">macOS 客户端</a> 中导入订阅使用；如涉及定制客户端，建议确认是否同时开放标准订阅链接。</p>
 
       <h2 id="ai-stream">AI 与流媒体支持</h2>
@@ -152,8 +201,9 @@
         </div>
       </div>
 
-      <h2 id="audience">适合人群与购买前注意事项</h2>
+      <h2 id="audience">适合人群、双线搭配与购买前注意事项</h2>
       <p><strong>适合人群：</strong>低门槛专线尝试、日常办公学习、新手月付用户。</p>
+      <p>无忧基础版（¥19）非常适合充当办公主力，外加一份飞V 不限时包（¥29）作应急备用；或与平价大流量机场搭配，分别承担办公低抖动与大流量看剧任务。</p>
       <h3>购买前注意事项</h3>
       <ul>
         <li>适用于日常办公、查资料与常规高清视频；若有极高带宽并发需求可评估 ¥36 进阶版。</li>
@@ -161,6 +211,22 @@
 
       <h2 id="faq">常见问题（FAQ）</h2>
       <div class="faq-list" style="margin-bottom:1.5rem;">
+        <div class="faq-item">
+          <h3>无忧 ¥19 基础版 400 Mbps 参考带宽够看 4K 吗？</h3>
+          <p>理论上 4K 流媒体仅需 25–50 Mbps 稳定吞吐即可；400 Mbps 参考端口在正常未拥堵状态下看视频绰绰有余，但注意 100GB 月流量观看 4K 约可看 14–18 小时，重度观影请选 ¥36 进阶版。</p>
+        </div>
+        <div class="faq-item">
+          <h3>无忧和灵猫怎么对比选择？</h3>
+          <p>无忧门槛更低（¥19 起步且有优惠码 wuyou666）并支持 V2Ray；灵猫起步 ¥25 但流量给到 150GB 且多出英国节点与 Trojan 协议。详见两家专项对比文。</p>
+        </div>
+        <div class="faq-item">
+          <h3>优惠码 wuyou666 使用有什么要求？</h3>
+          <p>下单时请直接在结算页验证输入，确认金额扣减生效后再支付，具体折扣规则以商家面板实时政策为准。</p>
+        </div>
+        <div class="faq-item">
+          <h3>支持 Claude 和 ChatGPT 吗？</h3>
+          <p>公开资料提及支持 ChatGPT 与 Claude，注意使用时需在客户端选择日本、新加坡或美国节点。</p>
+        </div>
         <div class="faq-item">
           <h3>无忧 值得直接购买年付套餐吗？</h3>
           <p>不建议初次体验直接购买年付。无论历史口碑如何，机场行业均存在线路波动和域名变更可能，先通过月付验证本地运营商适配性更为安全。</p>
@@ -181,11 +247,14 @@
       <p><strong>数据来源：</strong>公开收录资料整理自 jiediantuijian.shop（2026-12-01）与品牌推广页参数</p>
       <p style="margin-bottom:0;"><strong>最后核验日期：</strong>2026-12-01</p>
       <section class="related-reading-box" aria-label="延伸专题与阅读">
-        <h2>相关推荐专题与选型指南</h2>
+        <h2>相关推荐专题、品牌对比与选型指南</h2>
         <ul class="related-reading-grid">
           <li><a href="../../recommend/budget/index.html">低预算性价比机场专题</a></li>
           <li><a href="../../recommend/stable/index.html">稳定性优先机场专题</a></li>
           <li><a href="../../recommend/beginner/index.html">新手入门机场专题</a></li>
+          <li><a href="../../blog/wuyou-vs-lingmao/index.html">无忧 vs 灵猫入门 IPLC 对比</a></li>
+          <li><a href="../../glossary/iplc-iepl/index.html">什么是 IPLC 与 IEPL 专线</a></li>
+          <li><a href="../../blog/two-airport-backup-matrix/index.html">¥30 内双机场防失联组合</a></li>
           <li><a href="../../ranking/value/index.html">每 GB 性价比排行榜</a></li>
           <li><a href="../../blog/how-to-read-airport-reviews/index.html">如何客观阅读机场评测文章</a></li>
           <li><a href="../../guides/index.html">客户端安装与订阅导入教程（30 篇）</a></li>
