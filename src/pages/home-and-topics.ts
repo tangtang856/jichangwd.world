@@ -128,7 +128,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <td>${escapeHtml(trafficTxt)}</td>
   <td>${escapeHtml(ap.lineType)}</td>
   <td>${escapeHtml(ap.suitableFor.slice(0, 2).join("、"))}</td>
-  <td><a href="${rel(filePath, `review/${ap.slug}/index.html`)}">独立评测</a> · <a href="${rel(filePath, `airport/${ap.slug}/index.html`)}">资料</a></td>
+  <td style="white-space:nowrap;"><a class="btn btn-sm btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达官网</a> <a href="${rel(filePath, `review/${ap.slug}/index.html`)}" style="margin-left:0.4rem;">评测</a> · <a href="${rel(filePath, `airport/${ap.slug}/index.html`)}">资料</a></td>
 </tr>`;
       })
       .join("\n");
@@ -224,7 +224,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
             <th>入门月流量</th>
             <th>线路架构</th>
             <th>适合人群</th>
-            <th>详情入口</th>
+            <th>详情与官网</th>
           </tr>
         </thead>
         <tbody>
@@ -794,7 +794,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <td>${starter ? `¥${starter.price}/月 (${starter.trafficGb}GB)` : "尚未核实"}</td>
   <td>${escapeHtml(ap.lineType)}</td>
   <td>${escapeHtml(ap.suitableFor.slice(0, 2).join("、"))}</td>
-  <td><a href="${rel(filePath, `review/${ap.slug}/index.html`)}">独立评测</a></td>
+  <td style="white-space:nowrap;"><a class="btn btn-sm btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达官网</a> <a href="${rel(filePath, `review/${ap.slug}/index.html`)}" style="margin-left:0.4rem;">评测</a></td>
 </tr>`;
       })
       .join("\n");
@@ -891,7 +891,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <td>¥${row.plan.monthlyEquivalentPrice}/月</td>
   <td>${row.plan.monthlyEquivalentTrafficGb} GB（${row.plan.multiplier}x）</td>
   <td><strong>¥${row.perGb.toFixed(3)} / GB</strong></td>
-  <td><a href="${rel(filePath, `review/${row.airport.slug}/index.html`)}">评测</a></td>
+  <td style="white-space:nowrap;"><a class="btn btn-sm btn-primary" href="${escapeHtml(row.airport.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达官网</a> <a href="${rel(filePath, `review/${row.airport.slug}/index.html`)}" style="margin-left:0.4rem;">评测</a></td>
 </tr>`;
       })
       .join("\n");
@@ -980,7 +980,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <td>${starter.trafficGb} GB/月</td>
   <td>¥${perGb.toFixed(2)}/GB</td>
   <td>${escapeHtml(ap.suitableFor.slice(0, 2).join("、"))}</td>
-  <td><a href="${rel(filePath, `review/${ap.slug}/index.html`)}">查看评测</a></td>
+  <td style="white-space:nowrap;"><a class="btn btn-sm btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达官网</a> <a href="${rel(filePath, `review/${ap.slug}/index.html`)}" style="margin-left:0.4rem;">评测</a></td>
 </tr>`;
       })
       .join("\n");
@@ -1056,7 +1056,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <td>${escapeHtml(ap.protocols.join(" / "))}</td>
   <td><span class="badge badge-warn">晚高峰实测：尚未核实</span></td>
   <td>${escapeHtml(ap.suitableFor.slice(0, 2).join("、"))}</td>
-  <td><a href="${rel(filePath, `review/${ap.slug}/index.html`)}">独立评测</a></td>
+  <td style="white-space:nowrap;"><a class="btn btn-sm btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达官网</a> <a href="${rel(filePath, `review/${ap.slug}/index.html`)}" style="margin-left:0.4rem;">评测</a></td>
 </tr>`
       )
       .join("\n");
