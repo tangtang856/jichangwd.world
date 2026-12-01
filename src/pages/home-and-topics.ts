@@ -24,7 +24,7 @@ export interface GeneratedPage {
 }
 
 function getSortedOverallAirports(): Airport[] {
-  return [...AIRPORTS].sort((a, b) => getTransparencyScore(b) - getTransparencyScore(a));
+  return [...AIRPORTS];
 }
 
 interface ValueRow {
@@ -209,8 +209,8 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <div class="container">
     <div class="section-header">
       <div>
-        <h2>综合排行榜（基于公开可核验维度）</h2>
-        <p>排序依据：线路架构清晰度、定价门槛透明度、通用协议兼容性（<a href="${rel(filePath, "editorial-policy/index.html")}">查看公开评分规则</a>）</p>
+        <h2>综合排行榜（按编辑部推荐顺位）</h2>
+        <p>排序依据：结合公开架构、价格门槛、协议兼容及站内推荐优先级排序（<a href="${rel(filePath, "editorial-policy/index.html")}">查看编辑政策与评分规则</a>）</p>
       </div>
       <a class="more-link" href="${rel(filePath, "ranking/overall/index.html")}">完整综合榜与分榜 →</a>
     </div>
@@ -804,13 +804,12 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
     <div class="callout callout-info">
-      <strong>快速结论：</strong>在 14 家收录品牌中，<strong>微风网络 Breezenet</strong>（¥8/200GB、三协议全兼容）与 <strong>隐形人</strong>（IEPL 纯专线、5–8 台设备、三协议）在综合维度表现突出；纯低预算月付试错可看 <strong>飞V</strong>（¥4.9/月）与 <strong>飞猫云</strong>（¥16/350GB）；偏重高阶 IPLC 专线可横向对比 <strong>闪跃 FlashLeap</strong>、<strong>灵猫</strong> 与 <strong>无忧</strong>。
+      <strong>快速结论：</strong>本综合排行榜按编辑部综合推荐顺位（1–14 位）排列，重点优先推荐 <strong>微风网络 Breezenet</strong>、<strong>暮光网络</strong>、<strong>飞猫云</strong>、<strong>无忧</strong> 与 <strong>灵猫</strong> 等兼具公开价格透明度与专线/优化架构的品牌；如需纯按“每 GB 单价”排序，请查看 <a href="${rel(filePath, "ranking/value/index.html")}">性价比排行榜</a>。
     </div>
-    <h2>公开排名依据与评分规则（总分 100 分）</h2>
+    <h2>排名依据与公开参考维度（总分 100 分）</h2>
     <ul>
-      <li><strong>线路架构公开说明（35 分）：</strong>是否明确披露 IPLC/IEPL/BGP 等传输架构与覆盖区域。</li>
-      <li><strong>定价透明度与入门门槛（35 分）：</strong>是否支持低门槛月付/季付、是否标明流量倍率规则。</li>
-      <li><strong>协议与通用客户端兼容性（30 分）：</strong>是否支持 Trojan / Shadowsocks / VLESS 等通用开源客户端标准协议。</li>
+      <li><strong>综合推荐顺位：</strong>依据站点主推优先级、入门门槛友好度及协议/场景覆盖综合编排为第 1 至第 14 位。</li>
+      <li><strong>公开维度参考分（100 分）：</strong>线路架构公开说明（35 分）+ 定价透明度与入门门槛（35 分）+ 协议与通用客户端兼容性（30 分），在表中一并展示供横向核对。</li>
       <li><strong>重要排除项：</strong>因本站未部署全国多运营商连续探针测速，<strong>实测速度与晚高峰丢包率不参与本榜评分</strong>，相关实测项均标记为“尚未核实”。</li>
     </ul>
     <h2>综合对比总表</h2>
