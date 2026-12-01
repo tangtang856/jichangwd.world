@@ -1,7 +1,7 @@
 (function () {
   var airports = window.JICHANG_AIRPORTS || [];
   var rootPrefix = document.body.getAttribute("data-root") || "..";
-  var selectedIds = ["tntcloud", "qingyunti", "youxinyun"];
+  var selectedIds = ["breezenet", "yinxingren", "wuyou"];
 
   var selectEl = document.getElementById("compare-add-select");
   var addBtn = document.getElementById("compare-add-btn");
@@ -230,15 +230,26 @@
         },
       },
       {
-        label: "资料与评测入口",
+        label: "优惠码",
+        render: function (ap) {
+          return ap.couponCode
+            ? '<span class="badge badge-green">' + escapeHtml(ap.couponCode) + "</span>"
+            : "暂无公开优惠码";
+        },
+      },
+      {
+        label: "资料、评测与官网",
         render: function (ap) {
           return (
+            '<a class="btn btn-sm btn-primary" href="' +
+            escapeHtml(ap.affiliateUrl) +
+            '" target="_blank" rel="sponsored noopener noreferrer">直达官网</a> ' +
             '<a class="btn btn-sm btn-secondary" href="' +
             relUrl("airport/" + ap.slug + "/index.html") +
-            '">资料页</a> ' +
-            '<a class="btn btn-sm btn-primary" href="' +
+            '">资料</a> ' +
+            '<a class="btn btn-sm btn-secondary" href="' +
             relUrl("review/" + ap.slug + "/index.html") +
-            '">独立评测</a>'
+            '">评测</a>'
           );
         },
       },

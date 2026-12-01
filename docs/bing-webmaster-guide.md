@@ -30,7 +30,7 @@
 1. 在 Bing Webmaster Tools 左侧导航进入 **Sitemaps**。
 2. 点击 **Submit sitemap**，提交：
    `https://jichangwd.world/sitemap-index.xml`
-3. 等待状态变为 **Success**，核对 **Discovered URLs** 数量是否与 `sitemap.xml` 中的 48 个可索引 URL 一致（`404.html` 已被正确排除）。
+3. 等待状态变为 **Success**，核对 **Discovered URLs** 数量是否与 `sitemap.xml` 中的 66 个可索引 URL 一致（`404.html` 已被正确排除）。
 
 ---
 

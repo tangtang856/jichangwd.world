@@ -274,13 +274,27 @@ export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
 
 export function renderAirportCard(filePath: string, ap: Airport): string {
   const starter = getMonthlyStarterPlan(ap);
-  const priceLabel = starter ? `¥${starter.price}/月起` : "尚未核实";
-  const trafficLabel = starter ? `${starter.trafficGb} GB/月` : "尚未核实";
+  const priceLabel = starter
+    ? `¥${starter.price}/月起`
+    : ap.startingPrice
+    ? `约 ¥${ap.startingPrice}/月起`
+    : "尚未核实";
+  const trafficLabel = starter
+    ? `${starter.trafficGb} GB/月`
+    : ap.plans[0]
+    ? `${ap.plans[0].trafficGb} GB/月`
+    : "尚未核实";
+  const couponBadge = ap.couponCode
+    ? `<span class="badge badge-green">优惠码：${escapeHtml(ap.couponCode)}</span>`
+    : "";
   return `<article class="card">
   <div class="airport-card-top">
     <div>
       <h3 class="card-title"><a href="${rel(filePath, `airport/${ap.slug}/index.html`)}">${escapeHtml(ap.name)}</a></h3>
-      <span class="badge badge-warn">${escapeHtml(ap.testStatusLabel)}</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+        <span class="badge badge-warn">${escapeHtml(ap.testStatusLabel)}</span>
+        ${couponBadge}
+      </div>
     </div>
     <div class="airport-price">${escapeHtml(priceLabel)}</div>
   </div>
@@ -289,15 +303,16 @@ export function renderAirportCard(filePath: string, ap: Airport): string {
     <li><span class="spec-label">适合人群</span><span class="spec-val">${escapeHtml(ap.suitableFor.slice(0, 2).join(" / "))}</span></li>
     <li><span class="spec-label">入门流量</span><span class="spec-val">${escapeHtml(trafficLabel)}</span></li>
     <li><span class="spec-label">线路类型</span><span class="spec-val">${escapeHtml(ap.lineType)}</span></li>
-    <li><span class="spec-label">支持协议</span><span class="spec-val">${escapeHtml(ap.protocols[0])}</span></li>
+    <li><span class="spec-label">并发设备</span><span class="spec-val">${escapeHtml(ap.deviceLimit)}</span></li>
   </ul>
   <div class="pros-cons-mini">
     <p><strong>优点：</strong>${escapeHtml(ap.advantages[0])}</p>
     <p><strong>注意：</strong>${escapeHtml(ap.disadvantages[0])}</p>
   </div>
   <div class="card-footer-actions">
-    <a class="btn btn-sm btn-primary" href="${rel(filePath, `review/${ap.slug}/index.html`)}">查看深度评测</a>
-    <a class="btn btn-sm btn-secondary" href="${rel(filePath, `airport/${ap.slug}/index.html`)}">套餐资料</a>
+    <a class="btn btn-sm btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达官网</a>
+    <a class="btn btn-sm btn-secondary" href="${rel(filePath, `review/${ap.slug}/index.html`)}">独立评测</a>
+    <a class="btn btn-sm btn-secondary" href="${rel(filePath, `airport/${ap.slug}/index.html`)}">资料</a>
   </div>
 </article>`;
 }

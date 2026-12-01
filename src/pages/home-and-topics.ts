@@ -170,15 +170,15 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
     <div class="grid-4">
       <div class="card">
         <h3 class="card-title">新手应该如何选择？</h3>
-        <p style="font-size:0.92rem;margin-bottom:0;">优先选择支持 <strong>Trojan / Shadowsocks</strong> 标准协议、提供 <strong>¥15–¥25 月付起步</strong>的机场，搭配 Clash Verge Rev 或 Shadowrocket，切忌首单直接年付。</p>
+        <p style="font-size:0.92rem;margin-bottom:0;">优先选择支持 <strong>Trojan / VLESS / Shadowsocks</strong> 标准协议、提供 <strong>¥4.9–¥25 月付起步</strong>的机场，搭配 Clash Verge Rev 或 Shadowrocket，切忌首单直接年付。</p>
       </div>
       <div class="card">
         <h3 class="card-title">哪些因素最值得关注？</h3>
-        <p style="font-size:0.92rem;margin-bottom:0;">重点核查四项：计费周期灵活性、节点地区（港/日/新/美）、是否标注倍率（1x 最直观），以及是否存在透明的备用发布页与工单渠道。</p>
+        <p style="font-size:0.92rem;margin-bottom:0;">重点核查四项：计费周期灵活性、节点地区（港/日/新/美）、是否标注倍率（1x 最直观），以及并发设备上限与优惠券条款。</p>
       </div>
       <div class="card">
         <h3 class="card-title">如何判断套餐是否划算？</h3>
-        <p style="font-size:0.92rem;margin-bottom:0;">用 <code>月均价格 ÷ 实际可用流量</code> 计算每 GB 成本。常规专线月付参考区间约 ¥0.15–¥0.30/GB；注意区分年付折算价与不限时流量包。</p>
+        <p style="font-size:0.92rem;margin-bottom:0;">用 <code>月均价格 ÷ 实际可用流量</code> 计算每 GB 成本。常规专线与中转月付区间约 ¥0.04–¥0.20/GB；注意区分年付折算价与不限时流量包。</p>
       </div>
       <div class="card">
         <h3 class="card-title">购买前应该检查什么？</h3>
@@ -280,7 +280,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
     <div class="callout callout-info" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;">
       <div style="max-width:740px;">
         <h2 style="margin-bottom:0.45rem;">机场参数横向比较工具（支持 2–4 家并排对比）</h2>
-        <p style="margin-bottom:0;">不确定在 TNTCloud、青云梯、二猫云、优信云或 WgetCloud 之间怎么选？使用交互式对比工具，直接对比价格、流量、每 GB 成本、协议、地区与尚未核实项。</p>
+        <p style="margin-bottom:0;">不确定在微风网络、隐形人、无忧、飞猫云、灵猫或暮光网络等 14 家品牌之间怎么选？使用交互式对比工具，直接对比价格、流量、每 GB 成本、协议、地区、优惠码与尚未核实项。</p>
       </div>
       <a class="btn btn-primary" href="${rel(filePath, "compare/index.html")}">进入横向对比工具</a>
     </div>
@@ -529,14 +529,14 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
     {
       slug: "budget",
       title: "低预算性价比机场推荐：月付入门方案与每 GB 成本核算 - 机场维度",
-      desc: "整理月付 ¥15–¥25 起步的低预算与高性价比机场参考方案，说明入门月费与每 GB 单价的区别及选购注意点。",
+      desc: "整理月付 ¥4.9–¥20 起步的低预算与高性价比机场参考方案，说明月付入门与年付折算的区别及选购注意点。",
       h1: "低预算与高性价比机场推荐",
-      lead: "预算有限时，务必分清“低月费门槛”（如 ¥15.99 起）与“低每 GB 单价”（如 ¥0.17–¥0.18/GB）。两者并不完全等同，需结合你每月的实际流量消耗来选。",
-      airportIds: ["tntcloud", "youxinyun", "ermaocloud", "qingyunti"],
+      lead: "预算有限时，务必分清“纯月付低门槛”（如飞V ¥4.9/月、微风网络 ¥8/月、飞猫云 ¥16/月、无忧 ¥19/月）与“年付折算月价”（如飞猫云/萤火虫特惠年付档）。两者风险周期不同，新手建议先选月付。",
+      airportIds: ["breezenet", "feiv", "feimaoyun", "firefly", "wuyou", "muguang", "lingdongcloud"],
       checklist: [
-        "不要为了追求极低折算月价而盲目购买未知小机场的多年付或大额年付。",
-        "优先确认节点倍率是否为 1x，避免 2x/3x 倍率让 100GB 套餐实际缩水。",
-        "如果每月仅浏览网页和查资料（< 40GB），优信云入门档或 TNTCloud 季付轻量包已足够；若流量在 100GB–150GB 区间，可重点对比 TNTCloud VIP 1 与青云梯 VIP 1。",
+        "不要被年付折算价误导，初次体验建议优先选择月付起步（如飞V ¥4.9、微风网络 ¥8、飞猫云 ¥16、无忧 ¥19）。",
+        "优先确认节点倍率是否为 1x，避免高倍率节点让实际可用流量缩水。",
+        "如果追求超高单月流量性价比，可重点对比微风网络（¥8/200GB）与飞猫云畅享月付版（¥16/350GB）；需要应急不清零流量包可关注飞V ¥29 不限时档。",
       ],
       rankingLink: "ranking/budget/index.html",
       rankingLabel: "查看低预算与性价比排行榜",
@@ -546,14 +546,14 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
     {
       slug: "premium",
       title: "高端 IPLC/IEPL 专线机场推荐：低延迟与高可靠性方案整理 - 机场维度",
-      desc: "面向外贸办公、远程开发与稳定需求用户，整理采用 BGP + IEPL 或全 IPLC 专线的机场参考资料与选购建议。",
+      desc: "面向外贸办公、远程开发与稳定需求用户，整理采用 IEPL/IPLC 纯专线与高并发架构的机场参考资料与选购建议。",
       h1: "高端专线机场推荐：IPLC 与 IEPL 方案解析",
-      lead: "高端专线机场的核心价值在于通过 IPLC/IEPL 内网过境专线和多线 BGP 接入降低公网拥堵带来的丢包与抖动，代价则是起步价格通常在 ¥25–¥59/月以上。",
-      airportIds: ["wgetcloud", "qingyunti", "tntcloud"],
+      lead: "高端专线机场的核心价值在于通过 IPLC/IEPL 内网过境专线与高并发端口降低公网拥堵带来的丢包与抖动，主流月付起步在 ¥20–¥30 区间。",
+      airportIds: ["yinxingren", "flashleap", "lingmao", "kuajiecloud", "wavenet"],
       checklist: [
         "高端品牌同样受上游供应商及线路波动影响，建议先月付验证本地网络体验。",
-        "外贸、代码拉取与远程 SSH 场景更看重低丢包与通用协议（Trojan / SS）的路由可控性。",
-        "如对预算敏感但仍希望使用 IPLC 架构，可先横向对比 WgetCloud 与青云梯、TNTCloud 的入门档位。",
+        "外贸、代码拉取与多设备并发场景可重点关注隐形人（5–8 台设备）与浪网 WaveNet（5–8 台设备）。",
+        "如关注纯 IPLC 专线与流媒体兼顾，可横向对比闪跃 FlashLeap、灵猫与跨界的基础档与高阶千兆档。",
       ],
       rankingLink: "ranking/stable/index.html",
       rankingLabel: "查看稳定性架构排行榜",
@@ -566,10 +566,10 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       desc: "为首次接触机场与 VPN 节点的新手整理入门方案：优先支持月付、兼容 Clash Verge Rev 或 Shadowrocket 并附完整配置教程。",
       h1: "新手入门机场与梯子推荐指南",
       lead: "新手选机场最容易踩两个坑：一是买完不知道怎么下载客户端、导入订阅；二是被低价年付吸引后遇到不适配本地网络的情况。选通用协议 + 月付起步最稳妥。",
-      airportIds: ["tntcloud", "ermaocloud", "youxinyun"],
+      airportIds: ["breezenet", "feimaoyun", "wuyou", "muguang", "feiv", "lingdongcloud", "quanqiuyun", "firefly"],
       checklist: [
         "优先安装官方开源客户端：Windows/macOS 推荐 Clash Verge Rev，iOS 推荐 Shadowrocket（小火箭），Android 推荐 Clash Meta 或 v2rayNG。",
-        "偏好纯一键操作可留意提供定制客户端的品牌（如二猫云），但仍建议同时掌握通用订阅导入方法。",
+        "月付 ¥4.9–¥20 区间的新手友好选项（如微风网络、飞V、无忧、灵动云、全球云）均支持 Trojan/VLESS/SS 标准订阅。",
         "购买前先阅读本站对应系统的客户端图文教程，确认设备系统版本满足运行要求。",
       ],
       rankingLink: "ranking/overall/index.html",
@@ -582,11 +582,11 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       title: "稳定性优先 VPN 机场推荐：专线架构与公开运营记录分析 - 机场维度",
       desc: "从专线架构、协议鲁棒性与多品牌分散备份角度，梳理以稳定性为首要目标的 VPN 机场选型方法。",
       h1: "稳定性优先机场推荐：架构与风险控制",
-      lead: "真正的稳定不仅取决于单一机场的 IPLC/IEPL 专线质量，更取决于你是否建立了“主力专线 + 不同运维团队备用”的双保险组合。",
-      airportIds: ["wgetcloud", "qingyunti", "tntcloud"],
+      lead: "真正的稳定不仅取决于单一机场的 IPLC/IEPL 专线质量，更取决于你是否建立了“主力专线 + 不限时/低价备用”的双保险组合。",
+      airportIds: ["yinxingren", "breezenet", "flashleap", "lingmao", "kuajiecloud", "wavenet", "wuyou", "muguang", "laddercloud"],
       checklist: [
-        "重要工作与开发环境务必准备至少 2 家不同架构、不同团队的机场，避免单点故障。",
-        "关注服务商是否具备标准协议回落与多入口订阅域名，减少单一域名波动带来的断联。",
+        "重要工作与开发环境务必准备至少 2 家不同架构的机场（例如隐形人/闪跃作主力 + 飞V不限时包作备用），避免单点故障。",
+        "关注服务商是否提供多协议冗余（如 Trojan + SS + VLESS/Hysteria2），应对不同地区宽带策略。",
         "注意：由于跨运营商晚高峰表现受地区宽带影响极大，本站未将“未实测速度”纳入评分，请通过月付自行实测。",
       ],
       rankingLink: "ranking/stable/index.html",
@@ -600,10 +600,10 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       desc: "介绍使用 ChatGPT、Claude 与 Gemini 时对机场节点地区、IP 纯净度及分流规则的要求，并整理公开提及支持 AI 的参考品牌。",
       h1: "AI 服务专用机场与节点选择指南",
       lead: "使用 ChatGPT、Claude 或 Gemini 时，频繁掉线或风控封号往往源于节点地区不支持（如香港 IP 通常无法直连部分 AI 服务）或共享 IP 滥用度过高。",
-      airportIds: ["tntcloud", "wgetcloud", "qingyunti", "ermaocloud"],
+      airportIds: ["yinxingren", "breezenet", "wavenet", "lingmao"],
       checklist: [
         "香港节点通常对 OpenAI/Claude 限制较多，使用 AI 服务建议在客户端分流规则中指定日本、新加坡、台湾或美国节点。",
-        "公开资料虽标称主流专线机场支持 ChatGPT/Claude，但实际 IP 纯净度会随用户使用情况动态变化，本站标注为“参考提及/尚未实时逐节点验证”。",
+        "隐形人、微风网络、浪网 WaveNet 与灵猫等在参考资料中重点标注了 ChatGPT/Claude/Gemini 适配，但实时纯净度仍建议月付自测验证。",
         "对重要付费 AI 账号，建议固定单一低滥用区域节点登录，避免短时间内在多国 IP 间高频切换。",
       ],
       rankingLink: "ranking/overall/index.html",
@@ -617,10 +617,10 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       desc: "解析流媒体平台如何识别代理 IP，对比公开标注支持原生 IP 解锁的机场方案，并提示 4K 观影流量消耗计算要点。",
       h1: "流媒体解锁机场与原生 IP 节点指南",
       lead: "观看 Netflix 非自制剧、Disney+、HBO 或运营海外 TikTok，对节点 IP 归属与解锁类型要求较高；同时高画质视频流量消耗大，需要关注每 GB 成本。",
-      airportIds: ["tntcloud", "qingyunti", "wgetcloud", "youxinyun"],
+      airportIds: ["breezenet", "yinxingren", "feimaoyun", "lingmao", "flashleap", "laddercloud", "quanqiuyun", "muguang"],
       checklist: [
-        "1 小时 1080P 视频约消耗 1.5–3GB 流量，4K 视频可达 7GB 以上；重度观影请优先查看 200GB+/月 档位或核算每 GB 单价。",
-        "部分节点仅在特定地区（如港/台/日/新/美）提供流媒体解锁，购前或购后需结合客户端规则分组。",
+        "1 小时 1080P 视频约消耗 1.5–3GB 流量，4K 视频可达 7GB 以上；重度观影可重点对比微风网络（200GB–500GB）与飞猫云（350GB）。",
+        "部分节点仅在特定地区（如港/台/日/新/美/韩）提供流媒体解锁，购前或购后需结合客户端规则分组。",
         "原生 IP 与 DNS 解锁的稳定性会随版权方风控策略动态变动，切勿仅因某广告宣称“永久解锁”而盲目大额年付。",
       ],
       rankingLink: "ranking/value/index.html",
@@ -804,7 +804,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
     <div class="callout callout-info">
-      <strong>快速结论：</strong>对于大多数注重“月付试错 + 通用客户端兼容 + 价格直观”的新手和日常用户，<strong>TNTCloud</strong> 与 <strong>WgetCloud</strong>、<strong>青云梯</strong> 在各自价位段表现清晰；低预算入门可留意 <strong>优信云</strong>，偏好一键客户端可参考 <strong>二猫云</strong>。
+      <strong>快速结论：</strong>在 14 家收录品牌中，<strong>微风网络 Breezenet</strong>（¥8/200GB、三协议全兼容）与 <strong>隐形人</strong>（IEPL 纯专线、5–8 台设备、三协议）在综合维度表现突出；纯低预算月付试错可看 <strong>飞V</strong>（¥4.9/月）与 <strong>飞猫云</strong>（¥16/350GB）；偏重高阶 IPLC 专线可横向对比 <strong>闪跃 FlashLeap</strong>、<strong>灵猫</strong> 与 <strong>无忧</strong>。
     </div>
     <h2>公开排名依据与评分规则（总分 100 分）</h2>
     <ul>
@@ -902,13 +902,13 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
     <div class="callout callout-info">
-      <strong>快速结论：</strong>若按“每 GB 单价”排序，大流量月付高阶档位和年付小包往往单价最低（约 ¥0.13–¥0.18/GB）；但对新手而言，<strong>月付 ¥20 档（如 TNTCloud VIP 1 约 ¥0.182/GB、青云梯 VIP 1 约 ¥0.167/GB）</strong> 在兼顾低单价与低失联风险之间更平衡。
+      <strong>快速结论：</strong>若按周期套餐的“每 GB 单价”排序，<strong>微风网络 Breezenet</strong>（¥18/500GB 约 ¥0.036/GB、¥8/200GB 约 ¥0.040/GB）与 <strong>飞猫云</strong>（¥16/350GB 约 ¥0.046/GB）及 <strong>飞V</strong>（¥4.9/100GB 约 ¥0.049/GB）单价最低；常规专线月付多集中在 ¥0.12–¥0.20/GB 区间。
     </div>
     <h2>排名依据与折算规则</h2>
     <ul>
       <li><strong>核心公式：</strong><code>每 GB 单价 = 月均等效价格 ÷ (月均流量 ÷ 节点倍率)</code>。</li>
-      <li><strong>月付与年付明确区分：</strong>表格中以标签明确区分“月付 / 季付 / 年付”。年付虽然单价更低，但承担整年预付风险，不可与月付直接等同推荐。</li>
-      <li><strong>倍率与特殊套餐处理：</strong>青云梯“不限时流量买断包”与优信云“未核实高阶档位”已从自动排序中排除，不作为月付周期套餐对比。</li>
+      <li><strong>月付与年付明确区分：</strong>表格中以标签明确区分“月付 / 年付”。飞猫云特惠档（约 ¥7/月）与萤火虫特惠档（约 ¥8/月）属于年付折算价格，承担整年预付风险，不可与纯月付直接等同推荐。</li>
+      <li><strong>倍率与不限时套餐处理：</strong>飞V“不限时海量版（¥29 / 200GB）”属于永久不清零按量流量包，已从周期套餐自动排序中排除，不作为月付套餐混排。</li>
     </ul>
     <h2>已核验周期套餐每 GB 成本排序</h2>
     <div class="table-wrap" style="margin-bottom:1.5rem;">
@@ -929,7 +929,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       </table>
     </div>
     <div class="callout callout-warn">
-      <strong>未参与自动排序的套餐说明：</strong>青云梯不限时流量买断包（计费性质不同且实时价格尚未核实）、优信云高阶流量档位（最新定价尚未核实）均未参与本表排序。
+      <strong>未参与周期自动排序的套餐说明：</strong>飞V“不限时海量版（¥29 / 200GB，流量永久不清零）”因不属于月付/年付周期订阅，未混入本表排序，适合作为断连应急备用包。
     </div>
     <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：统一数据库公开参考套餐参数。延伸阅读：<a href="${rel(filePath, "blog/how-to-calculate-value/index.html")}">如何判断机场套餐是否划算</a> ｜ <a href="${rel(filePath, "ranking/budget/index.html")}">查看低预算榜</a></p>
   </div>
@@ -991,7 +991,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
     <div class="callout callout-info">
-      <strong>快速结论：</strong>按单月最低实付门槛排序，<strong>优信云</strong>（约 ¥15.99/月，50GB）起步费最低；若把周期放宽到季付轻量包，<strong>TNTCloud</strong>（¥30/季，每月 60GB，折 ¥10/月）与常规月付 ¥20 档综合流量表现更从容。
+      <strong>快速结论：</strong>按纯月付最低实付门槛排序，<strong>飞V</strong>（¥4.9/月，100GB）与 <strong>微风网络 Breezenet</strong>（¥8/月，200GB）门槛最低；若看 ¥16–¥20 主流月付档，<strong>飞猫云</strong>（¥16/月，350GB）、<strong>萤火虫</strong>（¥16/月，160GB）与 <strong>无忧</strong>（¥19/月，100GB IPLC）各具特点。
     </div>
     <h2>排名依据</h2>
     <p>本榜仅以各品牌公开资料中<strong>可按月购买的最低起步套餐实付金额</strong>升序排列，避免把年付平均价伪装成低门槛月付。</p>
@@ -1070,7 +1070,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       <strong>重要实测声明：</strong>真正的网络稳定性必须结合你所在城市的电信/联通/移动宽带在晚高峰（20:00–23:00）的实际表现判断。本站当前未运行全国探针实测，本榜仅按<strong>公开线路架构说明（IPLC/IEPL/BGP 多线）与协议成熟度</strong>排序，实测延迟与丢包均标注为“尚未核实”。
     </div>
     <div class="callout callout-info">
-      <strong>快速结论：</strong>追求高可靠性与长期运维沉淀时，<strong>WgetCloud</strong> 与 <strong>青云梯</strong> 在公开架构定位上偏重稳态专线；同时建议搭配 <strong>TNTCloud</strong> 或其他通用协议机场作为第二备用线路。
+      <strong>快速结论：</strong>在公开线路架构上，<strong>隐形人</strong>、<strong>闪跃 FlashLeap</strong>、<strong>微风网络</strong>、<strong>灵猫</strong>、<strong>跨界</strong> 与 <strong>无忧</strong> 均标注采用了 IEPL/IPLC 纯专线或全专线架构；同时建议搭配 <strong>飞V</strong> 不限时流量包或另一家独立品牌作为第二备用线路。
     </div>
     <div class="table-wrap" style="margin-bottom:1.5rem;">
       <table>

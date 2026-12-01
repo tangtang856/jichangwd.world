@@ -63,7 +63,7 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
       canonicalPath: "/review/",
       title: "独立机场评测中心：区分官方公开资料与实测状态 - 机场维度",
       description:
-        "机场维度独立评测汇总：按照 17 项标准模板整理 TNTCloud、青云梯、二猫云、优信云与 WgetCloud 的套餐、协议及未核实风险项。",
+        "机场维度独立评测汇总：按照 17 项标准模板整理微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云与全球云的套餐与风险核验。",
       h1: "独立机场评测与资料核验汇总",
       activeNav: "review",
       breadcrumbs: [
@@ -160,7 +160,11 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
       <h2 id="overview">基础资料概览</h2>
       <p>${escapeHtml(ap.description)}</p>
       <div class="callout callout-info">
-        <strong>官方入口说明：</strong>${escapeHtml(ap.officialUrlNote)}。购买前请务必确认当前真实官方渠道，谨防仿冒钓鱼站。
+        <strong>官方入口与优惠说明：</strong>${escapeHtml(ap.officialUrlNote)}。${ap.couponCode ? `参考优惠码：<code>${escapeHtml(ap.couponCode)}</code>（实际折扣以官网结算页为准）。` : ""}购买前请核对真实页面条款与退款规则。
+      </div>
+      <div class="hero-actions" style="margin-bottom:1.25rem;">
+        <a class="btn btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">直达 ${escapeHtml(ap.name)} 官网注册 / 查看套餐</a>
+        <a class="btn btn-secondary" href="${rel(filePath, `review/${ap.slug}/index.html`)}">阅读 17 项深度独立评测</a>
       </div>
 
       <h2 id="plans">公开参考套餐与单价</h2>
@@ -291,7 +295,11 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
 
       <h2 id="intro">机场基本介绍</h2>
       <p>${escapeHtml(ap.description)}</p>
-      <p><strong>官网入口状态：</strong>${escapeHtml(ap.officialUrlNote)}。</p>
+      <p><strong>官网入口状态：</strong>${escapeHtml(ap.officialUrlNote)}。${ap.couponCode ? `（参考优惠码：<code>${escapeHtml(ap.couponCode)}</code>）` : ""}</p>
+      <div class="hero-actions" style="margin-bottom:1.25rem;">
+        <a class="btn btn-primary" href="${escapeHtml(ap.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">前往 ${escapeHtml(ap.name)} 官网（推广直达）</a>
+        <a class="btn btn-secondary" href="${rel(filePath, `airport/${ap.slug}/index.html`)}">查看基础资料档案</a>
+      </div>
 
       <h2 id="pricing">套餐价格表</h2>
       <p>以下数据整理自统一数据库，折算每 GB 成本仅用于横向参考，购买前请以商家面板实时标价为准：</p>

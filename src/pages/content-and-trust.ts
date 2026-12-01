@@ -407,7 +407,7 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
   <li><strong>不限时流量包混淆月付：</strong>按量买断适合极少使用的备用需求，若作主力日常看视频，单价通常远高于月付套餐。</li>
 </ul>
 <h2 id="reference">三、当前市场参考单价区间</h2>
-<p>结合本站 <a href="${rel(fp, "ranking/value/index.html")}">性价比排行榜</a> 中的公开数据，在 1x 无倍率前提下，常规月付专线套餐的合理每 GB 单价多集中在 <strong>¥0.15–¥0.30/GB</strong>；高端多线 BGP/IEPL 定位通常在 ¥0.35–¥0.45/GB 左右。若遇到远低于行业合理边际的“几块钱几千 G”，反而需要高度警惕超售或跑路风险。</p>`,
+<p>结合本站 <a href="${rel(fp, "ranking/value/index.html")}">性价比排行榜</a> 中的 14 家收录品牌数据，在 1x 无倍率前提下，高流量中转及平价专线套餐的每 GB 单价可低至 <strong>¥0.04–¥0.12/GB</strong>，常规 IPLC/IEPL 纯专线月付多集中在 <strong>¥0.14–¥0.20/GB</strong>。若遇到明显违背硬件带宽成本、同时又强迫大额多年付的套餐，仍需警惕超售或跑路风险。</p>`,
     },
     {
       section: "blog",
@@ -846,7 +846,7 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
 <h2>三、更新机制</h2>
 <p>本站数据库集中维护于统一源数据文件，每次内容变动均会同步更新页面的“最后核验日期”，并通过 <a href="${rel(fp, "sitemap-index.xml")}">Sitemap</a> 与 IndexNow 增量通知搜索引擎。</p>
 <h2>四、商业合作与联盟推广披露</h2>
-<p>目前本站数据库中的机场条目的 <code>affiliateUrl</code> 字段均为空，未接受任何服务商付费买榜或删改负面缺点说明。未来若引入合规推广链接，将在页面显著位置明示披露，且不影响缺点分析与排行榜公开公式。</p>`,
+<p>本站部分品牌的“直达官网”按钮包含联盟推广链接（<code>rel="sponsored noopener noreferrer"</code>），当读者通过该链接注册或购买时，本站可能会获得少量推广佣金，但这<strong>不会增加你的购买成本</strong>，也<strong>绝不影响</strong>本站排行榜的公开计算公式、缺点剖析以及“尚未核实”风险提示的客观展示。</p>`,
     },
     {
       slug: "privacy-policy",
