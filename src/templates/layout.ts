@@ -147,7 +147,10 @@ export function renderHeader(filePath: string, activeNav: PageMeta["activeNav"])
   <div class="container header-inner">
     <a class="site-logo" href="${rel(filePath, "index.html")}">
       <span class="logo-mark" aria-hidden="true">度</span>
-      <span>${SITE_CONFIG.name}</span>
+      <span>
+        <span>${SITE_CONFIG.name}</span>
+        <span class="logo-sub">JICHANGWD.WORLD</span>
+      </span>
     </a>
     <nav id="main-nav" class="main-nav" aria-label="主导航">
       ${navLinks}

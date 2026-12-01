@@ -134,4 +134,51 @@
       });
     });
   }
+
+  // Homepage Matrix Filter Pills
+  var matrixControls = document.getElementById("matrix-controls");
+  if (matrixControls) {
+    var mBtns = matrixControls.querySelectorAll("[data-matrix-filter]");
+    var mRows = document.querySelectorAll("tr[data-cats]");
+    mBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.getAttribute("data-matrix-filter");
+        mBtns.forEach(function (b) {
+          b.classList.remove("btn-primary");
+          b.classList.add("btn-secondary");
+        });
+        btn.classList.remove("btn-secondary");
+        btn.classList.add("btn-primary");
+        mRows.forEach(function (row) {
+          if (f === "all") {
+            row.style.display = "";
+          } else {
+            var cats = (row.getAttribute("data-cats") || "").split(",");
+            row.style.display = cats.indexOf(f) !== -1 ? "" : "none";
+          }
+        });
+      });
+    });
+  }
+
+  // Magazine Feed Tabs (Blog vs Glossary)
+  var tabBar = document.querySelector("[data-tab-bar]");
+  if (tabBar) {
+    var tabBtns = tabBar.querySelectorAll("[data-tab-target]");
+    var tabPanels = document.querySelectorAll(".tab-panel[data-tab-panel]");
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-tab-target");
+        tabBtns.forEach(function (b) {
+          b.classList.remove("btn-primary");
+          b.classList.add("btn-secondary");
+        });
+        btn.classList.remove("btn-secondary");
+        btn.classList.add("btn-primary");
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle("hidden", panel.getAttribute("data-tab-panel") !== target);
+        });
+      });
+    });
+  }
 })();
