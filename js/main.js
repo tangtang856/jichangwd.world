@@ -107,4 +107,31 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeSearch();
   });
+
+  // Hub Category Filter (guides & blog)
+  var filterBar = document.querySelector("[data-filter-bar]");
+  if (filterBar) {
+    var chips = filterBar.querySelectorAll("[data-filter-cat]");
+    var items = document.querySelectorAll("[data-item-cat]");
+    var countEl = document.getElementById("filter-count");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var cat = chip.getAttribute("data-filter-cat");
+        chips.forEach(function (c) {
+          c.classList.remove("btn-primary");
+          c.classList.add("btn-secondary");
+        });
+        chip.classList.remove("btn-secondary");
+        chip.classList.add("btn-primary");
+        var visible = 0;
+        items.forEach(function (item) {
+          var itemCat = item.getAttribute("data-item-cat");
+          var show = cat === "all" || itemCat === cat;
+          item.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = String(visible);
+      });
+    });
+  }
 })();

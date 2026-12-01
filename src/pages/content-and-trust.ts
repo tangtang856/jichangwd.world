@@ -7,10 +7,16 @@ import {
   type PageMeta,
 } from "../templates/layout.js";
 import type { GeneratedPage } from "./home-and-topics.js";
+import { EXTRA_GUIDES } from "./guides-extra.js";
+import { BLOG_BATCH_1 } from "./blog-batch-1.js";
+import { BLOG_BATCH_2 } from "./blog-batch-2.js";
+import { BLOG_BATCH_3 } from "./blog-batch-3.js";
+import { BLOG_BATCH_4 } from "./blog-batch-4.js";
 
-interface ArticleDefinition {
+export interface ArticleDefinition {
   section: "guides" | "blog" | "glossary";
   slug: string;
+  category?: string;
   title: string;
   description: string;
   h1: string;
@@ -21,7 +27,7 @@ interface ArticleDefinition {
   renderContent: (filePath: string) => string;
 }
 
-function renderArticlePage(def: ArticleDefinition): GeneratedPage {
+export function renderArticlePage(def: ArticleDefinition): GeneratedPage {
   const filePath = `${def.section}/${def.slug}/index.html`;
   const canonicalPath = `/${def.section}/${def.slug}/`;
   const sectionMap = {
@@ -630,16 +636,29 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
     },
   ];
 
+  const allGuidesDefs: ArticleDefinition[] = [
+    ...guidesDefs.map((g) => ({ ...g, category: g.category || "核心平台教程" })),
+    ...EXTRA_GUIDES,
+  ];
+  const allBlogDefs: ArticleDefinition[] = [
+    ...blogDefs.map((b) => ({ ...b, category: b.category || "基础选购" })),
+    ...BLOG_BATCH_1,
+    ...BLOG_BATCH_2,
+    ...BLOG_BATCH_3,
+    ...BLOG_BATCH_4,
+  ];
+
   // Add hub pages for guides, blog, glossary + individual articles
   {
     const filePath = "guides/index.html";
+    const guideCategories = [...new Set(allGuidesDefs.map((g) => g.category || "核心平台教程"))];
     const meta: PageMeta = {
       filePath,
       canonicalPath: "/guides/",
-      title: "机场客户端使用教程中心：Windows、Android、iOS 与 macOS 配置指南 - 机场维度",
+      title: `机场客户端使用教程中心（共 ${allGuidesDefs.length} 篇）：全平台配置与排错指南 - 机场维度`,
       description:
-        "覆盖 Windows（Clash Verge Rev / v2rayN）、Android（Clash Meta / v2rayNG）、iOS（Shadowrocket 小火箭）与 macOS 的完整机场配置与排错教程。",
-      h1: "机场与 VPN 客户端使用教程中心",
+        "覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由、Apple TV、开发终端与防泄漏排查的 30 篇完整图文教程。",
+      h1: `机场与 VPN 客户端使用教程中心（共 ${allGuidesDefs.length} 篇）`,
       activeNav: "guides",
       breadcrumbs: [
         { label: "首页", path: "index.html" },
@@ -650,11 +669,21 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
 <section class="section">
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
-    <p class="hero-lead">按你的设备操作系统选择对应的开源或成熟客户端教程。所有教程均包含官方安全下载途径、订阅链接导入步骤及分流模式说明。</p>
+    <p class="hero-lead">按设备操作系统、软路由或排错主题筛选对应教程（当前共收录 <strong><span id="filter-count">${allGuidesDefs.length}</span></strong> 篇教程）。</p>
+    <div data-filter-bar style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+      <button type="button" class="btn btn-sm btn-primary" data-filter-cat="all">全部 (${allGuidesDefs.length})</button>
+      ${guideCategories
+        .map((c) => {
+          const cnt = allGuidesDefs.filter((g) => (g.category || "核心平台教程") === c).length;
+          return `<button type="button" class="btn btn-sm btn-secondary" data-filter-cat="${escapeHtml(c)}">${escapeHtml(c)} (${cnt})</button>`;
+        })
+        .join("\n      ")}
+    </div>
     <div class="grid-3">
-      ${guidesDefs
+      ${allGuidesDefs
         .map(
-          (g) => `<article class="card">
+          (g) => `<article class="card" data-item-cat="${escapeHtml(g.category || "核心平台教程")}">
+        <div class="card-meta"><span class="badge badge-blue">${escapeHtml(g.category || "核心平台教程")}</span><span>${SITE_CONFIG.lastUpdated}</span></div>
         <h2 class="card-title"><a href="${rel(filePath, `guides/${g.slug}/index.html`)}">${escapeHtml(g.h1)}</a></h2>
         <p style="font-size:0.92rem;">${escapeHtml(g.description)}</p>
         <a class="more-link" style="margin-top:auto;" href="${rel(filePath, `guides/${g.slug}/index.html`)}">查看图文步骤 →</a>
@@ -671,24 +700,25 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
       title: meta.title,
       description: meta.description,
       html: renderPageShell(meta, bodyHtml),
-      searchKeywords: "客户端教程 Windows Android iOS macOS 小火箭 Clash Verge",
+      searchKeywords: "客户端教程 Windows Android iOS macOS Linux OpenWrt 小火箭 Clash Verge",
       featuredInSearch: true,
     });
   }
 
-  for (const g of guidesDefs) {
+  for (const g of allGuidesDefs) {
     pages.push(renderArticlePage(g));
   }
 
   {
     const filePath = "blog/index.html";
+    const blogCategories = [...new Set(allBlogDefs.map((b) => b.category || "基础选购"))];
     const meta: PageMeta = {
       filePath,
       canonicalPath: "/blog/",
-      title: "机场选购指南与深度文章：避坑清单、协议对比与实战经验 - 机场维度",
+      title: `机场选购指南与深度文章（共 ${allBlogDefs.length} 篇）：避坑清单、协议对比与实战经验 - 机场维度`,
       description:
-        "机场维度原创选购指南专栏：解答怎么选靠谱机场、VPN 与机场的区别、如何计算每 GB 成本、AI 节点选择与月付防失联策略。",
-      h1: "机场选购指南与技术解析文章",
+        "机场维度 100 篇原创深度解析专栏：涵盖客户端对比、分流规则、节点地区、AI/流媒体场景、协议原理、安全排错与 14 品牌参数横评。",
+      h1: `机场选购指南与技术解析文章（共 ${allBlogDefs.length} 篇）`,
       activeNav: "blog",
       breadcrumbs: [
         { label: "首页", path: "index.html" },
@@ -699,14 +729,23 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
 <section class="section">
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
-    <p class="hero-lead">每一篇文章对应一个具体的选购决策或技术问题，帮助你在付款前看清价格结构、线路原理与潜在风险。</p>
-    <div class="grid-2">
-      ${blogDefs
+    <p class="hero-lead">每一篇文章对应一个具体的选购决策或技术痛点，可使用下方主题标签筛选浏览（当前共收录 <strong><span id="filter-count">${allBlogDefs.length}</span></strong> 篇文章）。</p>
+    <div data-filter-bar style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+      <button type="button" class="btn btn-sm btn-primary" data-filter-cat="all">全部 (${allBlogDefs.length})</button>
+      ${blogCategories
+        .map((c) => {
+          const cnt = allBlogDefs.filter((b) => (b.category || "基础选购") === c).length;
+          return `<button type="button" class="btn btn-sm btn-secondary" data-filter-cat="${escapeHtml(c)}">${escapeHtml(c)} (${cnt})</button>`;
+        })
+        .join("\n      ")}
+    </div>
+    <div class="grid-3">
+      ${allBlogDefs
         .map(
-          (b) => `<article class="card">
-        <div class="card-meta"><span class="badge badge-blue">选购指南</span><span>${SITE_CONFIG.lastUpdated}</span></div>
+          (b) => `<article class="card" data-item-cat="${escapeHtml(b.category || "基础选购")}">
+        <div class="card-meta"><span class="badge badge-blue">${escapeHtml(b.category || "基础选购")}</span><span>${SITE_CONFIG.lastUpdated}</span></div>
         <h2 class="card-title"><a href="${rel(filePath, `blog/${b.slug}/index.html`)}">${escapeHtml(b.h1)}</a></h2>
-        <p style="font-size:0.92rem;">${escapeHtml(b.description)}</p>
+        <p style="font-size:0.9rem;">${escapeHtml(b.description)}</p>
         <a class="more-link" style="margin-top:auto;" href="${rel(filePath, `blog/${b.slug}/index.html`)}">阅读全文 →</a>
       </article>`
         )
@@ -721,12 +760,12 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
       title: meta.title,
       description: meta.description,
       html: renderPageShell(meta, bodyHtml),
-      searchKeywords: "机场博客 选购指南 避坑文章",
+      searchKeywords: "机场博客 选购指南 避坑文章 协议解析",
       featuredInSearch: true,
     });
   }
 
-  for (const b of blogDefs) {
+  for (const b of allBlogDefs) {
     pages.push(renderArticlePage(b));
   }
 

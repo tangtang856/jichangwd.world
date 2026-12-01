@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>什么是 DNS 污染与劫持？为什么换了优质节点有时依然解析出错误 IP - 机场维度</title>
+  <meta name="description" content="解释本地 DNS 污染如何影响代理连线，以及为什么在客户端启用远端 DNS 解析或 Fake-IP 能彻底绕过污染。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jichangwd.world/blog/dns-pollution-hijack-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="机场维度">
+  <meta property="og:title" content="什么是 DNS 污染与劫持？为什么换了优质节点有时依然解析出错误 IP - 机场维度">
+  <meta property="og:description" content="解释本地 DNS 污染如何影响代理连线，以及为什么在客户端启用远端 DNS 解析或 Fake-IP 能彻底绕过污染。">
+  <meta property="og:url" content="https://jichangwd.world/blog/dns-pollution-hijack-guide/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="什么是 DNS 污染与劫持？为什么换了优质节点有时依然解析出错误 IP - 机场维度">
+  <meta name="twitter:description" content="解释本地 DNS 污染如何影响代理连线，以及为什么在客户端启用远端 DNS 解析或 Fake-IP 能彻底绕过污染。">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"机场维度","url":"https://jichangwd.world/","logo":"https://jichangwd.world/assets/favicon.svg","description":"专注机场推荐、VPN 节点参数核验、性价比排行与客户端使用教程的中文技术资讯站点。"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"机场维度","url":"https://jichangwd.world/","inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangwd.world/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://jichangwd.world/blog/"},{"@type":"ListItem","position":3,"name":"DNS 污染与劫持解析：为什么换了好节点还是打不开","item":"https://jichangwd.world/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DNS 污染与劫持解析：为什么换了好节点还是打不开","description":"解释本地 DNS 污染如何影响代理连线，以及为什么在客户端启用远端 DNS 解析或 Fake-IP 能彻底绕过污染。","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"机场维度"},"publisher":{"@type":"Organization","name":"机场维度","url":"https://jichangwd.world/"},"mainEntityOfPage":"https://jichangwd.world/blog/dns-pollution-hijack-guide/"}</script>
+  <script src="../../js/airports-data.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  
+</head>
+<body data-root="../..">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="../../index.html">
+      <span class="logo-mark" aria-hidden="true">度</span>
+      <span>机场维度</span>
+    </a>
+    <nav id="main-nav" class="main-nav" aria-label="主导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" class="active">博客文章</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="search-open-btn" class="btn-icon" aria-label="站内搜索">搜索</button>
+      <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="展开菜单">菜单</button>
+    </div>
+  </div>
+</header>
+  <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span>/</span> <a href="../../blog/index.html">博客文章</a> <span>/</span> <span aria-current="page">DNS 污染与劫持解析：为什么换了好节点还是打不开</span></nav>
+  <main id="main-content">
+    
+<div class="container">
+  <div class="article-layout">
+    <article class="article-main">
+      <h1>DNS 污染与劫持解析：为什么换了好节点还是打不开</h1>
+      <div class="article-meta-bar">
+        <span>栏目：博客文章</span>
+        <span>发布日期：2026-12-01</span>
+        <span>最近更新：2026-12-01</span>
+      </div>
+      <div class="callout callout-info">
+        <strong>核心结论：</strong>如果在发起代理前域名已经被本地未加密 UDP 53 端口解析成了错误或无效 IP，再强的机场节点也会连错目标；必须让境外域名交由远端代理节点或加密 DNS 解析。
+      </div>
+      
+<h2 id="what">一、DNS 污染是怎么发生的</h2>
+<p>传统 DNS 查询使用明文 UDP 53 端口发送。当你在本地查询被干扰的境外域名时，在真正到达远程权威 DNS 之前，中途网络设备就会抢先伪造并返回一个错误的 IP 地址。</p>
+<h2 id="why">二、为什么浏览器自带 DNS 有时会帮倒忙</h2>
+<p>部分用户会在 Chrome 里手动打开“使用安全 DNS”并指向海外 DoH 地址，但在 Clash 开启 TUN 或分流时，浏览器独立发出的加密 DNS 反而可能导致 Clash 看不到原始域名，只能按 IP 兜底匹配从而错失分流规则。</p>
+<h2 id="fix">三、客户端正确防止 DNS 污染的配置</h2>
+<p>建议关闭浏览器内部独立 DoH，把 DNS 解析权统一交给 Clash Verge Rev（Fake-IP 模式）或 Shadowrocket，并按 <a href="../../guides/dns-leak-check/index.html">DNS 泄漏检查教程</a> 验证结果。</p>
+    </article>
+    <aside class="article-sidebar">
+  <div class="sidebar-box">
+    <h3>本页目录</h3>
+    <ul class="sidebar-links">
+      <li><a href="#what">一、DNS 污染是怎么发生的</a></li><li><a href="#why">二、为什么浏览器自带 DNS 有时会帮倒忙</a></li><li><a href="#fix">三、客户端正确防止 DNS 污染的配置</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-box">
+    <h3>相关专题与工具</h3>
+    <ul class="sidebar-links">
+      <li><a href="../../guides/dns-leak-check/index.html">DNS 泄漏检测与修复教程</a></li><li><a href="../../blog/doh-dot-doq-in-clash/index.html">DoH/DoT/DoQ 在 Clash 中的配置</a></li><li><a href="../../blog/fake-ip-vs-redir-host/index.html">Fake-IP 与 Redir-Host 区别</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-box">
+    <h3>核验与最新更新</h3>
+    <p style="font-size:0.86rem;margin-bottom:0.6rem;">最近资料核验：2026-12-01</p>
+    <ul class="sidebar-links">
+      <li><a href="../../ranking/value/index.html">每 GB 性价比排行榜</a></li>
+      <li><a href="../../compare/index.html">机场参数横向比较</a></li>
+      <li><a href="../../editorial-policy/index.html">查看编辑政策与评分标准</a></li>
+    </ul>
+  </div>
+</aside>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>机场维度 · jichangwd.world</h3>
+        <p>面向中文用户的机场推荐、VPN 节点资料核验、性价比排行与客户端教程知识库。所有榜单均公开评分依据，严格区分官方公开资料与尚未核实项。</p>
+      </div>
+      <div>
+        <h4>核心栏目</h4>
+        <ul class="footer-links">
+          <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+          <li><a href="../../ranking/overall/index.html">机场综合排行榜</a></li>
+          <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+          <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+          <li><a href="../../review/index.html">独立机场评测</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>教程与百科</h4>
+        <ul class="footer-links">
+          <li><a href="../../guides/windows/index.html">Windows 使用教程</a></li>
+          <li><a href="../../guides/ios/index.html">iOS 小火箭教程</a></li>
+          <li><a href="../../guides/android/index.html">Android 客户端教程</a></li>
+          <li><a href="../../guides/macos/index.html">macOS 配置教程</a></li>
+          <li><a href="../../glossary/index.html">机场知识百科</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>信任与规范</h4>
+        <ul class="footer-links">
+          <li><a href="../../editorial-policy/index.html">编辑政策与评分标准</a></li>
+          <li><a href="../../about/index.html">关于我们</a></li>
+          <li><a href="../../contact/index.html">联系方式与勘误</a></li>
+          <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+          <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 机场维度 (jichangwd.world). 资料最后核验日期：2026-12-01</span>
+      <span>提示：本站不提供任何代理服务器或跨境接入服务，所有价格与可用性请以服务商实时页面为准。</span>
+    </div>
+  </div>
+</footer>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+  <div class="search-panel">
+    <div class="search-input-wrap">
+      <input type="search" id="site-search-input" placeholder="搜索机场名称、教程（Windows/iOS）、协议或术语..." autocomplete="off">
+      <button type="button" id="search-close-btn" class="btn-icon">关闭</button>
+    </div>
+    <div id="site-search-results" class="search-results"></div>
+  </div>
+</div>
+</body>
+</html>
