@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>跨国 SSH 与远程桌面：低抖动比千兆带宽更重要</h1>
       <div class="article-meta-bar">
-        <span>栏目：博客文章</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：博客文章 · 行业场景</span>
+        <span>篇目：第 49 / 100 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>敲一行 SSH 命令只占几 KB 带宽，但只要连续丢 2 个包或网络抖动飙升，终端就会瞬间卡死 3 秒以上；这类工作更依赖 IPLC/IEPL 内网专线的低抖动特性。
@@ -67,6 +67,32 @@
 <p>公网直连或廉价线路在晚高峰时常伴随 3%–10% 的丢包，几乎无法顺畅输入命令；采用过境专线的品牌（如在 <a href="../../ranking/stable/index.html">稳定性架构榜</a> 中整理的纯专线阵营）能显著减少公网路由抖动。</p>
 <h2 id="tun">三、终端与远程工具配合建议</h2>
 <p>Windows RDP 或本地 Terminal SSH 客户端往往不读系统代理，建议搭配 <a href="../../guides/clash-tun-mode/index.html">Clash TUN 模式</a> 并使用靠近目标服务器区域的节点。</p>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../blog/academic-research-scholar-proxy/index.html">高校科研与论文检索低成本机场选择思路</a></li>
+          <li><a href="../../blog/cross-border-ecommerce-network/index.html">外贸 SOHO 与跨境电商团队跨境网络规划指南</a></li>
+          <li><a href="../../blog/overseas-study-return-china/index.html">出国机场 vs 回国加速器：方向搞反了怎么办</a></li>
+          <li><a href="../../blog/github-release-download-accelerate/index.html">开发者 GitHub / npm / PyPI 加速与流量规划</a></li>
+          <li><strong>专题推荐：</strong><a href="../../recommend/ai/index.html">AI 服务专用机场专题</a></li>
+          <li><strong>专题推荐：</strong><a href="../../recommend/streaming/index.html">流媒体解锁机场专题</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../blog/cross-border-ecommerce-network/index.html">
+    <span class="pager-dir">← 上一篇（48/100）</span>
+    <span class="pager-title">外贸 SOHO 与跨境电商团队跨境网络规划指南</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../blog/overseas-study-return-china/index.html">
+    <span class="pager-dir">下一篇（50/100） →</span>
+    <span class="pager-title">出国机场 vs 回国加速器：方向搞反了怎么办</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">返回全部文章（100 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">查看 30 篇客户端教程</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -78,7 +104,7 @@
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../glossary/iplc-iepl/index.html">什么是 IPLC 与 IEPL 专线</a></li><li><a href="../../ranking/stable/index.html">稳定性架构排行榜</a></li><li><a href="../../guides/clash-tun-mode/index.html">Clash TUN 模式教程</a></li>
+      <li><a href="../../glossary/iplc-iepl/index.html">什么是 IPLC 与 IEPL 专线</a></li><li><a href="../../ranking/stable/index.html">稳定性架构排行榜</a></li><li><a href="../../guides/clash-tun-mode/index.html">Clash TUN 模式教程</a></li><li><a href="../../recommend/ai/index.html">AI 服务专用机场专题</a></li><li><a href="../../recommend/streaming/index.html">流媒体解锁机场专题</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -139,6 +165,7 @@
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

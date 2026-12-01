@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>为什么小火箭测速有延迟数字却打不开网页？</h1>
       <div class="article-meta-bar">
-        <span>栏目：博客文章</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：博客文章 · 移动端实战</span>
+        <span>篇目：第 23 / 100 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>传统的 TCP Ping 只测试到中转入口服务器的握手延迟；如果中转入口通畅但后端落地机房故障或被墙，就会出现“延迟很低但网页转圈”的现象。
@@ -67,6 +67,32 @@
 <p>打开 Shadowrocket 进入 <strong>设置 → 延迟测试方法</strong>，将默认的 <code>TCP</code> 改为 <code>CONNECT</code>（HTTPS URL 测试，如测试 <code>http://www.gstatic.com/generate_204</code>）。改动后再测速，能显示绿色数字的节点才是真正打得开海外网站的节点。</p>
 <h2 id="other">三、其他可能导致假延迟的原因</h2>
 <p>还需检查是否套餐流量已用尽、或系统时间严重偏差。相关基础网络概念可见 <a href="../../blog/ping-latency-vs-real-speed/index.html">延迟与实际网速解析</a>。</p>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../blog/mobile-battery-drain-proxy/index.html">手机挂机场耗电变快的原因与省电优化技巧</a></li>
+          <li><a href="../../blog/android-work-profile-proxy/index.html">安卓应用双开或工作资料不走 VPN 代理怎么办</a></li>
+          <li><a href="../../blog/ios-background-vpn-disconnect/index.html">iOS 小火箭锁屏或切换网络断连怎么设置</a></li>
+          <li><a href="../../blog/how-to-choose-airport/index.html">如何挑选靠谱机场：购买前必查的 6 个核心维度</a></li>
+          <li><strong>专题推荐：</strong><a href="../../guides/index.html">全平台客户端教程中心（30 篇）</a></li>
+          <li><strong>专题推荐：</strong><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../blog/clash-verge-service-mode-fix/index.html">
+    <span class="pager-dir">← 上一篇（22/100）</span>
+    <span class="pager-title">Clash Verge Rev 服务模式安装失败排查指南</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../blog/proxy-port-conflict-fix/index.html">
+    <span class="pager-dir">下一篇（24/100） →</span>
+    <span class="pager-title">代理客户端本地端口冲突排查与解决方法</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">返回全部文章（100 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">查看 30 篇客户端教程</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -78,7 +104,7 @@
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../guides/ios/index.html">iOS 小火箭使用教程</a></li><li><a href="../../blog/ping-latency-vs-real-speed/index.html">Ping 延迟与真实下载速度区别</a></li><li><a href="../../guides/subscription-setup/index.html">订阅导入故障排查</a></li>
+      <li><a href="../../guides/ios/index.html">iOS 小火箭使用教程</a></li><li><a href="../../blog/ping-latency-vs-real-speed/index.html">Ping 延迟与真实下载速度区别</a></li><li><a href="../../guides/subscription-setup/index.html">订阅导入故障排查</a></li><li><a href="../../guides/index.html">全平台客户端教程中心（30 篇）</a></li><li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -139,6 +165,7 @@
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

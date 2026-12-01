@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>系统时间不准导致全机场节点超时？原因与校准方法</h1>
       <div class="article-meta-bar">
-        <span>栏目：博客文章</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：博客文章 · 安全与排错</span>
+        <span>篇目：第 67 / 100 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>VMess、VLESS、Trojan TLS 与 SS2022 均依赖严格的时间戳防重放和证书有效期检查；只要本机时间与标准 UTC 时间相差超过 90 秒，几乎所有节点都会立刻断连。
@@ -67,6 +67,32 @@
 <p>传统 VMess 和现代 SS2022 的报文头都包含时间戳验证（容差通常仅 60–90 秒），而 Trojan/VLESS 的 TLS 证书校验如果遇到年份倒退也会直接握手失败。</p>
 <h2 id="fix">三、Windows / macOS 一键校准步骤</h2>
 <p>Windows 右键任务栏时钟 → 调整日期和时间 → 开启“自动设置时间”并点击“立即同步”；macOS 进入系统设置 → 通用 → 日期与时间 → 开启自动设定。其他报错详见 <a href="../../guides/subscription-setup/index.html">故障排查教程</a>。</p>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../blog/ipv6-leak-and-disable/index.html">使用机场时 IPv6 导致分流异常的原因与处理</a></li>
+          <li><a href="../../blog/sub-converter-security-risks/index.html">第三方在线订阅转换的隐私风险与安全替代</a></li>
+          <li><a href="../../blog/clash-verge-service-mode-fix/index.html">Clash Verge Rev 服务模式安装失败排查指南</a></li>
+          <li><a href="../../blog/proxy-port-conflict-fix/index.html">代理客户端本地端口冲突排查与解决方法</a></li>
+          <li><strong>专题推荐：</strong><a href="../../ranking/overall/index.html">2026 机场综合排行榜</a></li>
+          <li><strong>专题推荐：</strong><a href="../../recommend/index.html">机场推荐专题总览</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../blog/webrtc-ip-leak-prevention/index.html">
+    <span class="pager-dir">← 上一篇（66/100）</span>
+    <span class="pager-title">如何防止浏览器 WebRTC 泄漏真实公网 IP</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../blog/airport-website-blocked-access/index.html">
+    <span class="pager-dir">下一篇（68/100） →</span>
+    <span class="pager-title">机场官网打不开了怎么办？区分域名屏蔽与服务失联</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">返回全部文章（100 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">查看 30 篇客户端教程</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -78,7 +104,7 @@
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../guides/subscription-setup/index.html">订阅导入与常见故障排查</a></li><li><a href="../../blog/ss2022-vs-legacy-ss/index.html">SS2022 与传统 SS 区别</a></li><li><a href="../../guides/windows/index.html">Windows 客户端教程</a></li>
+      <li><a href="../../guides/subscription-setup/index.html">订阅导入与常见故障排查</a></li><li><a href="../../blog/ss2022-vs-legacy-ss/index.html">SS2022 与传统 SS 区别</a></li><li><a href="../../guides/windows/index.html">Windows 客户端教程</a></li><li><a href="../../ranking/overall/index.html">2026 机场综合排行榜</a></li><li><a href="../../recommend/index.html">机场推荐专题总览</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -139,6 +165,7 @@
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

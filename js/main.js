@@ -181,4 +181,23 @@
       });
     });
   }
+
+  // Back to Top Button
+  var backToTop = document.getElementById("back-to-top");
+  if (backToTop) {
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (window.scrollY > 420) {
+          backToTop.classList.add("visible");
+        } else {
+          backToTop.classList.remove("visible");
+        }
+      },
+      { passive: true }
+    );
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 })();

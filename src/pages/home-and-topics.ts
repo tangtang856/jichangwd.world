@@ -7,6 +7,7 @@ import {
   rel,
   renderAirportCard,
   renderPageShell,
+  renderPrevNextPager,
   renderSidebar,
   type PageMeta,
 } from "../templates/layout.js";
@@ -770,11 +771,47 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
     },
   ];
 
-  for (const cfg of topicConfigs) {
+  const topicExtras: Record<string, { label: string; path: string }[]> = {
+    budget: [
+      { label: "10 元以内机场对比：飞V vs 微风网络", path: "blog/under-10-yuan-airports-analysis/index.html" },
+      { label: "¥20 档主力四家横评", path: "blog/20-yuan-tier-airports-comparison/index.html" },
+      { label: "不限时按量流量包备用指南", path: "blog/one-time-data-pack-guide/index.html" },
+    ],
+    premium: [
+      { label: "¥24–¥25 纯专线四家横评", path: "blog/24-25-yuan-iplc-tier-comparison/index.html" },
+      { label: "直连、BGP 与 IPLC 成本差异", path: "blog/direct-vs-relay-vs-iplc/index.html" },
+      { label: "多设备（5–8 台并发）方案对比", path: "blog/multi-device-8-connections-guide/index.html" },
+    ],
+    beginner: [
+      { label: "2026 购买机场前后完整核查清单", path: "blog/2026-airport-checklist-summary/index.html" },
+      { label: "传统 VPN 与机场核心区别解析", path: "blog/vpn-vs-airport/index.html" },
+      { label: "Windows Clash Verge Rev 使用教程", path: "guides/windows/index.html" },
+    ],
+    stable: [
+      { label: "¥30 内“1 主力 + 1 备用”防失联组合", path: "blog/two-airport-backup-matrix/index.html" },
+      { label: "三网宽带选机场差异分析", path: "blog/telecom-unicom-mobile-isp-guide/index.html" },
+      { label: "机场官网打不开怎么排查", path: "blog/airport-website-blocked-access/index.html" },
+    ],
+    ai: [
+      { label: "Claude 账号防风控与固定节点建议", path: "blog/claude-account-safety-nodes/index.html" },
+      { label: "Clash 锁定 AI 国家策略组教程", path: "guides/clash-custom-rules/index.html" },
+      { label: "Cursor / Copilot IDE 代理设置", path: "blog/copilot-cursor-ide-network/index.html" },
+    ],
+    streaming: [
+      { label: "Netflix 4K 带宽与流量测算", path: "blog/netflix-4k-bandwidth-guide/index.html" },
+      { label: "300GB+ 大流量套餐横评", path: "blog/high-traffic-300gb-plans/index.html" },
+      { label: "Apple TV (tvOS) 代理配置教程", path: "guides/apple-tv-proxy/index.html" },
+    ],
+  };
+
+  topicConfigs.forEach((cfg, idx) => {
     const filePath = `recommend/${cfg.slug}/index.html`;
     const matchedAirports = cfg.airportIds
       .map((id) => AIRPORTS.find((a) => a.id === id))
       .filter((x): x is Airport => Boolean(x));
+    const prevTopic = topicConfigs[(idx - 1 + topicConfigs.length) % topicConfigs.length];
+    const nextTopic = topicConfigs[(idx + 1) % topicConfigs.length];
+    const extras = topicExtras[cfg.slug] || [];
 
     const meta: PageMeta = {
       filePath,
@@ -810,15 +847,30 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
         </ul>
       </div>
       <div class="card">
-        <h3>延伸阅读与工具入口</h3>
+        <h3>本场景必读文章与工具入口</h3>
         <ul class="sidebar-links">
           <li><a href="${rel(filePath, cfg.rankingLink)}">${escapeHtml(cfg.rankingLabel)}</a></li>
           <li><a href="${rel(filePath, cfg.guideLink)}">${escapeHtml(cfg.guideLabel)}</a></li>
+          ${extras.map((e) => `<li><a href="${rel(filePath, e.path)}">${escapeHtml(e.label)}</a></li>`).join("\n          ")}
           <li><a href="${rel(filePath, "compare/index.html")}">打开 2–4 家机场横向对比工具</a></li>
-          <li><a href="${rel(filePath, "recommend/index.html")}">返回机场推荐专题总览</a></li>
         </ul>
       </div>
     </div>
+    ${renderPrevNextPager(
+      filePath,
+      {
+        dirLabel: "上一推荐专题",
+        title: prevTopic.h1,
+        path: `recommend/${prevTopic.slug}/index.html`,
+      },
+      {
+        dirLabel: "下一推荐专题",
+        title: nextTopic.h1,
+        path: `recommend/${nextTopic.slug}/index.html`,
+      },
+      { label: "返回六大场景专题总览", path: "recommend/index.html" },
+      { label: "查看 100 篇选购指南", path: "blog/index.html" }
+    )}
   </div>
 </section>`;
 
@@ -831,7 +883,7 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       html: renderPageShell(meta, bodyHtml),
       searchKeywords: `${cfg.h1} 机场推荐 ${matchedAirports.map((a) => a.name).join(" ")}`,
     });
-  }
+  });
 
   // =========================================================================
   // 3. 排行榜体系 (ranking/index.html + 4 大排行榜)
@@ -981,7 +1033,14 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
         )
         .join("\n")}
     </div>
-    <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：各品牌公开介绍及行业参考资料整理（见各品牌独立评测页“数据来源”章节）。查看 <a href="${rel(filePath, "ranking/value/index.html")}">性价比排行榜</a> 或 <a href="${rel(filePath, "compare/index.html")}">直接横向对比</a>。</p>
+    <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：各品牌公开介绍及行业参考资料整理（见各品牌独立评测页“数据来源”章节）。</p>
+    ${renderPrevNextPager(
+      filePath,
+      { dirLabel: "上一榜单", title: "机场稳定性架构参考榜", path: "ranking/stable/index.html" },
+      { dirLabel: "下一榜单", title: "每 GB 性价比排行榜", path: "ranking/value/index.html" },
+      { label: "返回排行榜中心", path: "ranking/index.html" },
+      { label: "按场景选择专题", path: "recommend/index.html" }
+    )}
   </div>
 </section>`;
 
@@ -1070,7 +1129,14 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
     <div class="callout callout-warn">
       <strong>未参与周期自动排序的套餐说明：</strong>飞V“不限时海量版（¥29 / 200GB，流量永久不清零）”因不属于月付/年付周期订阅，未混入本表排序，适合作为断连应急备用包。
     </div>
-    <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：统一数据库公开参考套餐参数。延伸阅读：<a href="${rel(filePath, "blog/how-to-calculate-value/index.html")}">如何判断机场套餐是否划算</a> ｜ <a href="${rel(filePath, "ranking/budget/index.html")}">查看低预算榜</a></p>
+    <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：统一数据库公开参考套餐参数。延伸阅读：<a href="${rel(filePath, "blog/how-to-calculate-value/index.html")}">如何判断机场套餐是否划算</a></p>
+    ${renderPrevNextPager(
+      filePath,
+      { dirLabel: "上一榜单", title: "2026 机场综合排行榜", path: "ranking/overall/index.html" },
+      { dirLabel: "下一榜单", title: "低预算机场排行榜", path: "ranking/budget/index.html" },
+      { label: "返回排行榜中心", path: "ranking/index.html" },
+      { label: "阅读性价比核算指南", path: "blog/how-to-calculate-value/index.html" }
+    )}
   </div>
 </section>`;
 
@@ -1151,7 +1217,14 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
         <tbody>${rowsHtml}</tbody>
       </table>
     </div>
-    <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：统一数据库公开起步套餐。前往 <a href="${rel(filePath, "recommend/budget/index.html")}">低预算推荐专题</a> 或 <a href="${rel(filePath, "compare/index.html")}">对比工具</a>。</p>
+    <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：统一数据库公开起步套餐。前往 <a href="${rel(filePath, "recommend/budget/index.html")}">低预算推荐专题</a>。</p>
+    ${renderPrevNextPager(
+      filePath,
+      { dirLabel: "上一榜单", title: "每 GB 性价比排行榜", path: "ranking/value/index.html" },
+      { dirLabel: "下一榜单", title: "稳定性架构参考排行榜", path: "ranking/stable/index.html" },
+      { label: "返回排行榜中心", path: "ranking/index.html" },
+      { label: "10 元以内低价对比", path: "blog/under-10-yuan-airports-analysis/index.html" }
+    )}
   </div>
 </section>`;
 
@@ -1228,6 +1301,13 @@ export function buildHomeAndTopicPages(): GeneratedPage[] {
       </table>
     </div>
     <p style="font-size:0.88rem;color:#64748b;">更新时间：${SITE_CONFIG.lastUpdated} ｜ 数据来源：各品牌公开架构与协议文档整理。延伸：<a href="${rel(filePath, "glossary/iplc-iepl/index.html")}">什么是 IPLC 与 IEPL 专线？</a> ｜ <a href="${rel(filePath, "recommend/stable/index.html")}">稳定性优先专题</a></p>
+    ${renderPrevNextPager(
+      filePath,
+      { dirLabel: "上一榜单", title: "低预算机场排行榜", path: "ranking/budget/index.html" },
+      { dirLabel: "下一榜单", title: "2026 机场综合排行榜", path: "ranking/overall/index.html" },
+      { label: "返回排行榜中心", path: "ranking/index.html" },
+      { label: "1+1 双机场防失联攻略", path: "blog/two-airport-backup-matrix/index.html" }
+    )}
   </div>
 </section>`;
 

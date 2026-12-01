@@ -3,6 +3,7 @@ import {
   escapeHtml,
   rel,
   renderPageShell,
+  renderPrevNextPager,
   renderSidebar,
   type PageMeta,
 } from "../templates/layout.js";
@@ -27,13 +28,61 @@ export interface ArticleDefinition {
   renderContent: (filePath: string) => string;
 }
 
-export function renderArticlePage(def: ArticleDefinition): GeneratedPage {
+function getCategoryPillarLinks(def: ArticleDefinition): { label: string; path: string }[] {
+  if (def.section === "guides") {
+    return [
+      { label: "新手入门机场推荐专题", path: "recommend/beginner/index.html" },
+      { label: "订阅导入与故障排查教程", path: "guides/subscription-setup/index.html" },
+    ];
+  }
+  if (def.section === "glossary") {
+    return [
+      { label: "客户端使用教程中心（30 篇）", path: "guides/index.html" },
+      { label: "2026 机场综合排行榜", path: "ranking/overall/index.html" },
+    ];
+  }
+  const cat = def.category || "基础选购";
+  if (cat === "客户端对比" || cat === "客户端实战" || cat === "移动端实战") {
+    return [
+      { label: "全平台客户端教程中心（30 篇）", path: "guides/index.html" },
+      { label: "新手入门机场推荐", path: "recommend/beginner/index.html" },
+    ];
+  }
+  if (cat === "规则与分流" || cat === "协议与网络") {
+    return [
+      { label: "主流机场传输协议百科", path: "glossary/protocols-ss-trojan-vless/index.html" },
+      { label: "IPLC 与 IEPL 专线解析", path: "glossary/iplc-iepl/index.html" },
+    ];
+  }
+  if (cat === "套餐核算" || cat === "套餐与横评") {
+    return [
+      { label: "每 GB 性价比排行榜", path: "ranking/value/index.html" },
+      { label: "低预算与高性价比专题", path: "recommend/budget/index.html" },
+    ];
+  }
+  if (cat === "热门应用" || cat === "行业场景") {
+    return [
+      { label: "AI 服务专用机场专题", path: "recommend/ai/index.html" },
+      { label: "流媒体解锁机场专题", path: "recommend/streaming/index.html" },
+    ];
+  }
+  return [
+    { label: "2026 机场综合排行榜", path: "ranking/overall/index.html" },
+    { label: "机场推荐专题总览", path: "recommend/index.html" },
+  ];
+}
+
+export function renderArticlePage(
+  def: ArticleDefinition,
+  seriesList: ArticleDefinition[] = [],
+  index: number = 0
+): GeneratedPage {
   const filePath = `${def.section}/${def.slug}/index.html`;
   const canonicalPath = `/${def.section}/${def.slug}/`;
   const sectionMap = {
-    guides: { label: "使用教程", nav: "guides" as const, hub: "guides/index.html", schemaType: "Article" },
-    blog: { label: "博客文章", nav: "blog" as const, hub: "blog/index.html", schemaType: "BlogPosting" },
-    glossary: { label: "知识百科", nav: "guides" as const, hub: "glossary/index.html", schemaType: "Article" },
+    guides: { label: "使用教程", nav: "guides" as const, hub: "guides/index.html", hubTitle: "返回教程中心（30 篇）", schemaType: "Article" },
+    blog: { label: "博客文章", nav: "blog" as const, hub: "blog/index.html", hubTitle: "返回全部文章（100 篇）", schemaType: "BlogPosting" },
+    glossary: { label: "知识百科", nav: "guides" as const, hub: "glossary/index.html", hubTitle: "返回知识百科", schemaType: "Article" },
   };
   const sec = sectionMap[def.section];
 
@@ -64,21 +113,81 @@ export function renderArticlePage(def: ArticleDefinition): GeneratedPage {
     ],
   };
 
-  const sidebar = renderSidebar(filePath, def.toc, def.related);
+  // 同分类自动关联文章（最多 4 篇）+ 所属专题支柱内链
+  const sameCategory = seriesList.filter(
+    (item) => item.slug !== def.slug && (!def.category || item.category === def.category)
+  );
+  const fallbackOthers = seriesList.filter(
+    (item) => item.slug !== def.slug && item.category !== def.category
+  );
+  const siblingPicks = [...sameCategory, ...fallbackOthers].slice(0, 4);
+  const pillarLinks = getCategoryPillarLinks(def);
+
+  const relatedReadingHtml =
+    siblingPicks.length > 0
+      ? `<section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          ${siblingPicks
+            .map(
+              (s) =>
+                `<li><a href="${rel(filePath, `${s.section}/${s.slug}/index.html`)}">${escapeHtml(s.h1)}</a></li>`
+            )
+            .join("\n          ")}
+          ${pillarLinks
+            .map(
+              (p) =>
+                `<li><strong>专题推荐：</strong><a href="${rel(filePath, p.path)}">${escapeHtml(p.label)}</a></li>`
+            )
+            .join("\n          ")}
+        </ul>
+      </section>`
+      : "";
+
+  // 上一篇 / 下一篇连续跳转导航（全站每篇文章均可直接跳至下一篇）
+  let pagerHtml = "";
+  if (seriesList.length > 1) {
+    const len = seriesList.length;
+    const prevIdx = (index - 1 + len) % len;
+    const nextIdx = (index + 1) % len;
+    const prevItem = seriesList[prevIdx];
+    const nextItem = seriesList[nextIdx];
+    pagerHtml = renderPrevNextPager(
+      filePath,
+      {
+        dirLabel: index === 0 ? `上一篇（跳至第 ${len} 篇）` : `上一篇（${index}/${len}）`,
+        title: prevItem.h1,
+        path: `${prevItem.section}/${prevItem.slug}/index.html`,
+      },
+      {
+        dirLabel: index === len - 1 ? "下一篇（回到第 1 篇）" : `下一篇（${index + 2}/${len}）`,
+        title: nextItem.h1,
+        path: `${nextItem.section}/${nextItem.slug}/index.html`,
+      },
+      { label: sec.hubTitle, path: sec.hub },
+      def.section === "blog"
+        ? { label: "查看 30 篇客户端教程", path: "guides/index.html" }
+        : { label: "查看 100 篇选购指南", path: "blog/index.html" }
+    );
+  }
+
+  const sidebar = renderSidebar(filePath, def.toc, [...def.related, ...pillarLinks]);
   const bodyHtml = `
 <div class="container">
   <div class="article-layout">
     <article class="article-main">
       <h1>${escapeHtml(def.h1)}</h1>
       <div class="article-meta-bar">
-        <span>栏目：${sec.label}</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：${SITE_CONFIG.lastUpdated}</span>
+        <span>栏目：${sec.label}${def.category ? ` · ${escapeHtml(def.category)}` : ""}</span>
+        <span>篇目：${seriesList.length > 1 ? `第 ${index + 1} / ${seriesList.length} 篇` : "专题词条"}</span>
+        <span>更新：${SITE_CONFIG.lastUpdated}</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>${escapeHtml(def.lead)}
       </div>
       ${def.renderContent(filePath)}
+      ${relatedReadingHtml}
+      ${pagerHtml}
     </article>
     ${sidebar}
   </div>
@@ -669,7 +778,33 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
 <section class="section">
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
-    <p class="hero-lead">按设备操作系统、软路由或排错主题筛选对应教程（当前共收录 <strong><span id="filter-count">${allGuidesDefs.length}</span></strong> 篇教程）。</p>
+    <p class="hero-lead">按设备操作系统、软路由或排错主题筛选对应教程（当前共收录 <strong><span id="filter-count">${allGuidesDefs.length}</span></strong> 篇教程，每篇均支持上一篇/下一篇连续翻阅）。</p>
+    <div class="reading-paths" aria-label="新手快速阅读路线">
+      <div class="reading-path-card">
+        <h3>桌面电脑快速上手路线</h3>
+        <ol>
+          <li><a href="${rel(filePath, "guides/windows/index.html")}">Windows Clash Verge Rev</a> / <a href="${rel(filePath, "guides/macos/index.html")}">macOS</a></li>
+          <li><a href="${rel(filePath, "guides/subscription-setup/index.html")}">订阅导入与分流排错</a></li>
+          <li><a href="${rel(filePath, "guides/clash-tun-mode/index.html")}">开启 TUN 虚拟网卡模式</a></li>
+        </ol>
+      </div>
+      <div class="reading-path-card">
+        <h3>手机平板（iOS / 安卓）路线</h3>
+        <ol>
+          <li><a href="${rel(filePath, "guides/us-apple-id-register/index.html")}">安全注册非大陆区 Apple ID</a></li>
+          <li><a href="${rel(filePath, "guides/ios/index.html")}">iOS 小火箭</a> / <a href="${rel(filePath, "guides/android/index.html")}">Android 客户端</a></li>
+          <li><a href="${rel(filePath, "guides/dns-leak-check/index.html")}">DNS 与 WebRTC 泄漏检测</a></li>
+        </ol>
+      </div>
+      <div class="reading-path-card">
+        <h3>开发者与软路由进阶路线</h3>
+        <ol>
+          <li><a href="${rel(filePath, "guides/terminal-git-proxy/index.html")}">终端 Git / NPM / Curl 代理</a></li>
+          <li><a href="${rel(filePath, "guides/vscode-cursor-proxy/index.html")}">VS Code / Cursor IDE 配置</a></li>
+          <li><a href="${rel(filePath, "guides/openwrt-openclash/index.html")}">OpenWrt 软路由 OpenClash</a></li>
+        </ol>
+      </div>
+    </div>
     <div data-filter-bar style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
       <button type="button" class="btn btn-sm btn-primary" data-filter-cat="all">全部 (${allGuidesDefs.length})</button>
       ${guideCategories
@@ -705,9 +840,9 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
     });
   }
 
-  for (const g of allGuidesDefs) {
-    pages.push(renderArticlePage(g));
-  }
+  allGuidesDefs.forEach((g, idx) => {
+    pages.push(renderArticlePage(g, allGuidesDefs, idx));
+  });
 
   {
     const filePath = "blog/index.html";
@@ -729,7 +864,33 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
 <section class="section">
   <div class="container">
     <h1>${escapeHtml(meta.h1)}</h1>
-    <p class="hero-lead">每一篇文章对应一个具体的选购决策或技术痛点，可使用下方主题标签筛选浏览（当前共收录 <strong><span id="filter-count">${allBlogDefs.length}</span></strong> 篇文章）。</p>
+    <p class="hero-lead">每一篇文章对应一个具体的选购决策或技术痛点，可使用下方推荐路线或主题标签筛选浏览（当前共收录 <strong><span id="filter-count">${allBlogDefs.length}</span></strong> 篇文章，每篇均可直接跳转到下一篇）。</p>
+    <div class="reading-paths" aria-label="推荐阅读路径">
+      <div class="reading-path-card">
+        <h3>路线 A：零基础新手防踩坑</h3>
+        <ol>
+          <li><a href="${rel(filePath, "blog/how-to-choose-airport/index.html")}">购买前必查的 6 个核心维度</a></li>
+          <li><a href="${rel(filePath, "blog/vpn-vs-airport/index.html")}">传统 VPN 与机场核心区别</a></li>
+          <li><a href="${rel(filePath, "blog/2026-airport-checklist-summary/index.html")}">2026 买前买后一步步核查表</a></li>
+        </ol>
+      </div>
+      <div class="reading-path-card">
+        <h3>路线 B：精算性价比与防失联</h3>
+        <ol>
+          <li><a href="${rel(filePath, "blog/how-to-calculate-value/index.html")}">每 GB 单价与倍率核算公式</a></li>
+          <li><a href="${rel(filePath, "blog/monthly-vs-annual-plan/index.html")}">月付 vs 年付风险控制</a></li>
+          <li><a href="${rel(filePath, "blog/two-airport-backup-matrix/index.html")}">¥30 内“1 主力 + 1 备用”组合</a></li>
+        </ol>
+      </div>
+      <div class="reading-path-card">
+        <h3>路线 C：AI / 流媒体与协议进阶</h3>
+        <ol>
+          <li><a href="${rel(filePath, "blog/ai-node-selection-guide/index.html")}">ChatGPT / Claude 节点选择</a></li>
+          <li><a href="${rel(filePath, "blog/netflix-4k-bandwidth-guide/index.html")}">Netflix 4K 带宽与流量测算</a></li>
+          <li><a href="${rel(filePath, "blog/vless-reality-vs-trojan/index.html")}">VLESS Reality 与 Trojan 对比</a></li>
+        </ol>
+      </div>
+    </div>
     <div data-filter-bar style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
       <button type="button" class="btn btn-sm btn-primary" data-filter-cat="all">全部 (${allBlogDefs.length})</button>
       ${blogCategories
@@ -765,9 +926,9 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
     });
   }
 
-  for (const b of allBlogDefs) {
-    pages.push(renderArticlePage(b));
-  }
+  allBlogDefs.forEach((b, idx) => {
+    pages.push(renderArticlePage(b, allBlogDefs, idx));
+  });
 
   {
     const filePath = "glossary/index.html";
@@ -813,9 +974,9 @@ export function buildContentAndTrustPages(): GeneratedPage[] {
     });
   }
 
-  for (const g of glossaryDefs) {
-    pages.push(renderArticlePage(g));
-  }
+  glossaryDefs.forEach((g, idx) => {
+    pages.push(renderArticlePage(g, glossaryDefs, idx));
+  });
 
   // =========================================================================
   // 4. 可信度页面 (about / contact / editorial-policy / privacy-policy / disclaimer) + 404

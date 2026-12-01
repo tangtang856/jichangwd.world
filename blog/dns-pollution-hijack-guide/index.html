@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>DNS 污染与劫持解析：为什么换了好节点还是打不开</h1>
       <div class="article-meta-bar">
-        <span>栏目：博客文章</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：博客文章 · 协议与网络</span>
+        <span>篇目：第 64 / 100 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>如果在发起代理前域名已经被本地未加密 UDP 53 端口解析成了错误或无效 IP，再强的机场节点也会连错目标；必须让境外域名交由远端代理节点或加密 DNS 解析。
@@ -67,6 +67,32 @@
 <p>部分用户会在 Chrome 里手动打开“使用安全 DNS”并指向海外 DoH 地址，但在 Clash 开启 TUN 或分流时，浏览器独立发出的加密 DNS 反而可能导致 Clash 看不到原始域名，只能按 IP 兜底匹配从而错失分流规则。</p>
 <h2 id="fix">三、客户端正确防止 DNS 污染的配置</h2>
 <p>建议关闭浏览器内部独立 DoH，把 DNS 解析权统一交给 Clash Verge Rev（Fake-IP 模式）或 Shadowrocket，并按 <a href="../../guides/dns-leak-check/index.html">DNS 泄漏检查教程</a> 验证结果。</p>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../blog/hysteria2-udp-qos-explained/index.html">Hysteria 2 晚上变慢？解析运营商 UDP QoS 限速</a></li>
+          <li><a href="../../blog/vless-reality-vs-trojan/index.html">VLESS Reality 与 Trojan 协议深度对比</a></li>
+          <li><a href="../../blog/ss2022-vs-legacy-ss/index.html">Shadowsocks 2022 与传统 SS 协议的区别</a></li>
+          <li><a href="../../blog/tuic-v5-protocol-intro/index.html">新兴 QUIC 协议 TUIC v5 与 Hysteria 2 对比科普</a></li>
+          <li><strong>专题推荐：</strong><a href="../../glossary/protocols-ss-trojan-vless/index.html">主流机场传输协议百科</a></li>
+          <li><strong>专题推荐：</strong><a href="../../glossary/iplc-iepl/index.html">IPLC 与 IEPL 专线解析</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../blog/double-isp-residential-ip/index.html">
+    <span class="pager-dir">← 上一篇（63/100）</span>
+    <span class="pager-title">什么是双 ISP 原生住宅 IP？对 AI 与流媒体有何意义</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../blog/doh-dot-doq-in-clash/index.html">
+    <span class="pager-dir">下一篇（65/100） →</span>
+    <span class="pager-title">Clash 里的 DoH / DoT / DoQ 加密 DNS 有必要折腾吗</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">返回全部文章（100 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">查看 30 篇客户端教程</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -78,7 +104,7 @@
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../guides/dns-leak-check/index.html">DNS 泄漏检测与修复教程</a></li><li><a href="../../blog/doh-dot-doq-in-clash/index.html">DoH/DoT/DoQ 在 Clash 中的配置</a></li><li><a href="../../blog/fake-ip-vs-redir-host/index.html">Fake-IP 与 Redir-Host 区别</a></li>
+      <li><a href="../../guides/dns-leak-check/index.html">DNS 泄漏检测与修复教程</a></li><li><a href="../../blog/doh-dot-doq-in-clash/index.html">DoH/DoT/DoQ 在 Clash 中的配置</a></li><li><a href="../../blog/fake-ip-vs-redir-host/index.html">Fake-IP 与 Redir-Host 区别</a></li><li><a href="../../glossary/protocols-ss-trojan-vless/index.html">主流机场传输协议百科</a></li><li><a href="../../glossary/iplc-iepl/index.html">IPLC 与 IEPL 专线解析</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -139,6 +165,7 @@
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

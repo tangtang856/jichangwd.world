@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>Linux Docker Engine 配置拉取镜像代理教程</h1>
       <div class="article-meta-bar">
-        <span>栏目：使用教程</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：使用教程 · 大屏与开发教程</span>
+        <span>篇目：第 22 / 30 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>Docker 守护进程运行在系统后台，并不会自动继承当前终端用户的 http_proxy 变量，必须通过 systemd drop-in 文件为其单独注入代理配置。
@@ -76,6 +76,32 @@ sudo systemctl restart docker
 sudo systemctl show --property=Environment docker</pre>
 <h2 id="note">三、容器内部网络与 NO_PROXY 注意</h2>
 <p>注意上述配置仅让宿主机执行 <code>docker pull</code> 时走代理，不会自动把代理暴露给容器内部应用；务必设置 <code>NO_PROXY</code> 避免本地私有仓库受影响。其它终端工具配置见 <a href="../../guides/terminal-git-proxy/index.html">终端代理指南</a>。</p>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../guides/apple-tv-proxy/index.html">Apple TV（tvOS）机场代理与流媒体配置教程</a></li>
+          <li><a href="../../guides/terminal-git-proxy/index.html">终端命令行 Git / NPM / Pip / Curl 代理配置教程</a></li>
+          <li><a href="../../guides/vscode-cursor-proxy/index.html">VS Code 与 Cursor IDE 本地代理配置教程</a></li>
+          <li><a href="../../guides/browser-switchyomega/index.html">浏览器 SwitchyOmega / ZeroOmega 独立代理教程</a></li>
+          <li><strong>专题推荐：</strong><a href="../../recommend/beginner/index.html">新手入门机场推荐专题</a></li>
+          <li><strong>专题推荐：</strong><a href="../../guides/subscription-setup/index.html">订阅导入与故障排查教程</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../guides/terminal-git-proxy/index.html">
+    <span class="pager-dir">← 上一篇（21/30）</span>
+    <span class="pager-title">终端命令行 Git / NPM / Pip / Curl 代理配置教程</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../guides/vscode-cursor-proxy/index.html">
+    <span class="pager-dir">下一篇（23/30） →</span>
+    <span class="pager-title">VS Code 与 Cursor IDE 本地代理配置教程</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">返回教程中心（30 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">查看 100 篇选购指南</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -87,7 +113,7 @@ sudo systemctl show --property=Environment docker</pre>
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../guides/linux-sing-box/index.html">Linux sing-box 命令行教程</a></li><li><a href="../../guides/terminal-git-proxy/index.html">终端 Git/NPM 代理教程</a></li><li><a href="../../blog/copilot-cursor-ide-network/index.html">AI 编程工具代理文章</a></li>
+      <li><a href="../../guides/linux-sing-box/index.html">Linux sing-box 命令行教程</a></li><li><a href="../../guides/terminal-git-proxy/index.html">终端 Git/NPM 代理教程</a></li><li><a href="../../blog/copilot-cursor-ide-network/index.html">AI 编程工具代理文章</a></li><li><a href="../../recommend/beginner/index.html">新手入门机场推荐专题</a></li><li><a href="../../guides/subscription-setup/index.html">订阅导入与故障排查教程</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -148,6 +174,7 @@ sudo systemctl show --property=Environment docker</pre>
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

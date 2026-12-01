@@ -5,6 +5,7 @@ import {
   getTransparencyScore,
   rel,
   renderPageShell,
+  renderPrevNextPager,
   renderSidebar,
   type PageMeta,
 } from "../templates/layout.js";
@@ -108,11 +109,26 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
   }
 
   // =========================================================================
-  // 2. 5 个品牌资料页 (airport/[slug]/index.html) & 5 篇独立评测 (review/[slug]/index.html)
+  // 2. 14 个品牌资料页 (airport/[slug]/index.html) & 14 篇独立评测 (review/[slug]/index.html)
   // =========================================================================
-  for (const ap of AIRPORTS) {
+  const catNameMap: Record<string, string> = {
+    budget: "低预算性价比机场专题",
+    premium: "高端专线机场专题",
+    beginner: "新手入门机场专题",
+    stable: "稳定性优先机场专题",
+    ai: "AI 服务专用机场专题",
+    streaming: "流媒体解锁机场专题",
+  };
+
+  AIRPORTS.forEach((ap, idx) => {
     const starter = getMonthlyStarterPlan(ap);
     const otherAirports = AIRPORTS.filter((x) => x.id !== ap.id).slice(0, 3);
+    const prevAp = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
+    const nextAp = AIRPORTS[(idx + 1) % AIRPORTS.length];
+    const topicLinks = ap.categories.slice(0, 3).map((cat) => ({
+      label: catNameMap[cat] || cat,
+      path: `recommend/${cat}/index.html`,
+    }));
 
     // 2.1 品牌资料页 (airport/[slug]/index.html)
     {
@@ -193,6 +209,32 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         <a class="btn btn-primary" href="${rel(filePath, `review/${ap.slug}/index.html`)}">阅读 ${escapeHtml(ap.name)} 完整独立评测</a>
         <a class="btn btn-secondary" href="${rel(filePath, "compare/index.html")}">前往横向对比工具</a>
       </div>
+      <section class="related-reading-box" aria-label="所属专题与教程">
+        <h2>所属推荐专题与配套教程</h2>
+        <ul class="related-reading-grid">
+          ${topicLinks
+            .map((t) => `<li><a href="${rel(filePath, t.path)}">${escapeHtml(t.label)}</a></li>`)
+            .join("\n          ")}
+          <li><a href="${rel(filePath, "guides/windows/index.html")}">Windows Clash Verge Rev 使用教程</a></li>
+          <li><a href="${rel(filePath, "guides/ios/index.html")}">iOS 小火箭（Shadowrocket）配置教程</a></li>
+          <li><a href="${rel(filePath, "blog/how-to-choose-airport/index.html")}">购买机场前必查的 6 个维度</a></li>
+        </ul>
+      </section>
+      ${renderPrevNextPager(
+        filePath,
+        {
+          dirLabel: `上一家品牌（${idx === 0 ? AIRPORTS.length : idx}/${AIRPORTS.length}）`,
+          title: `${prevAp.name} 资料页`,
+          path: `airport/${prevAp.slug}/index.html`,
+        },
+        {
+          dirLabel: `下一家品牌（${idx === AIRPORTS.length - 1 ? 1 : idx + 2}/${AIRPORTS.length}）`,
+          title: `${nextAp.name} 资料页`,
+          path: `airport/${nextAp.slug}/index.html`,
+        },
+        { label: "返回综合排行榜（1–14 名）", path: "ranking/overall/index.html" },
+        { label: "查看 14 篇独立评测", path: "review/index.html" }
+      )}
     </article>
     ${sidebar}
   </div>
@@ -371,6 +413,32 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
       </ul>
       <p><strong>数据来源：</strong>${escapeHtml(ap.sources.join("；"))}</p>
       <p style="margin-bottom:0;"><strong>最后核验日期：</strong>${escapeHtml(ap.lastVerified || SITE_CONFIG.lastUpdated)}</p>
+      <section class="related-reading-box" aria-label="延伸专题与阅读">
+        <h2>相关推荐专题与选型指南</h2>
+        <ul class="related-reading-grid">
+          ${topicLinks
+            .map((t) => `<li><a href="${rel(filePath, t.path)}">${escapeHtml(t.label)}</a></li>`)
+            .join("\n          ")}
+          <li><a href="${rel(filePath, "ranking/value/index.html")}">每 GB 性价比排行榜</a></li>
+          <li><a href="${rel(filePath, "blog/how-to-read-airport-reviews/index.html")}">如何客观阅读机场评测文章</a></li>
+          <li><a href="${rel(filePath, "guides/index.html")}">客户端安装与订阅导入教程（30 篇）</a></li>
+        </ul>
+      </section>
+      ${renderPrevNextPager(
+        filePath,
+        {
+          dirLabel: `上一篇评测（${idx === 0 ? AIRPORTS.length : idx}/${AIRPORTS.length}）`,
+          title: `${prevAp.name} 独立评测`,
+          path: `review/${prevAp.slug}/index.html`,
+        },
+        {
+          dirLabel: `下一篇评测（${idx === AIRPORTS.length - 1 ? 1 : idx + 2}/${AIRPORTS.length}）`,
+          title: `${nextAp.name} 独立评测`,
+          path: `review/${nextAp.slug}/index.html`,
+        },
+        { label: "返回评测中心总览", path: "review/index.html" },
+        { label: "查看基础资料页", path: `airport/${ap.slug}/index.html` }
+      )}
     </article>
     ${sidebar}
   </div>
@@ -386,7 +454,7 @@ export function buildAirportAndReviewPages(): GeneratedPage[] {
         searchKeywords: `${ap.name} 评测 怎么样 价格 套餐 ${ap.lineType}`,
       });
     }
-  }
+  });
 
   return pages;
 }

@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>Linux 命令行运行 sing-box 核心教程</h1>
       <div class="article-meta-bar">
-        <span>栏目：使用教程</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：使用教程 · 桌面端教程</span>
+        <span>篇目：第 7 / 30 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>无图形界面的开发机或服务器推荐使用 sing-box 官方二进制配合 systemd 托管，资源占用极低且原生支持 VLESS、Trojan、SS 与 Hysteria 2。
@@ -70,6 +70,32 @@
 sudo systemctl enable --now sing-box</pre>
 <h2 id="verify">三、测试端口连通性</h2>
 <p>服务启动后，可用 <code>curl -x http://127.0.0.1:7890 -I https://www.google.com</code> 验证出站是否成功。更多内核选型对比可参考 <a href="../../blog/mihomo-vs-singbox-core/index.html">Mihomo 与 sing-box 对比文章</a>。</p>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../guides/linux-clash-verge/index.html">Linux 安装配置 Clash Verge Rev 完整教程</a></li>
+          <li><a href="../../guides/windows-nekoray/index.html">Windows Nekoray / Nekobox 使用教程</a></li>
+          <li><a href="../../guides/windows-karing/index.html">全平台 Karing 客户端新手配置教程</a></li>
+          <li><a href="../../guides/windows-hiddify/index.html">Hiddify 客户端安装与极简配置教程</a></li>
+          <li><strong>专题推荐：</strong><a href="../../recommend/beginner/index.html">新手入门机场推荐专题</a></li>
+          <li><strong>专题推荐：</strong><a href="../../guides/subscription-setup/index.html">订阅导入与故障排查教程</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../guides/linux-clash-verge/index.html">
+    <span class="pager-dir">← 上一篇（6/30）</span>
+    <span class="pager-title">Linux 安装配置 Clash Verge Rev 完整教程</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../guides/ios-stash/index.html">
+    <span class="pager-dir">下一篇（8/30） →</span>
+    <span class="pager-title">iOS Stash 客户端订阅导入与覆写教程</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">返回教程中心（30 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">查看 100 篇选购指南</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -81,7 +107,7 @@ sudo systemctl enable --now sing-box</pre>
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../guides/linux-clash-verge/index.html">Linux Clash Verge 桌面教程</a></li><li><a href="../../guides/docker-proxy/index.html">Docker 镜像拉取代理教程</a></li><li><a href="../../blog/mihomo-vs-singbox-core/index.html">Mihomo 与 sing-box 内核对比</a></li>
+      <li><a href="../../guides/linux-clash-verge/index.html">Linux Clash Verge 桌面教程</a></li><li><a href="../../guides/docker-proxy/index.html">Docker 镜像拉取代理教程</a></li><li><a href="../../blog/mihomo-vs-singbox-core/index.html">Mihomo 与 sing-box 内核对比</a></li><li><a href="../../recommend/beginner/index.html">新手入门机场推荐专题</a></li><li><a href="../../guides/subscription-setup/index.html">订阅导入与故障排查教程</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -142,6 +168,7 @@ sudo systemctl enable --now sing-box</pre>
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

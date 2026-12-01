@@ -209,6 +209,7 @@ export function renderFooter(filePath: string): string {
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">
@@ -359,6 +360,36 @@ export function renderSidebar(
   ${relatedHtml}
   ${latestHtml}
 </aside>`;
+}
+
+export interface PagerLink {
+  dirLabel: string;
+  title: string;
+  path: string;
+}
+
+export function renderPrevNextPager(
+  filePath: string,
+  prev: PagerLink,
+  next: PagerLink,
+  hub: { label: string; path: string },
+  extraCta?: { label: string; path: string }
+): string {
+  return `<nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="${rel(filePath, prev.path)}">
+    <span class="pager-dir">← ${escapeHtml(prev.dirLabel)}</span>
+    <span class="pager-title">${escapeHtml(prev.title)}</span>
+  </a>
+  <a class="pager-card pager-card-next" href="${rel(filePath, next.path)}">
+    <span class="pager-dir">${escapeHtml(next.dirLabel)} →</span>
+    <span class="pager-title">${escapeHtml(next.title)}</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="${rel(filePath, hub.path)}">${escapeHtml(hub.label)}</a>
+  ${extraCta ? `<a class="btn btn-sm btn-secondary" href="${rel(filePath, extraCta.path)}">${escapeHtml(extraCta.label)}</a>` : ""}
+  <a class="btn btn-sm btn-secondary" href="${rel(filePath, "compare/index.html")}">打开 2–4 家对比工具</a>
+</div>`;
 }
 
 export function getAllAirports() {

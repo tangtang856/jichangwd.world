@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>如何防止浏览器 WebRTC 泄漏真实公网 IP</h1>
       <div class="article-meta-bar">
-        <span>栏目：博客文章</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：博客文章 · 安全与排错</span>
+        <span>篇目：第 66 / 100 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>WebRTC 为了实现网页端音视频点对点低延迟连接，默认会向 STUN 服务器探测本机真实内网及外网 IP；开启仅代理模式或使用专门拦截扩展可彻底封堵。
@@ -70,6 +70,32 @@
   <li><strong>Firefox：</strong>地址栏输入 <code>about:config</code>，将 <code>media.peerconnection.enabled</code> 设为 <code>false</code>。</li>
   <li><strong>Chrome / Edge：</strong>安装开源的 WebRTC Network Limiter 扩展，将策略选为“仅使用代理通道或禁用非代理 UDP（Disable non-proxied UDP）”。也可结合 <a href="../../guides/dns-leak-check/index.html">全套泄漏检测流程</a> 复检。</li>
 </ul>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../blog/ipv6-leak-and-disable/index.html">使用机场时 IPv6 导致分流异常的原因与处理</a></li>
+          <li><a href="../../blog/sub-converter-security-risks/index.html">第三方在线订阅转换的隐私风险与安全替代</a></li>
+          <li><a href="../../blog/clash-verge-service-mode-fix/index.html">Clash Verge Rev 服务模式安装失败排查指南</a></li>
+          <li><a href="../../blog/proxy-port-conflict-fix/index.html">代理客户端本地端口冲突排查与解决方法</a></li>
+          <li><strong>专题推荐：</strong><a href="../../ranking/overall/index.html">2026 机场综合排行榜</a></li>
+          <li><strong>专题推荐：</strong><a href="../../recommend/index.html">机场推荐专题总览</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../blog/doh-dot-doq-in-clash/index.html">
+    <span class="pager-dir">← 上一篇（65/100）</span>
+    <span class="pager-title">Clash 里的 DoH / DoT / DoQ 加密 DNS 有必要折腾吗</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../blog/system-time-sync-tls-error/index.html">
+    <span class="pager-dir">下一篇（67/100） →</span>
+    <span class="pager-title">系统时间不准导致全机场节点超时？原因与校准方法</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">返回全部文章（100 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">查看 30 篇客户端教程</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -81,7 +107,7 @@
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../guides/dns-leak-check/index.html">DNS 与 WebRTC 泄漏教程</a></li><li><a href="../../blog/ipv6-leak-and-disable/index.html">IPv6 导致分流失效</a></li><li><a href="../../guides/browser-switchyomega/index.html">ZeroOmega 浏览器分流教程</a></li>
+      <li><a href="../../guides/dns-leak-check/index.html">DNS 与 WebRTC 泄漏教程</a></li><li><a href="../../blog/ipv6-leak-and-disable/index.html">IPv6 导致分流失效</a></li><li><a href="../../guides/browser-switchyomega/index.html">ZeroOmega 浏览器分流教程</a></li><li><a href="../../ranking/overall/index.html">2026 机场综合排行榜</a></li><li><a href="../../recommend/index.html">机场推荐专题总览</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -142,6 +168,7 @@
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

@@ -53,9 +53,9 @@
     <article class="article-main">
       <h1>代理策略组对比：url-test、fallback 与 load-balance</h1>
       <div class="article-meta-bar">
-        <span>栏目：博客文章</span>
-        <span>发布日期：2026-12-01</span>
-        <span>最近更新：2026-12-01</span>
+        <span>栏目：博客文章 · 规则与分流</span>
+        <span>篇目：第 15 / 100 篇</span>
+        <span>更新：2026-12-01</span>
       </div>
       <div class="callout callout-info">
         <strong>核心结论：</strong>日常刷视频可选 url-test 或 fallback；操作 ChatGPT、Claude、PayPal 等对 IP 一致性敏感的账号务必手动锁定单节点（select），绝不能开负载均衡。
@@ -71,6 +71,32 @@
 <p>开启负载均衡或过于频繁的 url-test 后，你在同一个网页会话中可能上一秒从香港出口发包、下一秒变成新加坡或美国出口，几乎必触发 Cloudflare 拦截或 AI 账号风控封禁。</p>
 <h2 id="best">三、不同场景最佳策略配置</h2>
 <p>下载或看普通视频可用 fallback 保持稳态；使用 AI 和跨境账号请用手动 <code>select</code> 组固定单一可用节点。相关经验见 <a href="../../blog/claude-account-safety-nodes/index.html">Claude 账号防风控指南</a>。</p>
+      <section class="related-reading-box" aria-label="延伸阅读与相关专题">
+        <h2>同主题延伸阅读与关联专题</h2>
+        <ul class="related-reading-grid">
+          <li><a href="../../blog/fake-ip-vs-redir-host/index.html">Clash Fake-IP 与 Redir-Host 模式区别解析</a></li>
+          <li><a href="../../blog/tun-mode-vs-system-proxy/index.html">系统代理与 TUN 虚拟网卡模式有什么区别</a></li>
+          <li><a href="../../blog/geosite-vs-geoip-rules/index.html">客户端分流规则科普：GeoSite 与 GeoIP 如何配合</a></li>
+          <li><a href="../../blog/clash-override-script-guide/index.html">如何避免更新机场订阅后个人规则被清空</a></li>
+          <li><strong>专题推荐：</strong><a href="../../glossary/protocols-ss-trojan-vless/index.html">主流机场传输协议百科</a></li>
+          <li><strong>专题推荐：</strong><a href="../../glossary/iplc-iepl/index.html">IPLC 与 IEPL 专线解析</a></li>
+        </ul>
+      </section>
+      <nav class="article-pager" aria-label="上下篇导航">
+  <a class="pager-card" href="../../blog/geosite-vs-geoip-rules/index.html">
+    <span class="pager-dir">← 上一篇（14/100）</span>
+    <span class="pager-title">客户端分流规则科普：GeoSite 与 GeoIP 如何配合</span>
+  </a>
+  <a class="pager-card pager-card-next" href="../../blog/clash-override-script-guide/index.html">
+    <span class="pager-dir">下一篇（16/100） →</span>
+    <span class="pager-title">如何避免更新机场订阅后个人规则被清空</span>
+  </a>
+</nav>
+<div class="pager-hub-bar">
+  <a class="btn btn-sm btn-secondary" href="../../blog/index.html">返回全部文章（100 篇）</a>
+  <a class="btn btn-sm btn-secondary" href="../../guides/index.html">查看 30 篇客户端教程</a>
+  <a class="btn btn-sm btn-secondary" href="../../compare/index.html">打开 2–4 家对比工具</a>
+</div>
     </article>
     <aside class="article-sidebar">
   <div class="sidebar-box">
@@ -82,7 +108,7 @@
   <div class="sidebar-box">
     <h3>相关专题与工具</h3>
     <ul class="sidebar-links">
-      <li><a href="../../blog/ai-node-selection-guide/index.html">AI 节点选择指南</a></li><li><a href="../../blog/claude-account-safety-nodes/index.html">Claude 账号安全与固定 IP</a></li><li><a href="../../guides/clash-custom-rules/index.html">Clash 自定义分流教程</a></li>
+      <li><a href="../../blog/ai-node-selection-guide/index.html">AI 节点选择指南</a></li><li><a href="../../blog/claude-account-safety-nodes/index.html">Claude 账号安全与固定 IP</a></li><li><a href="../../guides/clash-custom-rules/index.html">Clash 自定义分流教程</a></li><li><a href="../../glossary/protocols-ss-trojan-vless/index.html">主流机场传输协议百科</a></li><li><a href="../../glossary/iplc-iepl/index.html">IPLC 与 IEPL 专线解析</a></li>
     </ul>
   </div>
   <div class="sidebar-box">
@@ -143,6 +169,7 @@
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">

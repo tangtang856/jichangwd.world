@@ -50,7 +50,33 @@
 <section class="section">
   <div class="container">
     <h1>机场与 VPN 客户端使用教程中心（共 30 篇）</h1>
-    <p class="hero-lead">按设备操作系统、软路由或排错主题筛选对应教程（当前共收录 <strong><span id="filter-count">30</span></strong> 篇教程）。</p>
+    <p class="hero-lead">按设备操作系统、软路由或排错主题筛选对应教程（当前共收录 <strong><span id="filter-count">30</span></strong> 篇教程，每篇均支持上一篇/下一篇连续翻阅）。</p>
+    <div class="reading-paths" aria-label="新手快速阅读路线">
+      <div class="reading-path-card">
+        <h3>桌面电脑快速上手路线</h3>
+        <ol>
+          <li><a href="../guides/windows/index.html">Windows Clash Verge Rev</a> / <a href="../guides/macos/index.html">macOS</a></li>
+          <li><a href="../guides/subscription-setup/index.html">订阅导入与分流排错</a></li>
+          <li><a href="../guides/clash-tun-mode/index.html">开启 TUN 虚拟网卡模式</a></li>
+        </ol>
+      </div>
+      <div class="reading-path-card">
+        <h3>手机平板（iOS / 安卓）路线</h3>
+        <ol>
+          <li><a href="../guides/us-apple-id-register/index.html">安全注册非大陆区 Apple ID</a></li>
+          <li><a href="../guides/ios/index.html">iOS 小火箭</a> / <a href="../guides/android/index.html">Android 客户端</a></li>
+          <li><a href="../guides/dns-leak-check/index.html">DNS 与 WebRTC 泄漏检测</a></li>
+        </ol>
+      </div>
+      <div class="reading-path-card">
+        <h3>开发者与软路由进阶路线</h3>
+        <ol>
+          <li><a href="../guides/terminal-git-proxy/index.html">终端 Git / NPM / Curl 代理</a></li>
+          <li><a href="../guides/vscode-cursor-proxy/index.html">VS Code / Cursor IDE 配置</a></li>
+          <li><a href="../guides/openwrt-openclash/index.html">OpenWrt 软路由 OpenClash</a></li>
+        </ol>
+      </div>
+    </div>
     <div data-filter-bar style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
       <button type="button" class="btn btn-sm btn-primary" data-filter-cat="all">全部 (30)</button>
       <button type="button" class="btn btn-sm btn-secondary" data-filter-cat="核心平台教程">核心平台教程 (5)</button>
@@ -290,6 +316,7 @@
     </div>
   </div>
 </footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
 <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
   <div class="search-panel">
     <div class="search-input-wrap">
